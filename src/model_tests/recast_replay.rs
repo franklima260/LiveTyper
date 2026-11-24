@@ -108,7 +108,9 @@ impl Replay {
             .unwrap_or_default()
     }
 
-    fn selection(&self, budget: Duration, cold_linux_extra: bool) -> (Duration, String, &str) {
+    /// What the app would insert. Both apps extend a deadline that starts at a late `Ready` by
+    /// half of the audio recorded before the release (`cold_extra`).
+    fn selection(&self, budget: Duration, cold_extra: bool) -> (Duration, String, &str) {
         let (finished, final_text, stats) = self.final_event();
         let ready = self
             .events
@@ -117,7 +119,7 @@ impl Replay {
         let mut deadline = self.released + budget;
         if let Some(ready) = ready.filter(|at| *at > self.released) {
             deadline = ready + budget;
-            if cold_linux_extra {
+            if cold_extra {
                 deadline +=
                     Duration::from_millis((self.samples_at_release * 500 / SAMPLE_RATE) as u64);
             }
@@ -174,11 +176,11 @@ fn report_replay(clip: &Clip, heard: &Replay, false_insertions: &mut Vec<String>
         "  reference={:?} draft={draft:?} final={final_text:?}",
         clip.reference
     );
-    for (name, budget, cold_linux_extra) in [
-        ("windows_budget", WINDOWS_BUDGET, false),
-        ("linux_budget", LINUX_BUDGET, true),
+    for (name, budget) in [
+        ("windows_budget", WINDOWS_BUDGET),
+        ("linux_budget", LINUX_BUDGET),
     ] {
-        let (latency, selected, reason) = heard.selection(budget, cold_linux_extra);
+        let (latency, selected, reason) = heard.selection(budget, true);
         println!(
             "  {name} selection_ms={} reason={reason} wer={:.3} punctuation={:?} selected={selected:?}",
             latency.as_millis(),

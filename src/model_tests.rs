@@ -34,15 +34,23 @@ fn one_at_a_time() -> MutexGuard<'static, ()> {
 }
 
 /// The engine settings of the app, with the models in `models_dir`.
+/// `LIVETYPER_TEST_LIVE_THREADS` and `LIVETYPER_TEST_RECAST_THREADS` override the thread counts,
+/// for example to compare Recast threads on a machine limited to the Minimum Device's 4 cores.
 fn config(models_dir: PathBuf) -> EngineConfig {
     let settings = Settings::default();
+    let threads = |name: &str, default: u32| {
+        std::env::var(name)
+            .ok()
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(default)
+    };
     EngineConfig {
         models_dir,
         lookahead_ms: settings.lookahead_ms,
         recast_interval: Duration::from_millis(settings.recast_interval_ms.into()),
         recast_window_ms: i64::from(settings.recast_window_s) * 1000,
-        live_threads: settings.live_threads,
-        recast_threads: settings.recast_threads,
+        live_threads: threads("LIVETYPER_TEST_LIVE_THREADS", settings.live_threads),
+        recast_threads: threads("LIVETYPER_TEST_RECAST_THREADS", settings.recast_threads),
     }
 }
 

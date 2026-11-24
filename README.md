@@ -65,6 +65,8 @@ Other behavior:
 - **Follow-up Dictation:** you can push the Talk Key again at once, also while the last Dictation still pastes. The Scratch Pad shows at once and the microphone records; the words show after the last paste. A Follow-up Dictation into the same window within 30 s starts with a space.
 - **Key order:** the keys of the Talk Key work in any order. While LiveTyper uses the Talk Key, other apps do not get it.
 - **Cancel:** push Escape during a Dictation, also while you hold the Talk Key. LiveTyper pastes nothing.
+- **Alt or Win still down:** with Alt or Win down, Ctrl+V would be another shortcut. On Windows, LiveTyper waits up to 3 s for you to release them before it pastes; Escape during this wait cancels the paste. If they stay down, LiveTyper does not paste and shows "Not pasted. Push Ctrl+V.". Shift and Ctrl do not delay the paste.
+- **First Dictation after the models load:** the release deadline also allows for the audio recorded while the models loaded, so a long first Dictation gets its final Recast too.
 - **Short tap:** a Talk Key push shorter than 300 ms does nothing.
 - **"Not pasted. Push Ctrl+V.":** some windows do not accept the paste (for example, a window that runs as administrator). The Draft then stays on the clipboard. Push Ctrl+V to paste it.
 - **Paste Last Dictation:** this tray menu item pastes the last Draft again. LiveTyper keeps this text in memory only.
@@ -236,7 +238,7 @@ A key that is not in the file takes its default value. An unknown key or an inco
 | `lookahead_ms` | `480` | The lookahead of the live model, in ms. Use `0`, `80`, `480` or `1040`. Less lookahead shows words sooner, but uses more CPU. |
 | `recast_interval_ms` | `500` | The time between two Recasts, in ms. |
 | `recast_window_s` | `15` | The length of the latest audio that each Recast decodes, in s. Minimum `2`. Words before this window do not change again. |
-| `release_deadline_ms` | Windows `2000`, Linux `10000` | After you release the Talk Key, the maximum time to wait for the last Recast, in ms. Then LiveTyper pastes the current Draft. |
+| `release_deadline_ms` | Windows Vulkan build `2000`; Linux and the Windows CPU-only build `10000` | After you release the Talk Key, the maximum time to wait for the last Recast, in ms. Then LiveTyper pastes the current Draft. |
 | `min_hold_ms` | `300` | A shorter Talk Key push, in ms, does nothing. |
 | `live_threads` | `0` | CPU threads for the live model. `0` = automatic. |
 | `recast_threads` | `0` | CPU threads for the Recast model. Automatic on GNOME uses one thread on systems with up to four logical CPUs. A positive value overrides this. Other desktops use the engine’s automatic sizing. |

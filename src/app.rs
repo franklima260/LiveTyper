@@ -30,7 +30,7 @@ use crate::draft::DraftView;
 use crate::engine::{Engine, EngineConfig, EngineEvent, Stats};
 use crate::hotkey::{Hotkeys, KeyEvent};
 use crate::icon::{IconState, Icons};
-use crate::paste::{self, PasteResult};
+use crate::paste::{self, Cancel, PasteResult};
 use crate::paths;
 use crate::scratch_pad::{ScratchPad, Status};
 use crate::settings::{MicrophoneOpen, Settings};
@@ -40,6 +40,10 @@ pub enum UiEvent {
     Key(KeyEvent),
     Engine(EngineEvent),
     MicrophoneError(String),
+    /// The paste keys of the Dictation went out: Escape no longer stops its paste.
+    PasteKeysSent {
+        dictation: u64,
+    },
     Pasted {
         /// The generation of the Dictation, or `None` for Paste Last Dictation.
         dictation: Option<u64>,
@@ -58,7 +62,8 @@ const TIMER_PASTE: usize = 5;
 const LEVEL_INTERVAL_MS: u32 = 33;
 const IDLE_CHECK_MS: u32 = 60_000;
 /// A paste that takes longer (for example, a hung clipboard owner) no longer blocks the Talk Key.
-const PASTE_GUARD_MS: u32 = 5_000;
+/// It includes the wait for the user to release Alt or Win before the paste keys.
+const PASTE_GUARD_MS: u32 = paste::MODIFIER_WAIT.as_millis() as u32 + 5_000;
 const NOT_PASTED_MESSAGE: &str = "Not pasted. Push Ctrl+V.";
 /// A Dictation that starts this soon after the last paste into the same window is a follow-up:
 /// its text gets a space before it, so that it does not touch the last text.
@@ -128,9 +133,12 @@ struct App {
     last_activity: Instant,
     /// True until the engine reports that the models are ready, and again after an unload.
     models_unloaded: bool,
-    /// The Talk Key is up but the models still load: the release deadline starts when they are ready.
-    deadline_waits_for_models: bool,
+    /// The Talk Key is up but the models still load: the release deadline starts when they are
+    /// ready. The value is the recorded audio, which the engine must then decode first.
+    deadline_waits_for_models: Option<Duration>,
     deadline: Option<Instant>,
+    /// Stops the Dictation's paste while it waits for the paste keys (Escape).
+    paste_cancel: Option<Cancel>,
 }
 
 /// Creates the windows and the worker threads, then runs the message loop until Quit.
@@ -244,8 +252,9 @@ pub fn run(settings: Settings, startup_warning: Option<String>) -> Result<()> {
             last_paste: None,
             last_activity: Instant::now(),
             models_unloaded: true,
-            deadline_waits_for_models: false,
+            deadline_waits_for_models: None,
             deadline: None,
+            paste_cancel: None,
         })
     });
 
@@ -381,7 +390,20 @@ impl App {
                 let held = self.key_down_at.elapsed();
                 self.step(Event::TalkKeyUp { held });
             }
-            UiEvent::Key(KeyEvent::Escape) => self.step(Event::Escape),
+            UiEvent::Key(KeyEvent::Escape) => {
+                // A paste that still waits for its keys (Alt or Win is down) can be stopped,
+                // as on Linux. With a next Dictation, Escape cancels that one instead.
+                if self.dictation.state() == State::Pasting
+                    && self.dictation.next() == Next::None
+                    && let Some(cancel) = self.paste_cancel.take()
+                {
+                    log::info!("paste cancelled before the paste keys");
+                    cancel.cancel();
+                    self.set_escape(false);
+                } else {
+                    self.step(Event::Escape);
+                }
+            }
             UiEvent::Engine(EngineEvent::Loading { generation }) => {
                 if self.is_current(generation) && self.dictation.state() == State::Recording {
                     self.pad.set_status(Status::Loading);
@@ -393,8 +415,11 @@ impl App {
                     self.pad.set_status(Status::Listening);
                 }
                 // Also for an older generation: the models are ready for the current Dictation too.
-                if self.deadline_waits_for_models && self.dictation.state() == State::Finishing {
-                    self.start_deadline();
+                // The engine must first decode all audio recorded while they loaded.
+                if let Some(backlog) = self.deadline_waits_for_models
+                    && self.dictation.state() == State::Finishing
+                {
+                    self.start_deadline_after(backlog);
                 }
             }
             UiEvent::Engine(EngineEvent::Draft { generation, view }) => {
@@ -447,15 +472,27 @@ impl App {
                     self.show_message(message, Duration::from_secs(5));
                 }
             }
+            UiEvent::PasteKeysSent { dictation } => {
+                if dictation == self.generation && self.dictation.state() == State::Pasting {
+                    self.paste_cancel = None;
+                    if self.dictation.next() == Next::None {
+                        self.set_escape(false);
+                    }
+                }
+            }
             UiEvent::Pasted { dictation, result } => {
                 if let Some(generation) = dictation {
                     if generation == self.generation && self.dictation.state() == State::Pasting {
                         self.kill_timer(TIMER_PASTE);
+                        self.paste_cancel = None;
                         self.log_dictation(result);
                         if result == PasteResult::NotPasted && self.dictation.next() != Next::None {
                             log::warn!("not pasted; the next Dictation shows, so no message");
                         }
                         self.step(Event::PasteDone);
+                        if self.dictation.state() == State::Idle {
+                            self.set_escape(false);
+                        }
                     } else {
                         log::info!("late paste result {result:?}: the paste guard ended it before");
                     }
@@ -509,7 +546,7 @@ impl App {
                 if self.models_unloaded {
                     // The deadline must not paste an empty Draft while the models load.
                     log::info!("release deadline waits for the models");
-                    self.deadline_waits_for_models = true;
+                    self.deadline_waits_for_models = Some(self.audio_duration());
                 } else {
                     self.start_deadline();
                 }
@@ -551,12 +588,25 @@ impl App {
                 self.last_text = Some(text.clone());
                 let text = self.with_follow_up_space(text);
                 let generation = self.generation;
-                paste::start(text, move |result| {
-                    post(UiEvent::Pasted {
-                        dictation: Some(generation),
-                        result,
-                    })
-                });
+                // Escape stays with LiveTyper until the paste keys go out (see `PasteKeysSent`).
+                let cancel = Cancel::default();
+                self.paste_cancel = Some(cancel.clone());
+                self.set_escape(true);
+                paste::start(
+                    text,
+                    cancel,
+                    move || {
+                        post(UiEvent::PasteKeysSent {
+                            dictation: generation,
+                        })
+                    },
+                    move |result| {
+                        post(UiEvent::Pasted {
+                            dictation: Some(generation),
+                            result,
+                        })
+                    },
+                );
                 unsafe { SetTimer(Some(self.hwnd), TIMER_PASTE, PASTE_GUARD_MS, None) };
             }
             Action::StartNext => {
@@ -589,6 +639,10 @@ impl App {
                     // Dictation does.
                     self.end_dictation();
                     self.pad.hide();
+                    // Its paste can still wait for its keys: a second Escape stops it.
+                    if self.paste_cancel.is_some() {
+                        self.set_escape(true);
+                    }
                 }
             }
             Action::FinishNext => {
@@ -611,12 +665,12 @@ impl App {
                 if recorded {
                     self.engine.stop(self.generation);
                     self.released_at = self.next_released_at.take().unwrap_or_else(Instant::now);
+                    // The engine must first decode all of the recorded audio.
+                    let recorded = samples_duration(audio.len());
                     if self.models_unloaded {
-                        self.deadline_waits_for_models = true;
+                        self.deadline_waits_for_models = Some(recorded);
                     } else {
-                        // The engine must first decode all of the recorded audio.
-                        let recorded_ms = (audio.len() * 1000 / SAMPLE_RATE) as u64;
-                        self.start_deadline_after(Duration::from_millis(recorded_ms));
+                        self.start_deadline_after(recorded);
                     }
                 } else {
                     self.set_icon(IconState::Recording);
@@ -645,7 +699,7 @@ impl App {
     fn end_finishing(&mut self) {
         self.kill_timer(TIMER_DEADLINE);
         self.deadline = None;
-        self.deadline_waits_for_models = false;
+        self.deadline_waits_for_models = None;
         self.last_activity = Instant::now();
     }
 
@@ -656,13 +710,15 @@ impl App {
 
     /// Starts the release deadline, longer by half of `audio` that the engine has not decoded yet.
     fn start_deadline_after(&mut self, audio: Duration) {
-        self.deadline_waits_for_models = false;
-        let ms = self
-            .settings
-            .release_deadline_ms
-            .saturating_add((audio.as_millis() / 2).min(u32::MAX as u128) as u32);
+        self.deadline_waits_for_models = None;
+        let ms = deadline_ms(self.settings.release_deadline_ms, audio);
         self.deadline = Some(Instant::now() + Duration::from_millis(ms.into()));
         unsafe { SetTimer(Some(self.hwnd), TIMER_DEADLINE, ms, None) };
+    }
+
+    /// The audio of the current Dictation's buffer.
+    fn audio_duration(&self) -> Duration {
+        samples_duration(self.audio.as_ref().map_or(0, |audio| audio.len()))
     }
 
     fn end_dictation(&mut self) {
@@ -670,7 +726,7 @@ impl App {
         self.kill_timer(TIMER_LEVEL);
         self.kill_timer(TIMER_DEADLINE);
         self.deadline = None;
-        self.deadline_waits_for_models = false;
+        self.deadline_waits_for_models = None;
         self.audio = None;
         self.set_icon(IconState::Idle);
         self.last_activity = Instant::now();
@@ -704,7 +760,14 @@ impl App {
                     log::error!(
                         "paste did not end in {PASTE_GUARD_MS} ms: the Dictation ends without a paste result"
                     );
+                    // A paste that still waits must not send its keys after the Dictation ended.
+                    if let Some(cancel) = self.paste_cancel.take() {
+                        cancel.cancel();
+                    }
                     self.step(Event::PasteDone);
+                    if self.dictation.state() == State::Idle {
+                        self.set_escape(false);
+                    }
                 }
             }
             TIMER_IDLE => {
@@ -752,12 +815,17 @@ impl App {
         // Give the target window a moment to take the focus back from the menu.
         thread::spawn(move || {
             thread::sleep(Duration::from_millis(150));
-            paste::start(text, |result| {
-                post(UiEvent::Pasted {
-                    dictation: None,
-                    result,
-                })
-            });
+            paste::start(
+                text,
+                Cancel::default(),
+                || {},
+                |result| {
+                    post(UiEvent::Pasted {
+                        dictation: None,
+                        result,
+                    })
+                },
+            );
         });
     }
 
@@ -815,6 +883,17 @@ impl App {
     }
 }
 
+/// The length of `samples` of microphone audio.
+fn samples_duration(samples: usize) -> Duration {
+    Duration::from_millis((samples * 1000 / SAMPLE_RATE) as u64)
+}
+
+/// The release deadline in ms: the setting, plus half of the audio that the engine has not decoded
+/// yet (it decodes faster than real time). The Linux app uses the same rule.
+fn deadline_ms(release_deadline_ms: u32, undecoded: Duration) -> u32 {
+    release_deadline_ms.saturating_add((undecoded.as_millis() / 2).min(u32::MAX as u128) as u32)
+}
+
 /// True if a text that follows other text needs a space before it.
 fn needs_space_before(text: &str) -> bool {
     text.chars()
@@ -832,5 +911,19 @@ mod tests {
         assert!(!needs_space_before(", and then"));
         assert!(!needs_space_before(" already"));
         assert!(!needs_space_before(""));
+    }
+
+    #[test]
+    fn the_deadline_grows_with_audio_the_engine_must_still_decode() {
+        assert_eq!(deadline_ms(2_000, Duration::ZERO), 2_000);
+        // A 15 s take recorded while the models loaded: the engine decodes it after the release.
+        assert_eq!(deadline_ms(2_000, Duration::from_secs(15)), 9_500);
+        assert_eq!(deadline_ms(u32::MAX, Duration::from_secs(15)), u32::MAX);
+    }
+
+    #[test]
+    fn sixteen_thousand_samples_are_one_second() {
+        assert_eq!(samples_duration(SAMPLE_RATE), Duration::from_secs(1));
+        assert_eq!(samples_duration(0), Duration::ZERO);
     }
 }

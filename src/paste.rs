@@ -11,6 +11,7 @@
 //! then stays on the clipboard, so that the user can push Ctrl+V.
 
 use std::cell::RefCell;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -50,21 +51,46 @@ use crate::terminals;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PasteResult {
     Pasted,
-    /// The target did not take the text. The text stays on the clipboard.
+    /// The target did not take the text, or Alt or Win stayed down. The text stays on the
+    /// clipboard.
     NotPasted,
+    /// The user pushed Escape before the paste keys. The user's clipboard is back.
+    Cancelled,
+}
+
+/// Stops a paste before its keys are sent. After the keys, it does nothing.
+#[derive(Clone, Default)]
+pub struct Cancel(Arc<AtomicBool>);
+
+impl Cancel {
+    pub fn cancel(&self) {
+        self.0.store(true, Ordering::Relaxed);
+    }
+
+    fn is_set(&self) -> bool {
+        self.0.load(Ordering::Relaxed)
+    }
 }
 
 const QUIET_PERIOD: Duration = Duration::from_millis(200);
 const RECEIPT_TIMEOUT: Duration = Duration::from_secs(1);
 const MAX_FORMAT_BYTES: usize = 64 * 1024 * 1024;
-/// The longest time to wait for the user to release Alt or Win before the paste keys.
-const MODIFIER_WAIT: Duration = Duration::from_millis(300);
+/// The longest time to wait for the user to release Alt or Win before the paste keys. After it,
+/// the paste keys are not sent: with Alt or Win down, Ctrl+V is another shortcut (Ctrl+Alt is
+/// AltGr on many layouts). The Linux app waits as long.
+pub const MODIFIER_WAIT: Duration = Duration::from_secs(3);
 
-/// Pastes on a new thread and calls `done` with the result.
+/// Pastes on a new thread. Calls `keys_sent` when the paste keys go out (Escape then no longer
+/// stops the paste), and `done` with the result.
 ///
 /// `done` can come late: reading the user's clipboard can block while a hung app renders it (see
 /// `save_clipboard`). Thus the caller must not wait for `done` without a time limit.
-pub fn start(text: String, done: impl FnOnce(PasteResult) + Send + 'static) {
+pub fn start(
+    text: String,
+    cancel: Cancel,
+    keys_sent: impl FnOnce() + Send + 'static,
+    done: impl FnOnce(PasteResult) + Send + 'static,
+) {
     thread::Builder::new()
         .name("paste".into())
         .spawn(move || {
@@ -72,6 +98,10 @@ pub fn start(text: String, done: impl FnOnce(PasteResult) + Send + 'static) {
             // A paste that hangs keeps the flag, so a later paste gives up after a short wait.
             let started = Instant::now();
             while BUSY.swap(true, Ordering::Acquire) {
+                if cancel.is_set() {
+                    done(PasteResult::Cancelled);
+                    return;
+                }
                 if started.elapsed() >= BUSY_WAIT {
                     log::error!("paste: an earlier paste still runs; this paste is skipped");
                     done(PasteResult::NotPasted);
@@ -79,7 +109,12 @@ pub fn start(text: String, done: impl FnOnce(PasteResult) + Send + 'static) {
                 }
                 thread::sleep(Duration::from_millis(20));
             }
-            let result = paste(&text).unwrap_or_else(|e| {
+            if cancel.is_set() {
+                BUSY.store(false, Ordering::Release);
+                done(PasteResult::Cancelled);
+                return;
+            }
+            let result = paste(&text, &cancel, keys_sent).unwrap_or_else(|e| {
                 log::error!("paste: {e}");
                 PasteResult::NotPasted
             });
@@ -112,7 +147,7 @@ struct SavedFormat {
     bytes: Vec<u8>,
 }
 
-fn paste(text: &str) -> Result<PasteResult> {
+fn paste(text: &str, cancel: &Cancel, keys_sent: impl FnOnce()) -> Result<PasteResult> {
     let target = unsafe { GetForegroundWindow() };
     let terminal = terminals::is_terminal(&class_name(target), &exe_path(target));
     let hwnd = create_window()?;
@@ -122,7 +157,7 @@ fn paste(text: &str) -> Result<PasteResult> {
             ..Default::default()
         }
     });
-    let result = transact(hwnd, terminal);
+    let result = transact(hwnd, terminal, cancel, keys_sent);
     unsafe {
         let _ = DestroyWindow(hwnd);
     }
@@ -132,7 +167,12 @@ fn paste(text: &str) -> Result<PasteResult> {
 
 /// Does the steps of the paste. On each error path, the text goes on the clipboard if possible,
 /// so that "Not pasted. Push Ctrl+V." is true.
-fn transact(hwnd: HWND, terminal: bool) -> Result<PasteResult> {
+fn transact(
+    hwnd: HWND,
+    terminal: bool,
+    cancel: &Cancel,
+    keys_sent: impl FnOnce(),
+) -> Result<PasteResult> {
     let saved = match save_clipboard(hwnd) {
         Ok(saved) => saved,
         Err(e) => {
@@ -153,7 +193,27 @@ fn transact(hwnd: HWND, terminal: bool) -> Result<PasteResult> {
             }
         };
     }
-    send_paste_keys(terminal);
+    match send_paste_keys(hwnd, terminal, cancel) {
+        Keys::Sent => keys_sent(),
+        Keys::Cancelled => {
+            // Pump first: a clipboard manager may have asked for the text while we waited.
+            pump_messages(hwnd);
+            if clipboard_unchanged()
+                && let Err(e) = restore_clipboard(hwnd, &saved)
+            {
+                log::error!("paste: cannot restore the clipboard after Escape: {e}");
+            }
+            return Ok(PasteResult::Cancelled);
+        }
+        Keys::ModifiersHeld => {
+            pump_messages(hwnd);
+            if clipboard_unchanged() {
+                // Render the text now, so that it stays on the clipboard after this window closes.
+                publish_text(hwnd)?;
+            }
+            return Ok(PasteResult::NotPasted);
+        }
+    }
     let sent = Instant::now();
 
     let pasted = loop {
@@ -169,8 +229,7 @@ fn transact(hwnd: HWND, terminal: bool) -> Result<PasteResult> {
         }
     };
 
-    let (lost, expected) = TRANSACTION.with_borrow(|t| (t.ownership_lost, t.expected_sequence));
-    let unchanged = !lost && unsafe { GetClipboardSequenceNumber() } == expected;
+    let unchanged = clipboard_unchanged();
     if pasted {
         // If the restore fails, the text stays on the clipboard. The paste is done all the same.
         if unchanged && let Err(e) = restore_clipboard(hwnd, &saved) {
@@ -184,6 +243,12 @@ fn transact(hwnd: HWND, terminal: bool) -> Result<PasteResult> {
         }
         Ok(PasteResult::NotPasted)
     }
+}
+
+/// True while the clipboard still holds this paste's text: nobody else wrote to it.
+fn clipboard_unchanged() -> bool {
+    let (lost, expected) = TRANSACTION.with_borrow(|t| (t.ownership_lost, t.expected_sequence));
+    !lost && unsafe { GetClipboardSequenceNumber() } == expected
 }
 
 fn create_window() -> Result<HWND> {
@@ -498,16 +563,76 @@ fn paste_keys(terminal: bool, held: HeldKeys) -> Vec<(VIRTUAL_KEY, bool)> {
     keys
 }
 
-fn send_paste_keys(terminal: bool) {
+/// Another app (for example, a clipboard manager) made us render the text before the paste keys.
+/// That render is not the target's receipt, and the target would then read the rendered text
+/// without asking us. Publishes again with delayed rendering, so that the target's receipt counts.
+fn republish_after_early_render(hwnd: HWND) {
+    if !TRANSACTION.with_borrow(|t| t.receipt.is_some() && !t.ownership_lost) {
+        return;
+    }
+    match publish_delayed(hwnd) {
+        // Our own EmptyClipboard sends us WM_DESTROYCLIPBOARD: that is not a lost ownership.
+        Ok(()) => TRANSACTION.with_borrow_mut(|t| {
+            t.receipt = None;
+            t.ownership_lost = false;
+        }),
+        Err(e) => log::warn!("paste: cannot publish the text again before the keys: {e}"),
+    }
+}
+
+/// What happened to the paste keys.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Keys {
+    Sent,
+    /// The user pushed Escape before the keys.
+    Cancelled,
+    /// Alt or Win stayed down for `MODIFIER_WAIT`: no keys were sent.
+    ModifiersHeld,
+}
+
+/// The next step before the paste keys. Pure, so that the tests can use it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Step {
+    Send,
+    Wait,
+    Stop(Keys),
+}
+
+fn next_step(cancelled: bool, held: HeldKeys, terminal: bool, waited: Duration) -> Step {
+    if cancelled {
+        Step::Stop(Keys::Cancelled)
+    } else if !must_wait(held, terminal) {
+        Step::Send
+    } else if waited >= MODIFIER_WAIT {
+        Step::Stop(Keys::ModifiersHeld)
+    } else {
+        Step::Wait
+    }
+}
+
+fn send_paste_keys(hwnd: HWND, terminal: bool, cancel: &Cancel) -> Keys {
     let start = Instant::now();
-    let mut held = held_keys();
-    while must_wait(held, terminal) && start.elapsed() < MODIFIER_WAIT {
-        thread::sleep(Duration::from_millis(10));
-        held = held_keys();
-    }
-    if must_wait(held, terminal) {
-        log::warn!("paste keys: modifiers are still down: {held:?}");
-    }
+    let held = loop {
+        let held = held_keys();
+        match next_step(cancel.is_set(), held, terminal, start.elapsed()) {
+            Step::Send => break held,
+            Step::Wait => {
+                // Another app that asks for the clipboard text must not hang while we wait.
+                pump_messages(hwnd);
+                thread::sleep(Duration::from_millis(10));
+            }
+            Step::Stop(keys) => {
+                match keys {
+                    Keys::ModifiersHeld => log::warn!(
+                        "paste keys: modifiers still down after {MODIFIER_WAIT:?}: {held:?}; not sent"
+                    ),
+                    _ => log::info!("paste keys: cancelled before they were sent"),
+                }
+                return keys;
+            }
+        }
+    };
+    republish_after_early_render(hwnd);
     let inputs: Vec<INPUT> = paste_keys(terminal, held)
         .into_iter()
         .map(|(vk, up)| key(vk, up))
@@ -516,6 +641,7 @@ fn send_paste_keys(terminal: bool) {
     if sent as usize != inputs.len() {
         log::error!("paste keys: {} of {} sent", sent, inputs.len());
     }
+    Keys::Sent
 }
 
 fn class_name(hwnd: HWND) -> String {
@@ -605,6 +731,33 @@ mod tests {
                 (VK_V, true),
                 (VK_SHIFT, false)
             ]
+        );
+    }
+
+    #[test]
+    fn paste_keys_wait_for_alt_and_win_and_then_give_up() {
+        let alt = HeldKeys { alt: true, ..NONE };
+        let short = Duration::from_millis(100);
+        assert_eq!(next_step(false, NONE, false, short), Step::Send);
+        assert_eq!(next_step(false, alt, false, short), Step::Wait);
+        assert_eq!(
+            next_step(false, alt, false, MODIFIER_WAIT),
+            Step::Stop(Keys::ModifiersHeld)
+        );
+        // Released in time: the keys go out.
+        assert_eq!(next_step(false, NONE, false, MODIFIER_WAIT), Step::Send);
+    }
+
+    #[test]
+    fn escape_stops_the_paste_keys_while_they_wait() {
+        let win = HeldKeys { win: true, ..NONE };
+        assert_eq!(
+            next_step(true, NONE, false, Duration::ZERO),
+            Step::Stop(Keys::Cancelled)
+        );
+        assert_eq!(
+            next_step(true, win, true, Duration::from_millis(500)),
+            Step::Stop(Keys::Cancelled)
         );
     }
 
@@ -747,5 +900,72 @@ mod tests {
         assert!(receipt);
         assert_eq!(rendered, published);
         assert_eq!(closed, published);
+    }
+
+    /// Reads the clipboard text on another thread while this thread renders it.
+    fn read_clipboard_text(hwnd: HWND) -> String {
+        let reader = thread::spawn(|| unsafe {
+            for _ in 0..50 {
+                if OpenClipboard(None).is_ok() {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(10));
+            }
+            let handle = GetClipboardData(u32::from(CF_UNICODETEXT.0)).unwrap();
+            let memory = HGLOBAL(handle.0);
+            let data = GlobalLock(memory) as *const u16;
+            let len = (0..).take_while(|&i| *data.add(i) != 0).count();
+            let text = String::from_utf16_lossy(std::slice::from_raw_parts(data, len));
+            let _ = GlobalUnlock(memory);
+            let _ = CloseClipboard();
+            text
+        });
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while !reader.is_finished() && Instant::now() < deadline {
+            pump_messages(hwnd);
+            thread::sleep(Duration::from_millis(1));
+        }
+        reader.join().unwrap()
+    }
+
+    /// A clipboard manager reads the text while the paste keys wait for Alt or Win. The target's
+    /// later read must still count as the receipt.
+    #[test]
+    #[ignore = "uses the real clipboard"]
+    fn an_early_render_does_not_hide_the_targets_receipt() {
+        const TEXT: &str = "LiveTyper early render test";
+        let hwnd = create_window().unwrap();
+        TRANSACTION.with_borrow_mut(|t| {
+            *t = Transaction {
+                text: TEXT.encode_utf16().chain([0]).collect(),
+                ..Default::default()
+            }
+        });
+        let saved = save_clipboard(hwnd).unwrap();
+        publish_delayed(hwnd).unwrap();
+
+        // The clipboard manager's read.
+        assert_eq!(read_clipboard_text(hwnd), TEXT);
+        assert!(TRANSACTION.with_borrow(|t| t.receipt.is_some()));
+
+        republish_after_early_render(hwnd);
+        let (receipt, lost) = TRANSACTION.with_borrow(|t| (t.receipt, t.ownership_lost));
+        assert!(receipt.is_none() && !lost);
+        assert!(clipboard_unchanged());
+
+        // The target's read after the keys: a new receipt.
+        assert_eq!(read_clipboard_text(hwnd), TEXT);
+        let receipt = TRANSACTION.with_borrow(|t| t.receipt.is_some());
+        let unchanged = clipboard_unchanged();
+
+        restore_clipboard(hwnd, &saved).unwrap();
+        unsafe {
+            let _ = DestroyWindow(hwnd);
+        }
+        assert!(receipt, "the target's read must render again");
+        assert!(
+            unchanged,
+            "the paste must still restore the user's clipboard"
+        );
     }
 }

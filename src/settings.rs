@@ -48,11 +48,7 @@ impl Default for Settings {
             lookahead_ms: 480,
             recast_interval_ms: 500,
             recast_window_s: 15,
-            release_deadline_ms: if cfg!(target_os = "linux") {
-                10_000
-            } else {
-                2_000
-            },
+            release_deadline_ms: DEFAULT_RELEASE_DEADLINE_MS,
             min_hold_ms: 300,
             live_threads: 0,
             recast_threads: 0,
@@ -61,6 +57,17 @@ impl Default for Settings {
         }
     }
 }
+
+/// The default wait for the last Recast after the release. The Windows Vulkan build decodes fast
+/// enough for 2 s. CPU speech (Linux, and the Windows CPU-only build) can need more for a long
+/// Dictation: on 4 cores the final Recast of a 20 s take took about 3 s. A short take still
+/// pastes as soon as its Recast is done.
+pub const DEFAULT_RELEASE_DEADLINE_MS: u32 =
+    if cfg!(target_os = "linux") || !cfg!(feature = "vulkan") {
+        10_000
+    } else {
+        2_000
+    };
 
 /// When the microphone is open. While it is open, LiveTyper keeps the last seconds of audio in
 /// memory, so that a Dictation can start a moment before the push of the Talk Key.
@@ -140,7 +147,7 @@ recast_interval_ms = 500
 recast_window_s = 15
 
 # After you release the Talk Key, wait at most this long (ms) for the last Recast.
-# Default: 2000 on Windows, 10000 on Linux.
+# Default: 2000 for the Windows Vulkan build, 10000 on Linux and for the Windows CPU-only build.
 # release_deadline_ms = 2000
 
 # A shorter key press (ms) does nothing.
