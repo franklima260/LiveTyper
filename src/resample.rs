@@ -16,6 +16,10 @@ pub struct Resampler {
     history: Vec<f32>,
     /// Position of the next output sample, in `history` index units.
     position: f64,
+    /// Rational sample-rate conversion repeats these fractional phases. Coefficients
+    /// are shared by every output at a phase instead of recomputing trigonometry.
+    phases: usize,
+    coefficients: Vec<f64>,
 }
 
 impl Resampler {
@@ -23,13 +27,40 @@ impl Resampler {
         let step = input_rate as f64 / output_rate as f64;
         // Keep a small margin below the output Nyquist frequency.
         let cutoff = 0.5 * (1.0 / step).min(1.0) * 0.92;
-        Resampler {
+        let mut divisor = input_rate;
+        let mut remainder = output_rate;
+        while remainder != 0 {
+            (divisor, remainder) = (remainder, divisor % remainder);
+        }
+        let phases = (output_rate / divisor) as usize;
+        let mut resampler = Resampler {
             step,
             cutoff,
             half: (8.0 * step.max(1.0)).ceil(),
             history: Vec::new(),
             position: 0.0,
+            phases,
+            coefficients: Vec::new(),
+        };
+        let taps = 2 * resampler.half as usize + 1;
+        // Common microphone rates need only a few KiB. Preserve the original
+        // calculation for unusual, coprime rates rather than allocating a huge table.
+        if step != 1.0
+            && (phases + 1)
+                .checked_mul(taps)
+                .is_some_and(|n| n <= 128 * 1024)
+        {
+            resampler.coefficients.reserve((phases + 1) * taps);
+            // Include phase 1: floating-point accumulation can put an integer
+            // center just below the next integer, rounding its fraction up to 1.
+            for phase in 0..=phases {
+                for tap in 0..taps {
+                    let t = phase as f64 / phases as f64 - (tap as f64 - resampler.half);
+                    resampler.coefficients.push(resampler.kernel(t));
+                }
+            }
         }
+        resampler
     }
 
     pub fn process(&mut self, input: &[f32], output: &mut Vec<f32>) {
@@ -43,9 +74,20 @@ impl Resampler {
             let first = (center - self.half).ceil().max(0.0) as usize;
             let last = (center + self.half).floor() as usize;
             let mut sum = 0.0f64;
-            for (k, &x) in self.history[first..=last].iter().enumerate() {
-                let t = center - (first + k) as f64;
-                sum += x as f64 * self.kernel(t);
+            if self.coefficients.is_empty() {
+                for (k, &x) in self.history[first..=last].iter().enumerate() {
+                    let t = center - (first + k) as f64;
+                    sum += x as f64 * self.kernel(t);
+                }
+            } else {
+                let base = center.floor() as usize;
+                let phase = ((center - base as f64) * self.phases as f64).round() as usize;
+                let half = self.half as usize;
+                let offset = phase * (2 * half + 1) + first + half - base;
+                let weights = &self.coefficients[offset..offset + last - first + 1];
+                for (&x, &weight) in self.history[first..=last].iter().zip(weights) {
+                    sum += x as f64 * weight;
+                }
             }
             output.push(sum as f32);
             self.position += self.step;
@@ -73,6 +115,46 @@ impl Resampler {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    mod reference {
+        include!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/support/reference_resample.rs"
+        ));
+    }
+
+    #[test]
+    fn streamed_signal_matches_the_original_filter() {
+        for rate in [8_000, 16_000, 32_000, 44_100, 44_101, 48_000, 96_000] {
+            let mut state = 260_u32;
+            let input: Vec<f32> = (0..rate / 8)
+                .map(|_| {
+                    state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                    state as f64 as f32 / u32::MAX as f32 * 2.0 - 1.0
+                })
+                .collect();
+            for block in [1, 127, 480, 8192] {
+                let mut original = reference::Resampler::new(rate, 16_000);
+                let mut changed = Resampler::new(rate, 16_000);
+                let mut expected = Vec::new();
+                let mut actual = Vec::new();
+                for chunk in input.chunks(block) {
+                    original.process(chunk, &mut expected);
+                    changed.process(chunk, &mut actual);
+                }
+                assert_eq!(actual.len(), expected.len(), "rate {rate}, block {block}");
+                let max_error = actual
+                    .iter()
+                    .zip(&expected)
+                    .map(|(a, b)| (a - b).abs())
+                    .fold(0.0_f32, f32::max);
+                assert!(max_error < 2e-6, "rate {rate}, block {block}: {max_error}");
+                if rate == 48_000 {
+                    assert_eq!(actual, expected, "48 kHz capture must stay bit-identical");
+                }
+            }
+        }
+    }
 
     fn sine(freq: f64, rate: u32, seconds: f64) -> Vec<f32> {
         (0..(rate as f64 * seconds) as usize)

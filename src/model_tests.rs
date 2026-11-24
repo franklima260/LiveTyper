@@ -70,12 +70,39 @@ struct Rig {
 
 impl Rig {
     fn new(models_dir: PathBuf) -> Rig {
+        Self::with_config(config(models_dir))
+    }
+
+    fn with_config(config: EngineConfig) -> Rig {
         let (sender, events) = mpsc::channel();
-        let engine = Engine::new(config(models_dir), move |event| {
+        let engine = Engine::new(config, move |event| {
             let _ = sender.send((Instant::now(), event));
         });
         Rig { engine, events }
     }
+}
+
+#[test]
+#[ignore = "needs the models and replays a long recording in real time"]
+fn fixed_audio_is_released_without_losing_words_or_onset_statistics() {
+    let dir = Settings::default().models_dir();
+    assert!(dir.join(LIVE_MODEL).is_file() && dir.join(RECAST_MODEL).is_file());
+    let _lock = one_at_a_time();
+    let mut config = config(dir);
+    config.text_trace = false;
+    let rig = Rig::with_config(config);
+    let (samples, expected) = fixture("tts-60s");
+    let expected_onset = crate::engine::speech_onset_ms(&samples);
+    let heard = dictate(&rig, 1, &samples, Feed::RealTime).expect("a Final event");
+    assert!(word_error_rate(&expected, &heard.text) <= MAX_WER);
+    assert!(heard.stats.audio_ms >= 40_000);
+    assert!(
+        heard.stats.retained_audio_ms < 30_000,
+        "{} ms retained",
+        heard.stats.retained_audio_ms
+    );
+    assert_eq!(heard.stats.speech_onset_ms, expected_onset);
+    assert!(heard.stats.trace.is_none());
 }
 
 /// The samples of a 16 kHz mono 16-bit WAV file in tests/fixtures, and the text that it speaks.

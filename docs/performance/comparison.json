@@ -1,0 +1,2859 @@
+{
+  "clips": [
+    {
+      "name": "tts-05s",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 293,
+          "min": 288,
+          "max": 297,
+          "n": 3
+        },
+        "candidate": {
+          "median": 302,
+          "min": 301,
+          "max": 304,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1211,
+          "min": 1203,
+          "max": 1214,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1174,
+          "min": 1170,
+          "max": 1179,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 842,
+          "min": 838,
+          "max": 883,
+          "n": 3
+        },
+        "candidate": {
+          "median": 829,
+          "min": 826,
+          "max": 833,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 1878,
+          "min": 1862,
+          "max": 1888,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1574,
+          "min": 1553,
+          "max": 1575,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 7,
+          "min": 7,
+          "max": 8,
+          "n": 3
+        },
+        "candidate": {
+          "median": 8,
+          "min": 8,
+          "max": 8,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "warm-short",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 284,
+          "min": 273,
+          "max": 304,
+          "n": 3
+        },
+        "candidate": {
+          "median": 293,
+          "min": 273,
+          "max": 318,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1211,
+          "min": 1203,
+          "max": 1212,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1178,
+          "min": 1175,
+          "max": 1182,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 843,
+          "min": 839,
+          "max": 846,
+          "n": 3
+        },
+        "candidate": {
+          "median": 821,
+          "min": 818,
+          "max": 823,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 1848,
+          "min": 1841,
+          "max": 1870,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1585,
+          "min": 1583,
+          "max": 1603,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 8,
+          "min": 8,
+          "max": 8,
+          "n": 3
+        },
+        "candidate": {
+          "median": 8,
+          "min": 8,
+          "max": 8,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "tts-15s",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 469,
+          "min": 429,
+          "max": 499,
+          "n": 3
+        },
+        "candidate": {
+          "median": 537,
+          "min": 531,
+          "max": 566,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1201,
+          "min": 1200,
+          "max": 1212,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1170,
+          "min": 1170,
+          "max": 1171,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 825,
+          "min": 819,
+          "max": 837,
+          "n": 3
+        },
+        "candidate": {
+          "median": 812,
+          "min": 788,
+          "max": 815,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2279,
+          "min": 2193.539370000435,
+          "max": 2282,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2203,
+          "min": 2196,
+          "max": 2258,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 15,
+          "min": 15,
+          "max": 15,
+          "n": 3
+        },
+        "candidate": {
+          "median": 15,
+          "min": 15,
+          "max": 15,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "tts-30s",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 577,
+          "min": 526,
+          "max": 609,
+          "n": 3
+        },
+        "candidate": {
+          "median": 535,
+          "min": 494,
+          "max": 562,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1200,
+          "min": 1200,
+          "max": 1202,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1174,
+          "min": 1173,
+          "max": 1182,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 882,
+          "min": 880,
+          "max": 887,
+          "n": 3
+        },
+        "candidate": {
+          "median": 863,
+          "min": 856,
+          "max": 868,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2638,
+          "min": 2628,
+          "max": 2731,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2669,
+          "min": 2590,
+          "max": 3052,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 23,
+          "min": 23,
+          "max": 24,
+          "n": 3
+        },
+        "candidate": {
+          "median": 23,
+          "min": 22,
+          "max": 23,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "tts-60s",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early, we can watch the boats come into the harbour. In the afternoon, we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbour. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbour. In the afternoon, we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early, we can watch the boats come into the harbour. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 535,
+          "min": 502,
+          "max": 558,
+          "n": 3
+        },
+        "candidate": {
+          "median": 548,
+          "min": 503,
+          "max": 550,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1199,
+          "min": 1197,
+          "max": 1201,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1170,
+          "min": 1170,
+          "max": 1174,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 881,
+          "min": 864,
+          "max": 882,
+          "n": 3
+        },
+        "candidate": {
+          "median": 869,
+          "min": 839,
+          "max": 880,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2869,
+          "min": 2834,
+          "max": 2930,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2957,
+          "min": 2867,
+          "max": 2963,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 3,
+          "min": 1,
+          "max": 3,
+          "n": 3
+        },
+        "candidate": {
+          "median": 3,
+          "min": 1,
+          "max": 3,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 38,
+          "min": 37,
+          "max": 38,
+          "n": 3
+        },
+        "candidate": {
+          "median": 37,
+          "min": 37,
+          "max": 37,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "tts-recast-number",
+      "baseline_texts": [
+        "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home."
+      ],
+      "candidate_texts": [
+        "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 553,
+          "min": 471,
+          "max": 852,
+          "n": 3
+        },
+        "candidate": {
+          "median": 537,
+          "min": 535,
+          "max": 875,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1206,
+          "min": 1205,
+          "max": 1212,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1182,
+          "min": 1178,
+          "max": 1184,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 923,
+          "min": 885,
+          "max": 929,
+          "n": 3
+        },
+        "candidate": {
+          "median": 867,
+          "min": 864,
+          "max": 909,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2699,
+          "min": 2593.6814360001154,
+          "max": 3106,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2710,
+          "min": 2710,
+          "max": 3554,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 0,
+          "max": 1,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 21,
+          "min": 21,
+          "max": 21,
+          "n": 3
+        },
+        "candidate": {
+          "median": 21,
+          "min": 21,
+          "max": 21,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "quiet",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 488,
+          "min": 460,
+          "max": 563,
+          "n": 3
+        },
+        "candidate": {
+          "median": 521,
+          "min": 512,
+          "max": 543,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1205,
+          "min": 1203,
+          "max": 1214,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1174,
+          "min": 1173,
+          "max": 1177,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 790,
+          "min": 716,
+          "max": 839,
+          "n": 3
+        },
+        "candidate": {
+          "median": 705,
+          "min": 704,
+          "max": 755,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2227,
+          "min": 2117,
+          "max": 2229,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2234,
+          "min": 2226,
+          "max": 2240,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 15,
+          "min": 15,
+          "max": 15,
+          "n": 3
+        },
+        "candidate": {
+          "median": 15,
+          "min": 15,
+          "max": 15,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "noisy",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go, When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 497,
+          "min": 495,
+          "max": 625,
+          "n": 3
+        },
+        "candidate": {
+          "median": 594,
+          "min": 577,
+          "max": 709,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1201,
+          "min": 1198,
+          "max": 1202,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1170,
+          "min": 1168,
+          "max": 1171,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 2375,
+          "min": 2259,
+          "max": 2376,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2362,
+          "min": 1900,
+          "max": 2574,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2901,
+          "min": 2739,
+          "max": 3148,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2702,
+          "min": 2645,
+          "max": 2797,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "n": 3
+        },
+        "candidate": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "pauses",
+      "baseline_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table."
+      ],
+      "candidate_texts": [
+        "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 649,
+          "min": 406,
+          "max": 650,
+          "n": 3
+        },
+        "candidate": {
+          "median": 432,
+          "min": 406,
+          "max": 451,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1201,
+          "min": 1196,
+          "max": 1206,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1174,
+          "min": 1174,
+          "max": 1182,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 843,
+          "min": 837,
+          "max": 846,
+          "n": 3
+        },
+        "candidate": {
+          "median": 822,
+          "min": 817,
+          "max": 827,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2065,
+          "min": 1958,
+          "max": 2065,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1851,
+          "min": 1840,
+          "max": 1885,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 14,
+          "min": 14,
+          "max": 15,
+          "n": 3
+        },
+        "candidate": {
+          "median": 14,
+          "min": 14,
+          "max": 14,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "silence",
+      "baseline_texts": [
+        ""
+      ],
+      "candidate_texts": [
+        ""
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 225,
+          "min": 220,
+          "max": 234,
+          "n": 3
+        },
+        "candidate": {
+          "median": 227,
+          "min": 225,
+          "max": 237,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": null,
+        "candidate": null
+      },
+      "visible_word_p95_ms": {
+        "baseline": null,
+        "candidate": null
+      },
+      "checked_word_p95_ms": {
+        "baseline": null,
+        "candidate": null
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "ami-827",
+      "baseline_texts": [
+        "I mean if you already started on on your stuff. We can"
+      ],
+      "candidate_texts": [
+        "I mean if you already started on on your stuff. We can"
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 3
+        },
+        "candidate": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 283,
+          "min": 277,
+          "max": 287,
+          "n": 3
+        },
+        "candidate": {
+          "median": 268,
+          "min": 263,
+          "max": 279,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 612,
+          "min": 612,
+          "max": 613,
+          "n": 3
+        },
+        "candidate": {
+          "median": 589,
+          "min": 583,
+          "max": 594,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 975,
+          "min": 974,
+          "max": 986,
+          "n": 3
+        },
+        "candidate": {
+          "median": 948,
+          "min": 946,
+          "max": 949,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 2203,
+          "min": 2200,
+          "max": 2221,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1657,
+          "min": 1649,
+          "max": 1673,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 7,
+          "min": 7,
+          "max": 8,
+          "n": 3
+        },
+        "candidate": {
+          "median": 8,
+          "min": 8,
+          "max": 8,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "ami-2852",
+      "baseline_texts": [
+        "Yeah."
+      ],
+      "candidate_texts": [
+        "Yeah."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 184,
+          "min": 177,
+          "max": 190,
+          "n": 3
+        },
+        "candidate": {
+          "median": 190,
+          "min": 170,
+          "max": 198,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 586,
+          "min": 579,
+          "max": 593,
+          "n": 3
+        },
+        "candidate": {
+          "median": 619,
+          "min": 598,
+          "max": 628,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": null,
+        "candidate": null
+      },
+      "checked_word_p95_ms": {
+        "baseline": null,
+        "candidate": null
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "ami-4533",
+      "baseline_texts": [
+        "If not, it can't."
+      ],
+      "candidate_texts": [
+        "If not, it can't."
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 245,
+          "min": 244,
+          "max": 259,
+          "n": 3
+        },
+        "candidate": {
+          "median": 229,
+          "min": 216,
+          "max": 230,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1201,
+          "min": 1200,
+          "max": 1212,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1172,
+          "min": 1171,
+          "max": 1174,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 768,
+          "min": 768,
+          "max": 780,
+          "n": 3
+        },
+        "candidate": {
+          "median": 742,
+          "min": 733,
+          "max": 746,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 927.1763600004488,
+          "min": 926.9586059995345,
+          "max": 939.6411960001569,
+          "n": 3
+        },
+        "candidate": {
+          "median": 901.5473260001454,
+          "min": 892.5704870012123,
+          "max": 905.5138209983124,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "name": "ami-6016",
+      "baseline_texts": [
+        "You can't"
+      ],
+      "candidate_texts": [
+        "You can't"
+      ],
+      "word_errors": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "release_to_final_ms": {
+        "baseline": {
+          "median": 233,
+          "min": 215,
+          "max": 241,
+          "n": 3
+        },
+        "candidate": {
+          "median": 226,
+          "min": 213,
+          "max": 226,
+          "n": 3
+        }
+      },
+      "first_visible_ms": {
+        "baseline": {
+          "median": 1417,
+          "min": 1399,
+          "max": 1425,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1422,
+          "min": 1408,
+          "max": 1425,
+          "n": 3
+        }
+      },
+      "visible_word_p95_ms": {
+        "baseline": {
+          "median": 617,
+          "min": 599,
+          "max": 625,
+          "n": 3
+        },
+        "candidate": {
+          "median": 622,
+          "min": 608,
+          "max": 625,
+          "n": 3
+        }
+      },
+      "checked_word_p95_ms": {
+        "baseline": {
+          "median": 616.368877999048,
+          "min": 597.8933109992795,
+          "max": 624.5291509996605,
+          "n": 3
+        },
+        "candidate": {
+          "median": 621.5036210007383,
+          "min": 607.7677960012807,
+          "max": 624.4291890008753,
+          "n": 3
+        }
+      },
+      "checked_revisions_before_release": {
+        "baseline": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "recasts": {
+        "baseline": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "name": "tts-05s",
+      "cpu_s": {
+        "baseline": {
+          "median": 2.76,
+          "min": 2.68,
+          "max": 2.97,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2.0,
+          "min": 1.99,
+          "max": 2.03,
+          "n": 3
+        },
+        "reduction_percent": 27.536231884057962
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 5.296749363000345,
+          "min": 5.29211121499975,
+          "max": 5.301784151999527,
+          "n": 3
+        },
+        "candidate": {
+          "median": 5.296641824999824,
+          "min": 5.295162178999817,
+          "max": 5.29762977899918,
+          "n": 3
+        },
+        "reduction_percent": 0.0020302640950209394
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 52.10743063055937,
+          "min": 50.641414949933676,
+          "max": 56.018878076729834,
+          "n": 3
+        },
+        "candidate": {
+          "median": 37.75977432644441,
+          "min": 37.5814740461053,
+          "max": 38.31902350079858,
+          "n": 3
+        },
+        "reduction_percent": 27.53476064832203
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 223008,
+          "min": 222648,
+          "max": 223784,
+          "n": 3
+        },
+        "candidate": {
+          "median": 216000,
+          "min": 215904,
+          "max": 216168,
+          "n": 3
+        },
+        "reduction_percent": 3.142488161859669
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1541836,
+          "min": 1537732,
+          "max": 1541836,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1537604,
+          "min": 1537604,
+          "max": 1537732,
+          "n": 3
+        },
+        "reduction_percent": 0.27447796004244074
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 1.593805772,
+          "min": 1.579348888,
+          "max": 1.697502768,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.709426264,
+          "min": 1.703169364,
+          "max": 1.722937268,
+          "n": 3
+        },
+        "reduction_percent": -7.254365245202532
+      }
+    },
+    {
+      "name": "warm-short",
+      "cpu_s": {
+        "baseline": {
+          "median": 2.26,
+          "min": 1.99,
+          "max": 2.27,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.43,
+          "min": 1.42,
+          "max": 1.46,
+          "n": 3
+        },
+        "reduction_percent": 36.72566371681416
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 5.287693550000768,
+          "min": 5.278929506001077,
+          "max": 5.306789860000208,
+          "n": 3
+        },
+        "candidate": {
+          "median": 5.29111931800071,
+          "min": 5.267817545000071,
+          "max": 5.315381821999836,
+          "n": 3
+        },
+        "reduction_percent": -0.06478756697128052
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 42.58695104991233,
+          "min": 37.63455618564944,
+          "max": 43.00114251231179,
+          "n": 3
+        },
+        "candidate": {
+          "median": 26.903053212120575,
+          "min": 26.837421623985563,
+          "max": 27.715462571131635,
+          "n": 3
+        },
+        "reduction_percent": 36.827942482686936
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 223860,
+          "min": 223256,
+          "max": 224796,
+          "n": 3
+        },
+        "candidate": {
+          "median": 216768,
+          "min": 216608,
+          "max": 217060,
+          "n": 3
+        },
+        "reduction_percent": 3.168051460734389
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1541836,
+          "min": 1541836,
+          "max": 1541836,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1541836,
+          "min": 1541836,
+          "max": 1541836,
+          "n": 3
+        },
+        "reduction_percent": 0.0
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 1.67816038,
+          "min": 1.676394564,
+          "max": 1.678432444,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.669207176,
+          "min": 1.660737416,
+          "max": 1.68141246,
+          "n": 3
+        },
+        "reduction_percent": 0.5335130126239762
+      }
+    },
+    {
+      "name": "tts-15s",
+      "cpu_s": {
+        "baseline": {
+          "median": 6.86,
+          "min": 6.28,
+          "max": 6.88,
+          "n": 3
+        },
+        "candidate": {
+          "median": 4.52,
+          "min": 4.4,
+          "max": 4.58,
+          "n": 3
+        },
+        "reduction_percent": 34.11078717201167
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 12.276583466000375,
+          "min": 12.23230794400115,
+          "max": 12.306878651999796,
+          "n": 3
+        },
+        "candidate": {
+          "median": 12.359000209000442,
+          "min": 12.356974959999206,
+          "max": 12.393161099000281,
+          "n": 3
+        },
+        "reduction_percent": -0.6713328934578433
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 55.87873873051539,
+          "min": 51.339453100342986,
+          "max": 55.903695766773815,
+          "n": 3
+        },
+        "candidate": {
+          "median": 36.57253761277801,
+          "min": 35.607420216058145,
+          "max": 36.955865928100096,
+          "n": 3
+        },
+        "reduction_percent": 34.55017338677736
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 232780,
+          "min": 230440,
+          "max": 233252,
+          "n": 3
+        },
+        "candidate": {
+          "median": 225244,
+          "min": 223856,
+          "max": 226364,
+          "n": 3
+        },
+        "reduction_percent": 3.2373915284818255
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1570836,
+          "min": 1570836,
+          "max": 1570836,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1570836,
+          "min": 1570836,
+          "max": 1570836,
+          "n": 3
+        },
+        "reduction_percent": 0.0
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 4.059705936,
+          "min": 4.036510296,
+          "max": 4.09670352,
+          "n": 3
+        },
+        "candidate": {
+          "median": 4.139008952,
+          "min": 4.118755108,
+          "max": 4.168870004,
+          "n": 3
+        },
+        "reduction_percent": -1.9534177413385923
+      }
+    },
+    {
+      "name": "tts-30s",
+      "cpu_s": {
+        "baseline": {
+          "median": 15.33,
+          "min": 14.92,
+          "max": 16.05,
+          "n": 3
+        },
+        "candidate": {
+          "median": 9.88,
+          "min": 9.8,
+          "max": 9.94,
+          "n": 3
+        },
+        "reduction_percent": 35.55120678408349
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 24.782449968000947,
+          "min": 24.73033098400083,
+          "max": 24.816703452001093,
+          "n": 3
+        },
+        "candidate": {
+          "median": 24.774449343000015,
+          "min": 24.733272007000778,
+          "max": 24.800225249000505,
+          "n": 3
+        },
+        "reduction_percent": 0.03228343045688087
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 61.98865680333058,
+          "min": 60.120797384944076,
+          "max": 64.76357269246475,
+          "n": 3
+        },
+        "candidate": {
+          "median": 39.83834784080513,
+          "min": 39.556883240147485,
+          "max": 40.188778893413186,
+          "n": 3
+        },
+        "reduction_percent": 35.73284227274197
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 241196,
+          "min": 240252,
+          "max": 241664,
+          "n": 3
+        },
+        "candidate": {
+          "median": 233128,
+          "min": 232348,
+          "max": 236408,
+          "n": 3
+        },
+        "reduction_percent": 3.3449974294764373
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1590960,
+          "min": 1590720,
+          "max": 1592152,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1591748,
+          "min": 1591428,
+          "max": 1593008,
+          "n": 3
+        },
+        "reduction_percent": -0.049529843616435976
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 7.911640048,
+          "min": 7.85271214,
+          "max": 8.304395528,
+          "n": 3
+        },
+        "candidate": {
+          "median": 7.870363904,
+          "min": 7.8379704,
+          "max": 7.887765392,
+          "n": 3
+        },
+        "reduction_percent": 0.5217141294292515
+      }
+    },
+    {
+      "name": "tts-60s",
+      "cpu_s": {
+        "baseline": {
+          "median": 30.34,
+          "min": 30.33,
+          "max": 30.73,
+          "n": 3
+        },
+        "candidate": {
+          "median": 19.23,
+          "min": 18.93,
+          "max": 19.27,
+          "n": 3
+        },
+        "reduction_percent": 36.61832564271589
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 46.71846728899982,
+          "min": 46.68773149200024,
+          "max": 46.74153574400043,
+          "n": 3
+        },
+        "candidate": {
+          "median": 46.7593920599993,
+          "min": 46.717329899000106,
+          "max": 46.76524687000165,
+          "n": 3
+        },
+        "reduction_percent": -0.08759870212848853
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 64.9207941955352,
+          "min": 64.91014793816296,
+          "max": 65.82028943784829,
+          "n": 3
+        },
+        "candidate": {
+          "median": 41.125427754332286,
+          "min": 40.520295232894206,
+          "max": 41.205812627412996,
+          "n": 3
+        },
+        "reduction_percent": 36.6529195091692
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 254336,
+          "min": 252220,
+          "max": 255784,
+          "n": 3
+        },
+        "candidate": {
+          "median": 241648,
+          "min": 241436,
+          "max": 243916,
+          "n": 3
+        },
+        "reduction_percent": 4.988676396577752
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1591252,
+          "min": 1591240,
+          "max": 1591404,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1591748,
+          "min": 1591404,
+          "max": 1592336,
+          "n": 3
+        },
+        "reduction_percent": -0.031170424294835186
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 14.918736664,
+          "min": 14.751444136,
+          "max": 14.930838312,
+          "n": 3
+        },
+        "candidate": {
+          "median": 14.723318948,
+          "min": 14.717805752,
+          "max": 14.740232988,
+          "n": 3
+        },
+        "reduction_percent": 1.3098811273447697
+      }
+    },
+    {
+      "name": "tts-recast-number",
+      "cpu_s": {
+        "baseline": {
+          "median": 10.95,
+          "min": 10.93,
+          "max": 11.48,
+          "n": 3
+        },
+        "candidate": {
+          "median": 6.96,
+          "min": 6.92,
+          "max": 7.05,
+          "n": 3
+        },
+        "reduction_percent": 36.438356164383556
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 19.79809620099877,
+          "min": 19.714810002000377,
+          "max": 20.095264534998933,
+          "n": 3
+        },
+        "candidate": {
+          "median": 19.78225792000012,
+          "min": 19.781395714999235,
+          "max": 20.121786222000082,
+          "n": 3
+        },
+        "reduction_percent": 0.07999901019700717
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 55.440554582524406,
+          "min": 54.490449632692936,
+          "max": 57.98537335837806,
+          "n": 3
+        },
+        "candidate": {
+          "median": 35.03665093256934,
+          "min": 34.98236474159866,
+          "max": 35.18304143109644,
+          "n": 3
+        },
+        "reduction_percent": 36.80320985891914
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255544,
+          "min": 253112,
+          "max": 255784,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242412,
+          "min": 241648,
+          "max": 244144,
+          "n": 3
+        },
+        "reduction_percent": 5.138841060639265
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1582888,
+          "min": 1581876,
+          "max": 1584516,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1579708,
+          "min": 1579284,
+          "max": 1584004,
+          "n": 3
+        },
+        "reduction_percent": 0.2008986106407984
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 6.553171248,
+          "min": 6.523760828,
+          "max": 6.583686044,
+          "n": 3
+        },
+        "candidate": {
+          "median": 6.507762716,
+          "min": 6.503994432,
+          "max": 6.596203692,
+          "n": 3
+        },
+        "reduction_percent": 0.6929245441870346
+      }
+    },
+    {
+      "name": "quiet",
+      "cpu_s": {
+        "baseline": {
+          "median": 6.8,
+          "min": 6.52,
+          "max": 6.88,
+          "n": 3
+        },
+        "candidate": {
+          "median": 4.36,
+          "min": 4.33,
+          "max": 4.47,
+          "n": 3
+        },
+        "reduction_percent": 35.882352941176464
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 12.293874222999875,
+          "min": 12.26539082599993,
+          "max": 12.365879461000077,
+          "n": 3
+        },
+        "candidate": {
+          "median": 12.345885139999154,
+          "min": 12.332595844000025,
+          "max": 12.36846634200083,
+          "n": 3
+        },
+        "reduction_percent": -0.42306368241489256
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 55.44054891088751,
+          "min": 53.03454290920043,
+          "max": 55.636964776329684,
+          "n": 3
+        },
+        "candidate": {
+          "median": 35.31541036190378,
+          "min": 35.11020757326288,
+          "max": 36.14029319723155,
+          "n": 3
+        },
+        "reduction_percent": 36.30039554862978
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255552,
+          "min": 253868,
+          "max": 255784,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242412,
+          "min": 241648,
+          "max": 244144,
+          "n": 3
+        },
+        "reduction_percent": 5.1418106686701766
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1571104,
+          "min": 1571104,
+          "max": 1571116,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1571112,
+          "min": 1571104,
+          "max": 1571128,
+          "n": 3
+        },
+        "reduction_percent": -0.0005091960812331209
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 4.056071864,
+          "min": 4.027001212,
+          "max": 4.131491676,
+          "n": 3
+        },
+        "candidate": {
+          "median": 4.107409904,
+          "min": 4.107256036,
+          "max": 4.111625076,
+          "n": 3
+        },
+        "reduction_percent": -1.265708343475258
+      }
+    },
+    {
+      "name": "noisy",
+      "cpu_s": {
+        "baseline": {
+          "median": 15.65,
+          "min": 15.48,
+          "max": 15.78,
+          "n": 3
+        },
+        "candidate": {
+          "median": 9.85,
+          "min": 9.78,
+          "max": 9.9,
+          "n": 3
+        },
+        "reduction_percent": 37.060702875399365
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 24.70033858900024,
+          "min": 24.699835770999925,
+          "max": 24.827950556998985,
+          "n": 3
+        },
+        "candidate": {
+          "median": 24.83198242099934,
+          "min": 24.819048064000526,
+          "max": 24.94828638599938,
+          "n": 3
+        },
+        "reduction_percent": -0.5329636738571786
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 63.359455351633876,
+          "min": 62.67248148335896,
+          "max": 63.55740061497596,
+          "n": 3
+        },
+        "candidate": {
+          "median": 39.666587359011174,
+          "min": 39.40521801956486,
+          "max": 39.6820841593182,
+          "n": 3
+        },
+        "reduction_percent": 37.39436815094359
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255784,
+          "min": 253868,
+          "max": 255868,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242412,
+          "min": 242076,
+          "max": 244144,
+          "n": 3
+        },
+        "reduction_percent": 5.227848497169485
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1591068,
+          "min": 1589556,
+          "max": 1591316,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1591412,
+          "min": 1590900,
+          "max": 1592164,
+          "n": 3
+        },
+        "reduction_percent": -0.021620697544033618
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 7.880086916,
+          "min": 7.859952256,
+          "max": 7.940144056,
+          "n": 3
+        },
+        "candidate": {
+          "median": 7.908722744,
+          "min": 7.882882696,
+          "max": 7.940403432,
+          "n": 3
+        },
+        "reduction_percent": -0.36339482426084313
+      }
+    },
+    {
+      "name": "pauses",
+      "cpu_s": {
+        "baseline": {
+          "median": 5.07,
+          "min": 4.92,
+          "max": 5.21,
+          "n": 3
+        },
+        "candidate": {
+          "median": 3.13,
+          "min": 3.1,
+          "max": 3.24,
+          "n": 3
+        },
+        "reduction_percent": 38.26429980276135
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 10.95384622200072,
+          "min": 10.708006744000159,
+          "max": 10.954830114000288,
+          "n": 3
+        },
+        "candidate": {
+          "median": 10.762466958000005,
+          "min": 10.735728519999611,
+          "max": 10.778456186000767,
+          "n": 3
+        },
+        "reduction_percent": 1.747142146439229
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 46.280955042109994,
+          "min": 45.94692660944337,
+          "max": 47.563201951253916,
+          "n": 3
+        },
+        "candidate": {
+          "median": 29.082551539667165,
+          "min": 28.875543883444923,
+          "max": 30.059963542906676,
+          "n": 3
+        },
+        "reduction_percent": 37.16086560183209
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255868,
+          "min": 253868,
+          "max": 256112,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242744,
+          "min": 242076,
+          "max": 244144,
+          "n": 3
+        },
+        "reduction_percent": 5.129207247486988
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1564808,
+          "min": 1564484,
+          "max": 1564808,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1564816,
+          "min": 1564808,
+          "max": 1564832,
+          "n": 3
+        },
+        "reduction_percent": -0.0005112448300259587
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 3.623300772,
+          "min": 3.581752668,
+          "max": 3.68819282,
+          "n": 3
+        },
+        "candidate": {
+          "median": 3.53906306,
+          "min": 3.52539356,
+          "max": 3.59504054,
+          "n": 3
+        },
+        "reduction_percent": 2.324888749257825
+      }
+    },
+    {
+      "name": "silence",
+      "cpu_s": {
+        "baseline": {
+          "median": 0.38,
+          "min": 0.37,
+          "max": 0.38,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.3,
+          "min": 0.29,
+          "max": 0.31,
+          "n": 3
+        },
+        "reduction_percent": 21.052631578947366
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 2.2287338000005548,
+          "min": 2.2203709829991567,
+          "max": 2.2352324330004194,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2.235340825000094,
+          "min": 2.234631466999417,
+          "max": 2.2450850820005144,
+          "n": 3
+        },
+        "reduction_percent": -0.29644747163333207
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 17.05003980286499,
+          "min": 16.553088374050564,
+          "max": 17.11425716286008,
+          "n": 3
+        },
+        "candidate": {
+          "median": 13.362522534454722,
+          "min": 12.97341312593742,
+          "max": 13.87253355096878,
+          "n": 3
+        },
+        "reduction_percent": 21.627616774188642
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255860,
+          "min": 253852,
+          "max": 256104,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242744,
+          "min": 242076,
+          "max": 244144,
+          "n": 3
+        },
+        "reduction_percent": 5.126240912999291
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1529860,
+          "min": 1529860,
+          "max": 1529872,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1529868,
+          "min": 1529860,
+          "max": 1529884,
+          "n": 3
+        },
+        "reduction_percent": -0.0005229236662129821
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 0.555927788,
+          "min": 0.554584316,
+          "max": 0.556536604,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.558229412,
+          "min": 0.55606382,
+          "max": 0.561353468,
+          "n": 3
+        },
+        "reduction_percent": -0.4140149223841316
+      }
+    },
+    {
+      "name": "ami-827",
+      "cpu_s": {
+        "baseline": {
+          "median": 1.91,
+          "min": 1.87,
+          "max": 1.97,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.39,
+          "min": 1.38,
+          "max": 1.4,
+          "n": 3
+        },
+        "reduction_percent": 27.225130890052363
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 5.307366037000975,
+          "min": 5.301440666999042,
+          "max": 5.308592233001036,
+          "n": 3
+        },
+        "candidate": {
+          "median": 5.309000287999879,
+          "min": 5.300361604999125,
+          "max": 5.320183114999963,
+          "n": 3
+        },
+        "reduction_percent": -0.030792129043133443
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 35.98771945790422,
+          "min": 35.22591146434424,
+          "max": 37.1597104210382,
+          "n": 3
+        },
+        "candidate": {
+          "median": 26.181953750160197,
+          "min": 26.03595948431952,
+          "max": 26.314883712419167,
+          "n": 3
+        },
+        "reduction_percent": 27.247532923596573
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255860,
+          "min": 253860,
+          "max": 256104,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242744,
+          "min": 242076,
+          "max": 244152,
+          "n": 3
+        },
+        "reduction_percent": 5.126240912999291
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1542588,
+          "min": 1542588,
+          "max": 1542600,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1542596,
+          "min": 1542588,
+          "max": 1542612,
+          "n": 3
+        },
+        "reduction_percent": -0.0005186089869768651
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 1.534410488,
+          "min": 1.522324128,
+          "max": 1.665113424,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.660654736,
+          "min": 1.646129056,
+          "max": 1.664172848,
+          "n": 3
+        },
+        "reduction_percent": -8.227540738759597
+      }
+    },
+    {
+      "name": "ami-2852",
+      "cpu_s": {
+        "baseline": {
+          "median": 0.13,
+          "min": 0.13,
+          "max": 0.13,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.11,
+          "min": 0.1,
+          "max": 0.12,
+          "n": 3
+        },
+        "reduction_percent": 15.384615384615385
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 0.5861349570004677,
+          "min": 0.5796180079996702,
+          "max": 0.593403175000276,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.6182803709998552,
+          "min": 0.5975369789994147,
+          "max": 0.6273298280011659,
+          "n": 3
+        },
+        "reduction_percent": -5.484302482808889
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 22.179192427844953,
+          "min": 21.907533608990136,
+          "max": 22.428564710859355,
+          "n": 3
+        },
+        "candidate": {
+          "median": 17.791281295589727,
+          "min": 16.73536592956165,
+          "max": 19.12869349483203,
+          "n": 3
+        },
+        "reduction_percent": 19.783908483279156
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255852,
+          "min": 253852,
+          "max": 256104,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242744,
+          "min": 242076,
+          "max": 244152,
+          "n": 3
+        },
+        "reduction_percent": 5.123274393008459
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1521972,
+          "min": 1521972,
+          "max": 1521984,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1521980,
+          "min": 1521972,
+          "max": 1521996,
+          "n": 3
+        },
+        "reduction_percent": -0.0005256338487136247
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 0.148808244,
+          "min": 0.146957408,
+          "max": 0.15129478,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.146276572,
+          "min": 0.145703584,
+          "max": 0.149889324,
+          "n": 3
+        },
+        "reduction_percent": 1.7012982157090795
+      }
+    },
+    {
+      "name": "ami-4533",
+      "cpu_s": {
+        "baseline": {
+          "median": 0.27,
+          "min": 0.27,
+          "max": 0.28,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.23,
+          "min": 0.22,
+          "max": 0.24,
+          "n": 3
+        },
+        "reduction_percent": 14.814814814814813
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 1.4082892700007505,
+          "min": 1.407887244999074,
+          "max": 1.4203791540003294,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.3823588539999037,
+          "min": 1.373569244000464,
+          "max": 1.3863167460003751,
+          "n": 3
+        },
+        "reduction_percent": 1.841270579362797
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 19.17219748467274,
+          "min": 19.009008914244976,
+          "max": 19.88795629725193,
+          "n": 3
+        },
+        "candidate": {
+          "median": 16.59072507517252,
+          "min": 15.914825543557109,
+          "max": 17.472726697127392,
+          "n": 3
+        },
+        "reduction_percent": 13.464666278156079
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255852,
+          "min": 253852,
+          "max": 256104,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242744,
+          "min": 242076,
+          "max": 244152,
+          "n": 3
+        },
+        "reduction_percent": 5.123274393008459
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1526328,
+          "min": 1526328,
+          "max": 1526340,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1526336,
+          "min": 1526328,
+          "max": 1526352,
+          "n": 3
+        },
+        "reduction_percent": -0.000524133737966892
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 0.342155476,
+          "min": 0.341427528,
+          "max": 0.342493684,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.34832824,
+          "min": 0.338139048,
+          "max": 0.348738052,
+          "n": 3
+        },
+        "reduction_percent": -1.8040816041184682
+      }
+    },
+    {
+      "name": "ami-6016",
+      "cpu_s": {
+        "baseline": {
+          "median": 0.25,
+          "min": 0.25,
+          "max": 0.25,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.19,
+          "min": 0.19,
+          "max": 0.2,
+          "n": 3
+        },
+        "reduction_percent": 24.0
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 1.4177707499984535,
+          "min": 1.3984946349992242,
+          "max": 1.4252007610011788,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1.4227501820005273,
+          "min": 1.4093200509996677,
+          "max": 1.4252862519988412,
+          "n": 3
+        },
+        "reduction_percent": -0.3512155968854014
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 17.633316246669125,
+          "min": 17.54138833215184,
+          "max": 17.876364609731855,
+          "n": 3
+        },
+        "candidate": {
+          "median": 13.481678619787465,
+          "min": 13.330655489979039,
+          "max": 14.057281631746498,
+          "n": 3
+        },
+        "reduction_percent": 23.544281567943248
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255880,
+          "min": 253852,
+          "max": 256104,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242772,
+          "min": 242104,
+          "max": 244180,
+          "n": 3
+        },
+        "reduction_percent": 5.122713772080667
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 1526428,
+          "min": 1526428,
+          "max": 1526440,
+          "n": 3
+        },
+        "candidate": {
+          "median": 1526436,
+          "min": 1526428,
+          "max": 1526452,
+          "n": 3
+        },
+        "reduction_percent": -0.0005240994007005284
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 0.34398468,
+          "min": 0.343391828,
+          "max": 0.347488648,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.35217858,
+          "min": 0.35082008,
+          "max": 0.352902836,
+          "n": 3
+        },
+        "reduction_percent": -2.382053758905789
+      }
+    },
+    {
+      "name": "unload",
+      "cpu_s": {
+        "baseline": {
+          "median": 0.01,
+          "min": 0.0,
+          "max": 0.01,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.01,
+          "min": 0.0,
+          "max": 0.01,
+          "n": 3
+        },
+        "reduction_percent": 0.0
+      },
+      "wall_s": {
+        "baseline": {
+          "median": 2.998759057998541,
+          "min": 2.9978161939998245,
+          "max": 2.9990440669989766,
+          "n": 3
+        },
+        "candidate": {
+          "median": 2.9974911570006952,
+          "min": 2.9525577219992556,
+          "max": 2.9983544570004597,
+          "n": 3
+        },
+        "reduction_percent": 0.04228085595818776
+      },
+      "one_core_percent": {
+        "baseline": {
+          "median": 0.3334712728362475,
+          "min": 0.0,
+          "max": 0.33357615520308265,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.33361232698367826,
+          "min": 0.0,
+          "max": 0.3386893988724032,
+          "n": 3
+        },
+        "reduction_percent": -0.042298740227630915
+      },
+      "rss_peak_kib": {
+        "baseline": {
+          "median": 255880,
+          "min": 253816,
+          "max": 256068,
+          "n": 3
+        },
+        "candidate": {
+          "median": 242104,
+          "min": 193860,
+          "max": 242772,
+          "n": 3
+        },
+        "reduction_percent": 5.383773643895573
+      },
+      "gpu_reported_total_peak_kib": {
+        "baseline": {
+          "median": 795988,
+          "min": 795988,
+          "max": 795988,
+          "n": 3
+        },
+        "candidate": {
+          "median": 795988,
+          "min": 795988,
+          "max": 795988,
+          "n": 3
+        },
+        "reduction_percent": 0.0
+      },
+      "gpu_engine_s": {
+        "baseline": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "candidate": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "reduction_percent": null
+      }
+    }
+  ],
+  "requires_review": [
+    "tts-30s: checked_word_p95_ms tail increased beyond 10% and 100 ms",
+    "tts-60s: changed output text; inspect paired word/number errors",
+    "tts-recast-number: checked_word_p95_ms tail increased beyond 10% and 100 ms",
+    "tts-recast-number: checked_revisions_before_release increased",
+    "noisy: changed output text; inspect paired word/number errors"
+  ]
+}

@@ -74,7 +74,7 @@ const GAP_MARGIN_MS: i64 = 200;
 const TAIL_GUARD_MS: i64 = 1000;
 /// A Recast while the user speaks checks only the words that end at least this long before the end
 /// of its audio.
-const SETTLE_HOLD_MS: i64 = 1000;
+pub(crate) const SETTLE_HOLD_MS: i64 = 1000;
 /// The end of the checked words goes into the longest pause in this range before the hold.
 const SETTLE_PAUSE_SEARCH_MS: i64 = 1000;
 
@@ -124,6 +124,33 @@ impl Draft {
     pub fn planned_window_start(&self, audio_end_ms: i64, window_ms: i64) -> i64 {
         self.window_cut(audio_end_ms, window_ms)
             .map_or(self.fixed_until_ms, |cut| cut.at_ms)
+    }
+
+    pub fn fixed_until_ms(&self) -> i64 {
+        self.fixed_until_ms
+    }
+
+    /// Extends already-checked audio across proven digital silence. No new word
+    /// is checked here; the engine requires a settled Recast and no Unchecked Words.
+    pub fn extend_silence_until(&mut self, audio_end_ms: i64) {
+        self.checked_until_ms = self.checked_until_ms.max(audio_end_ms - SETTLE_HOLD_MS);
+    }
+
+    fn boundary_context(&self, checked: usize) -> Vec<&str> {
+        let mut context: Vec<_> = self
+            .fixed
+            .iter()
+            .map(String::as_str)
+            .chain(
+                self.checked[..checked]
+                    .iter()
+                    .map(|word| word.text.as_str()),
+            )
+            .rev()
+            .take(MATCH_WORDS)
+            .collect();
+        context.reverse();
+        context
     }
 
     fn window_cut(&self, audio_end_ms: i64, window_ms: i64) -> Option<Cut> {
@@ -196,7 +223,7 @@ impl Draft {
         if boundary_ms != self.fixed_until_ms {
             return false;
         }
-        let mut words = after_boundary(words, boundary_ms);
+        let mut words = after_boundary(words, boundary_ms, &self.boundary_context(0));
         // A preview can hear the format of a number before the settled cut reaches it.
         // Keep that evidence for matching live words, even if the preview cannot check them yet.
         self.preview_numbers
@@ -256,6 +283,7 @@ impl Draft {
     /// Applies the words of the last Recast, which has all of the audio up to `end_ms`. All of its
     /// words after the boundary become checked, in the form that the Recast gives.
     /// Returns false, and changes nothing, if the boundary is old.
+    #[cfg(test)]
     pub fn apply_last_recast(
         &mut self,
         boundary_ms: i64,
@@ -265,7 +293,7 @@ impl Draft {
         if boundary_ms != self.fixed_until_ms {
             return false;
         }
-        self.checked = after_boundary(words, boundary_ms);
+        self.checked = after_boundary(words, boundary_ms, &self.boundary_context(0));
         self.checked_until_ms = end_ms;
         true
     }
@@ -283,17 +311,24 @@ impl Draft {
         if boundary_ms != cut.map_or(self.fixed_until_ms, |cut| cut.at_ms) {
             return false;
         }
-        let words: Vec<_> = after_boundary(words, boundary_ms)
-            .into_iter()
-            .filter(|word| (word.t0_ms + word.t1_ms) / 2 <= end_ms)
-            .collect();
+        let words: Vec<_> = after_boundary(
+            words,
+            boundary_ms,
+            &self.boundary_context(cut.map_or(0, |cut| cut.fix)),
+        )
+        .into_iter()
+        .filter(|word| (word.t0_ms + word.t1_ms) / 2 <= end_ms)
+        .collect();
         if !words.iter().any(|word| has_words(&word.text)) {
             return false;
         }
         if let Some(cut) = cut {
             self.fix_through(cut);
         }
-        self.apply_last_recast(boundary_ms, end_ms, words)
+        // Context has already been resolved against the prefix being fixed.
+        self.checked = words;
+        self.checked_until_ms = end_ms;
+        true
     }
 
     pub fn unusable_recast_fallback(&self, end_ms: i64, window_ms: i64) -> String {
@@ -467,11 +502,52 @@ pub fn has_words(text: &str) -> bool {
 }
 
 /// The words of a Recast whose middle is at or after the boundary.
-fn after_boundary(words: Vec<TimedWord>, boundary_ms: i64) -> Vec<TimedWord> {
+fn after_boundary(words: Vec<TimedWord>, boundary_ms: i64, context: &[&str]) -> Vec<TimedWord> {
+    if let Some(end) = context_end(&words, boundary_ms, context) {
+        return words.into_iter().skip(end + 1).collect();
+    }
     words
         .into_iter()
         .filter(|w| (w.t0_ms + w.t1_ms) / 2 >= boundary_ms)
         .collect()
+}
+
+/// A Recast can shift a context word's midpoint across the fixed cut. Prefer a
+/// unique multi-word text anchor that straddles that cut over the shifted clock.
+/// Repeated single words and ambiguous anchors keep the original time rule.
+fn context_end(words: &[TimedWord], boundary_ms: i64, context: &[&str]) -> Option<usize> {
+    if context.len() < 2 || words.len() < 2 {
+        return None;
+    }
+    let context: Vec<_> = context.iter().map(|word| normal_word(word)).collect();
+    let midpoint = |word: &TimedWord| (word.t0_ms + word.t1_ms) / 2;
+    for length in (2..=context.len().min(words.len())).rev() {
+        let suffix = &context[context.len() - length..];
+        if suffix.iter().any(String::is_empty) || suffix.iter().all(|word| word == &suffix[0]) {
+            continue;
+        }
+        let mut found = None;
+        for start in 0..=words.len() - length {
+            let end = start + length - 1;
+            if midpoint(&words[start]) >= boundary_ms
+                || midpoint(&words[end]).abs_diff(boundary_ms) > 400
+            {
+                continue;
+            }
+            if words[start..=end]
+                .iter()
+                .zip(suffix)
+                .all(|(word, expected)| normal_word(&word.text) == *expected)
+                && found.replace(end).is_some()
+            {
+                return None;
+            }
+        }
+        if found.is_some() {
+            return found;
+        }
+    }
+    None
 }
 
 /// Returns the `new` checked words, but where they differ from the `shown` checked words only in
@@ -647,6 +723,102 @@ mod tests {
             checked: checked.into(),
             unchecked: unchecked.into(),
         }
+    }
+
+    #[test]
+    fn a_shifted_context_word_does_not_repeat_the_last_fixed_word() {
+        // Captured from the long fixture: the old A ended at 26640, but a
+        // later Recast put its midpoint at that same cut (26560..26720).
+        let mut d = Draft {
+            fixed: vec!["the".into(), "square.".into(), "A".into()],
+            fixed_until_ms: 26_640,
+            ..Default::default()
+        };
+        d.apply_recast(
+            26_640,
+            36_699,
+            words(&[
+                ("the", 25_840, 25_920),
+                ("square.", 25_920, 26_560),
+                ("A", 26_560, 26_720),
+                ("friend", 26_720, 26_960),
+                ("told", 26_960, 27_200),
+                ("me", 27_200, 27_440),
+            ]),
+        );
+        assert_eq!(d.view().full(), "the square. A friend told me");
+    }
+
+    #[test]
+    fn context_alignment_preserves_a_real_repeated_phrase() {
+        let mut d = Draft {
+            fixed: vec!["say".into(), "yes".into()],
+            fixed_until_ms: 900,
+            ..Default::default()
+        };
+        d.apply_last_recast(
+            900,
+            1600,
+            words(&[
+                ("say", 500, 700),
+                ("yes", 700, 900),
+                ("say", 900, 1100),
+                ("yes", 1100, 1300),
+            ]),
+        );
+        assert_eq!(d.view().full(), "say yes say yes");
+    }
+
+    #[test]
+    fn a_planned_final_cut_uses_the_words_it_is_about_to_fix_as_context() {
+        #[derive(serde::Deserialize)]
+        struct RecordedWord {
+            text: String,
+            start: i64,
+            end: i64,
+        }
+        #[derive(serde::Deserialize)]
+        struct Case {
+            fixed_until_ms: i64,
+            boundary_ms: i64,
+            end_ms: i64,
+            fixed: Vec<String>,
+            checked: Vec<RecordedWord>,
+            words: Vec<RecordedWord>,
+            expected: String,
+        }
+        let case: Case = toml::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/recast-boundary.toml"
+        )))
+        .unwrap();
+        let timed = |words: Vec<RecordedWord>| {
+            words
+                .into_iter()
+                .map(|word| TimedWord {
+                    text: word.text,
+                    t0_ms: word.start,
+                    t1_ms: word.end,
+                })
+                .collect::<Vec<_>>()
+        };
+        let checked = timed(case.checked);
+        let checked_until_ms = checked
+            .last()
+            .map_or(case.fixed_until_ms, |word| word.t1_ms);
+        let mut d = Draft {
+            fixed: case.fixed,
+            fixed_until_ms: case.fixed_until_ms,
+            checked,
+            checked_until_ms,
+            ..Default::default()
+        };
+        assert_eq!(
+            d.planned_window_start(case.end_ms, 15_000),
+            case.boundary_ms
+        );
+        assert!(d.accept_final_recast(case.boundary_ms, case.end_ms, 15_000, timed(case.words)));
+        assert_eq!(d.view().full(), case.expected);
     }
 
     #[test]

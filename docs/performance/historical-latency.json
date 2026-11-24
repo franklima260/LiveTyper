@@ -1,0 +1,272 @@
+[
+  {
+    "file": "target/performance/baseline/engine-2.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "clips": [
+      {
+        "name": "tts-05s",
+        "release_to_final_ms": 538,
+        "visible_word_p95_ms": 868,
+        "checked_word_p95_ms": 1903
+      },
+      {
+        "name": "warm-short",
+        "release_to_final_ms": 549,
+        "visible_word_p95_ms": 876,
+        "checked_word_p95_ms": 2038
+      },
+      {
+        "name": "tts-15s",
+        "release_to_final_ms": 1255,
+        "visible_word_p95_ms": 853,
+        "checked_word_p95_ms": 2669
+      },
+      {
+        "name": "tts-30s",
+        "release_to_final_ms": 855,
+        "visible_word_p95_ms": 1037,
+        "checked_word_p95_ms": 3508
+      },
+      {
+        "name": "tts-60s",
+        "release_to_final_ms": 919,
+        "visible_word_p95_ms": 910,
+        "checked_word_p95_ms": 4023
+      },
+      {
+        "name": "tts-recast-number",
+        "release_to_final_ms": 803,
+        "visible_word_p95_ms": 904,
+        "checked_word_p95_ms": 3647.58824999999
+      },
+      {
+        "name": "quiet",
+        "release_to_final_ms": 1221,
+        "visible_word_p95_ms": 752,
+        "checked_word_p95_ms": 3250
+      },
+      {
+        "name": "noisy",
+        "release_to_final_ms": 1392,
+        "visible_word_p95_ms": 2590,
+        "checked_word_p95_ms": 3888
+      },
+      {
+        "name": "pauses",
+        "release_to_final_ms": 657,
+        "visible_word_p95_ms": 872,
+        "checked_word_p95_ms": 2085
+      },
+      {
+        "name": "silence",
+        "release_to_final_ms": 305,
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-827",
+        "release_to_final_ms": 391,
+        "visible_word_p95_ms": 999,
+        "checked_word_p95_ms": 2295.0195870000744
+      },
+      {
+        "name": "ami-2852",
+        "release_to_final_ms": 290,
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-4533",
+        "release_to_final_ms": 317,
+        "visible_word_p95_ms": 840,
+        "checked_word_p95_ms": 998.0575550000776
+      },
+      {
+        "name": "ami-6016",
+        "release_to_final_ms": 289,
+        "visible_word_p95_ms": 670,
+        "checked_word_p95_ms": 668.5238519999757
+      }
+    ]
+  },
+  {
+    "file": "target/performance/baseline/engine-3.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "clips": [
+      {
+        "name": "tts-05s",
+        "release_to_final_ms": 527,
+        "visible_word_p95_ms": 878,
+        "checked_word_p95_ms": 2045
+      },
+      {
+        "name": "warm-short",
+        "release_to_final_ms": 601,
+        "visible_word_p95_ms": 882,
+        "checked_word_p95_ms": 2188
+      },
+      {
+        "name": "tts-15s",
+        "release_to_final_ms": 687,
+        "visible_word_p95_ms": 888,
+        "checked_word_p95_ms": 2523
+      },
+      {
+        "name": "tts-30s",
+        "release_to_final_ms": 783,
+        "visible_word_p95_ms": 898,
+        "checked_word_p95_ms": 3654
+      },
+      {
+        "name": "tts-60s",
+        "release_to_final_ms": 762,
+        "visible_word_p95_ms": 930,
+        "checked_word_p95_ms": 4339
+      },
+      {
+        "name": "tts-recast-number",
+        "release_to_final_ms": 651,
+        "visible_word_p95_ms": 1055,
+        "checked_word_p95_ms": 3316
+      },
+      {
+        "name": "quiet",
+        "release_to_final_ms": 864,
+        "visible_word_p95_ms": 855,
+        "checked_word_p95_ms": 2586.6023509999377
+      },
+      {
+        "name": "noisy",
+        "release_to_final_ms": 1200,
+        "visible_word_p95_ms": 2701,
+        "checked_word_p95_ms": 4414
+      },
+      {
+        "name": "pauses",
+        "release_to_final_ms": 561,
+        "visible_word_p95_ms": 854,
+        "checked_word_p95_ms": 2150
+      },
+      {
+        "name": "silence",
+        "release_to_final_ms": 315,
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-827",
+        "release_to_final_ms": 392,
+        "visible_word_p95_ms": 1002,
+        "checked_word_p95_ms": 2213
+      },
+      {
+        "name": "ami-2852",
+        "release_to_final_ms": 222,
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-4533",
+        "release_to_final_ms": 355,
+        "visible_word_p95_ms": 848,
+        "checked_word_p95_ms": 1036.78825099998
+      },
+      {
+        "name": "ami-6016",
+        "release_to_final_ms": 304,
+        "visible_word_p95_ms": 684,
+        "checked_word_p95_ms": 682.9538409999259
+      }
+    ]
+  },
+  {
+    "file": "target/performance/baseline/engine-4.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "clips": [
+      {
+        "name": "tts-05s",
+        "release_to_final_ms": 655,
+        "visible_word_p95_ms": 884,
+        "checked_word_p95_ms": 2027
+      },
+      {
+        "name": "warm-short",
+        "release_to_final_ms": 553,
+        "visible_word_p95_ms": 870,
+        "checked_word_p95_ms": 2155
+      },
+      {
+        "name": "tts-15s",
+        "release_to_final_ms": 657,
+        "visible_word_p95_ms": 824,
+        "checked_word_p95_ms": 2796
+      },
+      {
+        "name": "tts-30s",
+        "release_to_final_ms": 775,
+        "visible_word_p95_ms": 965,
+        "checked_word_p95_ms": 3484
+      },
+      {
+        "name": "tts-60s",
+        "release_to_final_ms": 1474,
+        "visible_word_p95_ms": 994,
+        "checked_word_p95_ms": 4083
+      },
+      {
+        "name": "tts-recast-number",
+        "release_to_final_ms": 1191,
+        "visible_word_p95_ms": 908,
+        "checked_word_p95_ms": 3288
+      },
+      {
+        "name": "quiet",
+        "release_to_final_ms": 582,
+        "visible_word_p95_ms": 801,
+        "checked_word_p95_ms": 2705.1731400000062
+      },
+      {
+        "name": "noisy",
+        "release_to_final_ms": 1284,
+        "visible_word_p95_ms": 2449,
+        "checked_word_p95_ms": 4017
+      },
+      {
+        "name": "pauses",
+        "release_to_final_ms": 1165,
+        "visible_word_p95_ms": 853,
+        "checked_word_p95_ms": 2269.0845370000716
+      },
+      {
+        "name": "silence",
+        "release_to_final_ms": 285,
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-827",
+        "release_to_final_ms": 367,
+        "visible_word_p95_ms": 1001,
+        "checked_word_p95_ms": 1914
+      },
+      {
+        "name": "ami-2852",
+        "release_to_final_ms": 220,
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-4533",
+        "release_to_final_ms": 297,
+        "visible_word_p95_ms": 817,
+        "checked_word_p95_ms": 975.394841000043
+      },
+      {
+        "name": "ami-6016",
+        "release_to_final_ms": 277,
+        "visible_word_p95_ms": 658,
+        "checked_word_p95_ms": 656.6029210000124
+      }
+    ]
+  }
+]

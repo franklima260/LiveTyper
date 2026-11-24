@@ -1,0 +1,10 @@
+{
+  "status": "deferred; neither Q4 model was acquired or benchmarked; Q8 defaults retained",
+  "expected_combined_bytes": 960861536,
+  "first_transfer_bytes": 2359296,
+  "observed_transfer_window_s": 88,
+  "approximate_bytes_per_s_excluding_connection_setup": 26810.18181818182,
+  "alternate_attempt": "curl: (28) Connection timed out after 11859 milliseconds\nstatus=302 bytes=0 bytes_per_second=131 seconds=20.857641\n",
+  "metadata": "model-availability.json",
+  "limitations": "Partial transfer is not a validated GGUF. No Q4 quality, speed or power claims."
+}

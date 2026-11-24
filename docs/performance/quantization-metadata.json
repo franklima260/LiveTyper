@@ -1,0 +1,32 @@
+{
+  "nemotron-speech-streaming-en-0.6b": {
+    "revision": "7df420cc3fb915a3b334560dac712af44fc41ef5",
+    "files": [
+      {
+        "rfilename": "nemotron-speech-streaming-en-0.6b-Q4_K_M.gguf",
+        "blobId": "48990baecdddb862d9533a3e1df1d7c9adf01337",
+        "size": 475436032,
+        "lfs": {
+          "sha256": "dc959ca31499b114e395c44eb4f0778968f20e5cfb03305a08a39925b2da8e1e",
+          "size": 475436032,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  "parakeet-tdt-0.6b-v3": {
+    "revision": "d8d8c32cb2017c57e5307767343e97870f8a7f53",
+    "files": [
+      {
+        "rfilename": "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+        "blobId": "d7b9cf256de005c72c12df6bf3a70aa904a7fb8d",
+        "size": 485425504,
+        "lfs": {
+          "sha256": "b68557be1e3c40207fd7c4bd9d63f1d3316b963f15325bfb0cc16a8bb0ffd181",
+          "size": 485425504,
+          "pointerSize": 134
+        }
+      }
+    ]
+  }
+}

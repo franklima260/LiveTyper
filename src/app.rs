@@ -694,7 +694,7 @@ impl App {
         match id {
             TIMER_LEVEL => {
                 if let Some(audio) = &self.audio {
-                    self.pad.set_level(audio.level());
+                    self.pad.set_level(audio.take_level().unwrap_or_default());
                 }
             }
             TIMER_DEADLINE => {

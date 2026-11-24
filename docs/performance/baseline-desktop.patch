@@ -1,0 +1,43 @@
+--- a/src/linux.rs
++++ b/src/linux.rs
+@@ -1,9 +1,14 @@
+ //! Linux desktop integration for the shared dictation engine.
+
++#[path = "linux/a11y.rs"]
+ mod a11y;
++#[path = "linux/pad.rs"]
+ mod pad;
++#[path = "linux/portal.rs"]
+ mod portal;
++#[path = "linux/trace_window.rs"]
+ mod trace_window;
++#[path = "linux/tray.rs"]
+ mod tray;
+
+ use std::cell::{Cell, RefCell};
+@@ -169,11 +174,15 @@
+ }
+
+ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
++    run_with_id(settings, warning, APP_ID)
++}
++
++pub(crate) fn run_with_id(settings: Settings, warning: Option<String>, application_id: &str) -> Result<(), String> {
+     gtk4::init().map_err(|e| e.to_string())?;
+     let layer_shell = gtk4_layer_shell::is_supported();
+
+     let open_trace = std::env::args().any(|arg| arg == "--text-trace");
+-    let application = gtk4::Application::builder().application_id(APP_ID).build();
++    let application = gtk4::Application::builder().application_id(application_id).build();
+     // Memory only; it exists only while the setting is on (ADR 0010).
+     let trace_store: Option<SharedStore> = settings.text_trace.then(|| {
+         Rc::new(RefCell::new(TraceStore::new(
+@@ -217,7 +226,7 @@
+     } else {
+         let trigger = crate::hotkey::Chord::parse(&settings.talk_key)?.portal_trigger();
+         let (bus, shortcuts) = glib::MainContext::default().block_on(async {
+-            let bus = portal::connect(APP_ID).await?;
++            let bus = portal::connect(application_id).await?;
+             let shortcuts = portal::Shortcuts::new(&bus, &trigger, on_key.clone()).await?;
+             Ok::<_, String>((bus, shortcuts))
+         })?;

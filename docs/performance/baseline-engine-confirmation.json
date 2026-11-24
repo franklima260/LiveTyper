@@ -1,0 +1,3254 @@
+[
+  {
+    "file": "target/performance/confirmation-final/baseline-1.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "tts-05s",
+        "wall_s": 5.296749363000345,
+        "cpu_s": 2.76,
+        "one_core_percent": 52.10743063055937,
+        "rss_start_kib": 17844,
+        "rss_end_kib": 222932,
+        "rss_peak_kib": 223008,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 1515344,
+        "gpu_reported_total_peak_kib": 1537732,
+        "gpu_engine_s": 1.697502768,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 197.47961028827936
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.76,
+            "voluntary_per_s": 220.89019506432777
+          }
+        ]
+      },
+      {
+        "name": "warm-short",
+        "wall_s": 5.306789860000208,
+        "cpu_s": 2.26,
+        "one_core_percent": 42.58695104991233,
+        "rss_start_kib": 223484,
+        "rss_end_kib": 223828,
+        "rss_peak_kib": 223860,
+        "gpu_reported_total_start_kib": 1515344,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.678432444,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 197.10597698322258
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.33,
+            "voluntary_per_s": 203.32442558785579
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.55,
+            "voluntary_per_s": 22.047226870972317
+          }
+        ]
+      },
+      {
+        "name": "tts-15s",
+        "wall_s": 12.23230794400115,
+        "cpu_s": 6.28,
+        "one_core_percent": 51.339453100342986,
+        "rss_start_kib": 225096,
+        "rss_end_kib": 233252,
+        "rss_peak_kib": 233252,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1520024,
+        "gpu_reported_total_peak_kib": 1570836,
+        "gpu_engine_s": 4.09670352,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 196.85573736564638
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.8,
+            "voluntary_per_s": 194.2397142777308
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.75,
+            "voluntary_per_s": 13.080115439577831
+          }
+        ]
+      },
+      {
+        "name": "tts-30s",
+        "wall_s": 24.816703452001093,
+        "cpu_s": 14.92,
+        "one_core_percent": 60.120797384944076,
+        "rss_start_kib": 233620,
+        "rss_end_kib": 241196,
+        "rss_peak_kib": 241196,
+        "gpu_reported_total_start_kib": 1520024,
+        "gpu_reported_total_end_kib": 1520476,
+        "gpu_reported_total_peak_kib": 1590720,
+        "gpu_engine_s": 8.304395528,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.16559088775563
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.64,
+            "voluntary_per_s": 192.9748650646764
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.69,
+            "voluntary_per_s": 8.099383561912708
+          }
+        ]
+      },
+      {
+        "name": "tts-60s",
+        "wall_s": 46.74153574400043,
+        "cpu_s": 30.34,
+        "one_core_percent": 64.91014793816296,
+        "rss_start_kib": 247716,
+        "rss_end_kib": 252168,
+        "rss_peak_kib": 252220,
+        "gpu_reported_total_start_kib": 1520476,
+        "gpu_reported_total_end_kib": 1520868,
+        "gpu_reported_total_peak_kib": 1591404,
+        "gpu_engine_s": 14.918736664,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.11,
+            "voluntary_per_s": 197.06241682874722
+          },
+          {
+            "name": "engine",
+            "cpu_s": 3.46,
+            "voluntary_per_s": 190.3660172556935
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 6.88,
+            "voluntary_per_s": 9.028372587312054
+          }
+        ]
+      },
+      {
+        "name": "tts-recast-number",
+        "wall_s": 19.714810002000377,
+        "cpu_s": 10.93,
+        "one_core_percent": 55.440554582524406,
+        "rss_start_kib": 252168,
+        "rss_end_kib": 253060,
+        "rss_peak_kib": 253112,
+        "gpu_reported_total_start_kib": 1520868,
+        "gpu_reported_total_end_kib": 1520676,
+        "gpu_reported_total_peak_kib": 1581876,
+        "gpu_engine_s": 6.553171248,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 197.2628698732273
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.33,
+            "voluntary_per_s": 193.96585610573956
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 2.68,
+            "voluntary_per_s": 9.231638548965638
+          }
+        ]
+      },
+      {
+        "name": "quiet",
+        "wall_s": 12.365879461000077,
+        "cpu_s": 6.88,
+        "one_core_percent": 55.636964776329684,
+        "rss_start_kib": 253060,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253868,
+        "gpu_reported_total_start_kib": 1520676,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1571104,
+        "gpu_engine_s": 4.131491676,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.39801020206505
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.85,
+            "voluntary_per_s": 192.78855236449124
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.73,
+            "voluntary_per_s": 6.873752915680266
+          }
+        ]
+      },
+      {
+        "name": "noisy",
+        "wall_s": 24.699835770999925,
+        "cpu_s": 15.48,
+        "one_core_percent": 62.67248148335896,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253868,
+        "gpu_reported_total_start_kib": 1520292,
+        "gpu_reported_total_end_kib": 1520484,
+        "gpu_reported_total_peak_kib": 1589556,
+        "gpu_engine_s": 7.859952256,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 196.92438626295734
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.7,
+            "voluntary_per_s": 192.0255682658731
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.53,
+            "voluntary_per_s": 13.886732008263644
+          }
+        ]
+      },
+      {
+        "name": "pauses",
+        "wall_s": 10.708006744000159,
+        "cpu_s": 4.92,
+        "one_core_percent": 45.94692660944337,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253868,
+        "gpu_reported_total_start_kib": 1520484,
+        "gpu_reported_total_end_kib": 1520676,
+        "gpu_reported_total_peak_kib": 1564808,
+        "gpu_engine_s": 3.581752668,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 196.8620351477777
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.67,
+            "voluntary_per_s": 192.84634847256214
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.29,
+            "voluntary_per_s": 20.451985624935162
+          }
+        ]
+      },
+      {
+        "name": "silence",
+        "wall_s": 2.2287338000005548,
+        "cpu_s": 0.38,
+        "one_core_percent": 17.05003980286499,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253852,
+        "gpu_reported_total_start_kib": 1520676,
+        "gpu_reported_total_end_kib": 1520868,
+        "gpu_reported_total_peak_kib": 1529860,
+        "gpu_engine_s": 0.555927788,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 195.62677247497726
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.14,
+            "voluntary_per_s": 196.0754577329474
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.08,
+            "voluntary_per_s": 28.267171252118274
+          }
+        ]
+      },
+      {
+        "name": "ami-827",
+        "wall_s": 5.307366037000975,
+        "cpu_s": 1.91,
+        "one_core_percent": 35.98771945790422,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253860,
+        "gpu_reported_total_start_kib": 1520868,
+        "gpu_reported_total_end_kib": 1520100,
+        "gpu_reported_total_peak_kib": 1542588,
+        "gpu_engine_s": 1.534410488,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 196.89616143198907
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.33,
+            "voluntary_per_s": 202.73710019217248
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.47,
+            "voluntary_per_s": 21.667998626486835
+          }
+        ]
+      },
+      {
+        "name": "ami-2852",
+        "wall_s": 0.593403175000276,
+        "cpu_s": 0.13,
+        "one_core_percent": 21.907533608990136,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253852,
+        "gpu_reported_total_start_kib": 1520100,
+        "gpu_reported_total_end_kib": 1521060,
+        "gpu_reported_total_peak_kib": 1521972,
+        "gpu_engine_s": 0.148808244,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.1678024809112
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 190.42702290891424
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 18.537143822991652
+          }
+        ]
+      },
+      {
+        "name": "ami-4533",
+        "wall_s": 1.4082892700007505,
+        "cpu_s": 0.27,
+        "one_core_percent": 19.17219748467274,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253852,
+        "gpu_reported_total_start_kib": 1521060,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1526328,
+        "gpu_engine_s": 0.342155476,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.4026259532971
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.13,
+            "voluntary_per_s": 218.7050676029335
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 8.52097665985455
+          }
+        ]
+      },
+      {
+        "name": "ami-6016",
+        "wall_s": 1.3984946349992242,
+        "cpu_s": 0.25,
+        "one_core_percent": 17.876364609731855,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 253816,
+        "rss_peak_kib": 253852,
+        "gpu_reported_total_start_kib": 1520292,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1526428,
+        "gpu_engine_s": 0.34398468,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 196.6400107070504
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.13,
+            "voluntary_per_s": 218.09164823872862
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 55.77425758236339
+          }
+        ]
+      },
+      {
+        "name": "unload",
+        "wall_s": 2.9990440669989766,
+        "cpu_s": 0.0,
+        "one_core_percent": 0.0,
+        "rss_start_kib": 253816,
+        "rss_end_kib": 150904,
+        "rss_peak_kib": 253816,
+        "gpu_reported_total_start_kib": 795988,
+        "gpu_reported_total_end_kib": 36572,
+        "gpu_reported_total_peak_kib": 795988,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.6668791639334997
+          }
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "name": "tts-05s",
+        "audio_ms": 4990,
+        "load_ms": 432,
+        "first_live_ms": 779,
+        "release_to_final_ms": 293,
+        "recasts": 8,
+        "recast_total_ms": 1413,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 13,
+        "first_visible_ms": 1211,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 16,
+          "reference_words": 16,
+          "visible_lags_ms": [
+                               891, 571, 837, 677, 357, 705, 65, 346, 676, 436, 715, 555,
+                               838, 598, 278, 426
+          ],
+          "checked_lags_ms": [
+                               1862, 1542, 1222, 1571, 1251, 1091, 1986, 1666, 1506, 1266, 1487, 1327,
+                               1535.721966000201, 1295.721966000201, 975.7219660002011, 495.72196600020106
+          ]
+        },
+        "visible_word_p95_ms": 838,
+        "checked_word_p95_ms": 1862
+      },
+      {
+        "name": "warm-short",
+        "audio_ms": 4990,
+        "load_ms": -1,
+        "first_live_ms": 1212,
+        "release_to_final_ms": 304,
+        "recasts": 8,
+        "recast_total_ms": 1408,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1212,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 16,
+          "reference_words": 16,
+          "visible_lags_ms": [
+                               892, 572, 839, 679, 359, 704, 64, 341, 687, 447, 728, 568,
+                               837, 597, 277, 417
+          ],
+          "checked_lags_ms": [
+                               1848, 1528, 1208, 1567, 1247, 1592, 1999, 1679, 1519, 1279, 1501, 1341,
+                               1546.007604000115, 1306.007604000115, 986.007604000115, 506.00760400011495
+          ]
+        },
+        "visible_word_p95_ms": 839,
+        "checked_word_p95_ms": 1848
+      },
+      {
+        "name": "tts-15s",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1200,
+        "release_to_final_ms": 429,
+        "recasts": 15,
+        "recast_total_ms": 3929,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 32,
+        "first_visible_ms": 1200,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 45,
+          "reference_words": 45,
+          "visible_lags_ms": [
+                               880, 560, 844, 684, 364, 700, 140, 340, 688, 448, 727, 567,
+                               847, 687, 527, 619, 459, 299, 662, 502, 262, 353, 113, 706,
+                               386, 518, 358, 696, 536, 136, 501, 341, 699, 539, 794, 554,
+                               474, 154, 568, 328, 611, 211, 819, 579, 0
+          ],
+          "checked_lags_ms": [
+                               1853, 2059, 1739, 1579, 1259, 1099, 1554, 1154, 1518, 1278, 1511, 1351,
+                               1630, 1470, 1310, 1713, 1553, 1393, 1153, 1826, 1586, 2184, 1944, 1704,
+                               1384, 2235, 2075, 1835, 1675, 2439, 2279, 2119, 1879, 1719, 1479, 2484,
+                               2404, 2084, 1844, 1604, 2151.7907010001363, 1751.7907010001363, 1591.7907010001363, 1351.7907010001363, 631.7907010001363
+          ]
+        },
+        "visible_word_p95_ms": 819,
+        "checked_word_p95_ms": 2279
+      },
+      {
+        "name": "tts-30s",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1200,
+        "release_to_final_ms": 609,
+        "recasts": 24,
+        "recast_total_ms": 8127,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 63,
+        "first_visible_ms": 1200,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 96,
+          "reference_words": 96,
+          "visible_lags_ms": [
+                               880, 480, 760, 680, 360, 630, 150, 334, 681, 441, 721, 561,
+                               842, 682, 522, 614, 454, 294, 654, 494, 254, 369, 129, 485,
+                               165, 525, 365, 670, 510, 110, 506, 346, 616, 536, 805, 565,
+                               485, 165, 534, 294, 627, 307, 671, 511, 31, 360, 609, 1009,
+                               849, 529, 289, 701, 141, 505, 265, 596, 436, 196, 725, 485,
+                               769, 529, 369, 831, 909, 429, 759, 439, 902, 502, 918, 598,
+                               198, 758, 678, 438, 585, 345, 276, 887, 487, 688, 528, 208,
+                               540, 380, 300, 500, 763, 603, 443, 887, 727, 567, 327, 220
+          ],
+          "checked_lags_ms": [
+                               1865, 1465, 1145, 1575, 1255, 1015, 2057, 1657, 1497, 1257, 1506, 1346,
+                               1625, 1465, 1305, 1729, 1569, 1409, 2041, 1881, 1641, 1241, 1901, 1661,
+                               1341, 2198, 2038, 1798, 1638, 1238, 2214, 2054, 1814, 1734, 1414, 2271,
+                               2191, 1871, 1631, 1391, 2447, 2127, 1887, 1727, 2638, 2478, 2078, 1918,
+                               1758, 1438, 2486, 2406, 1846, 1606, 1366, 2577, 2417, 2177, 2097, 1857,
+                               1537, 2742, 2582, 2342, 2022, 1542, 2797, 2477, 2317, 1917, 1757, 1437,
+                               2796, 2636, 2556, 2316, 2076, 1836, 2982, 2742, 2342, 2182, 2022, 1702,
+                               1542, 1382, 1302, 2220, 1980, 1820, 1660, 2093.557691999449, 1933.5576919994492, 1773.5576919994492, 1533.5576919994492, 813.5576919994492
+          ]
+        },
+        "visible_word_p95_ms": 887,
+        "checked_word_p95_ms": 2638
+      },
+      {
+        "name": "tts-60s",
+        "audio_ms": 46172,
+        "load_ms": -1,
+        "first_live_ms": 1201,
+        "release_to_final_ms": 558,
+        "recasts": 38,
+        "recast_total_ms": 15446,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference_words": 191,
+        "word_errors": 1,
+        "wer": 0.005235602094240838,
+        "draft_events": 115,
+        "first_visible_ms": 1201,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1,
+        "word_timing": {
+          "eligible_words": 191,
+          "reference_words": 191,
+          "visible_lags_ms": [
+                               881, 481, 762, 682, 362, 612, 132, 348, 682, 442, 718, 558,
+                               838, 678, 518, 625, 465, 305, 667, 507, 267, 365, 125, 483,
+                               163, 523, 363, 619, 459, 59, 607, 447, 595, 515, 945, 705,
+                               625, 305, 515, 275, 910, 510, 657, 497, 17, 364, 574, 1004,
+                               844, 524, 364, 880, 320, 504, 264, 595, 435, 195, 732, 492,
+                               760, 520, 360, 856, 904, 424, 758, 438, 894, 494, 923, 603,
+                               203, 750, 670, 430, 584, 424, 275, 825, 425, 683, 523, 283,
+                               620, 460, 300, 744, 759, 599, 439, 882, 722, 562, 402, 528,
+                               863, 623, 463, 223, 675, 595, 355, 444, 725, 565, 485, 590,
+                               781, 541, 301, 660, 500, 933, 693, 642, 482, 844, 764, 444,
+                               364, 798, 478, 238, 503, 23, 551, 471, 720, 560, 845, 765,
+                               605, 365, 913, 593, 748, 588, 428, 805, 725, 165, 1457, 609,
+                               449, 289, 620, 300, 140, 588, 428, 440, 120, 826, 666, 426,
+                               525, 365, 205, 455, 295, 944, 464, 621, 301, 141, 396, 578,
+                               557, 477, 317, 586, 506, 346, 106, 715, 555, 568, 328, 594,
+                               354, 274, 617, 457, 297, 506, 346, 600, 200, 0, 19
+          ],
+          "checked_lags_ms": [
+                               1852, 1452, 1132, 1570, 1250, 1010, 2054, 1654, 1494, 1254, 1486, 1326,
+                               1544, 1384, 1224, 1489, 1329, 2003, 1763, 1603, 1363, 1841, 1601, 1361,
+                               1968, 1728, 1568, 1328, 1168, 1905, 1745, 1585, 1345, 1265, 2213, 1973,
+                               1893, 1573, 1333, 2494, 2334, 1934, 1774, 1614, 2435, 2275, 1875, 1715,
+                               1555, 2732, 2572, 2412, 1852, 1612, 1372, 2603, 2443, 2203, 2123, 1883,
+                               1563, 2734, 2574, 2334, 2014, 1534, 2787, 2467, 2307, 1907, 1747, 1427,
+                               2719, 2559, 2479, 2239, 1999, 1839, 2925, 2685, 2285, 2125, 1965, 1725,
+                               1565, 1405, 2608, 2208, 1968, 1808, 1648, 1488, 2708, 2548, 2388, 1908,
+                               1748, 1508, 3039, 2799, 2479, 2399, 2159, 1919, 1599, 3098, 3018, 2378,
+                               2218, 1978, 1738, 1498, 1338, 2398, 2158, 1758, 1598, 2743, 2663, 2343,
+                               2263, 2183, 1863, 1623, 3065, 2585, 2425, 2345, 2185, 2025, 1705, 3457,
+                               3297, 3057, 2897, 2577, 2337, 2177, 2017, 1457, 2508, 2428, 1868, 1708,
+                               1548, 1388, 1228, 2290, 2130, 1970, 1810, 3026, 2706, 2546, 2386, 2146,
+                               1906, 1746, 1586, 3127, 2967, 2807, 2327, 2167, 1847, 1687, 2930, 2290,
+                               1970, 1890, 1730, 1410, 2842, 2682, 2442, 2282, 2122, 1802, 1562, 2869,
+                               2629, 2549, 2309, 2149, 1989, 1669, 1509, 1940.222251999512, 1540.222251999512, 1220.222251999512, 740.2222519995121
+          ]
+        },
+        "visible_word_p95_ms": 882,
+        "checked_word_p95_ms": 2930
+      },
+      {
+        "name": "tts-recast-number",
+        "audio_ms": 19229,
+        "load_ms": -1,
+        "first_live_ms": 1205,
+        "release_to_final_ms": 471,
+        "recasts": 21,
+        "recast_total_ms": 6190,
+        "selection": "recast",
+        "text": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at nine thirty and ends at eleven forty five. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference_words": 56,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 52,
+        "first_visible_ms": 1205,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 56,
+          "reference_words": 56,
+          "visible_lags_ms": [
+                               885, 645, 485, 85, 446, 619, 459, 299, 259, 364, 563, 403,
+                               441, 533, 373, 213, 13, 118, 630, 390, 207, 382, 580, 420,
+                               816, 416, 176, 0, 775, 912, 512, 843, 43, 651, 916, 596,
+                               955, 0, 0, 0, 713, 473, 313, 434, 354, 114, 305, 506,
+                               186, 518, 278, 478, 696, 456, 534, 54
+          ],
+          "checked_lags_ms": [
+                               1347, 1107, 1471, 1578, 1338, 1525, 1365, 1205, 1579, 1179, 1346, 1186,
+                               1225, 1638, 1478, 1318, 1416, 2098, 1778, 1538, 1903, 1583, 1183, 2109,
+                               1949, 1549, 2296, 1416, 1256, 1897, 1497, 1337, 1755, 1755, 1435, 2468,
+                               2308, 2145, 2145, 2145, 1825, 1585, 1425, 2038, 1958, 1718, 1398, 3313.6814360001154,
+                               2993.6814360001154, 2833.6814360001154, 2593.6814360001154, 2193.6814360001154, 1793.6814360001154, 1553.6814360001154, 1153.6814360001154, 673.6814360001154
+          ]
+        },
+        "visible_word_p95_ms": 885,
+        "checked_word_p95_ms": 2593.6814360001154
+      },
+      {
+        "name": "quiet",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1214,
+        "release_to_final_ms": 563,
+        "recasts": 15,
+        "recast_total_ms": 4084,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 31,
+        "first_visible_ms": 1214,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 45,
+          "reference_words": 45,
+          "visible_lags_ms": [
+                               894, 574, 840, 680, 360, 705, 145, 346, 678, 438, 717, 557,
+                               839, 679, 519, 628, 468, 308, 656, 496, 256, 361, 41, 481,
+                               161, 523, 363, 669, 509, 109, 506, 346, 648, 568, 248, 568,
+                               488, 168, 537, 297, 618, 218, 870, 630, 0
+          ],
+          "checked_lags_ms": [
+                               1849, 1529, 1209, 1569, 1249, 1089, 2069, 1669, 1509, 1269, 1503, 1343,
+                               1640, 1480, 1320, 1721, 1561, 1401, 1161, 1878, 1638, 1238, 1836, 1676,
+                               1356, 2229, 2069, 1829, 1669, 2455, 2295, 2135, 1895, 1815, 1495, 1255,
+                               2491, 2171, 1931, 1691, 1531, 1884.3755439989036, 1724.3755439989036, 1484.3755439989036, 764.3755439989036
+          ]
+        },
+        "visible_word_p95_ms": 839,
+        "checked_word_p95_ms": 2229
+      },
+      {
+        "name": "noisy",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1198,
+        "release_to_final_ms": 497,
+        "recasts": 23,
+        "recast_total_ms": 7886,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go, When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 1,
+        "wer": 0.010416666666666666,
+        "draft_events": 62,
+        "first_visible_ms": 1198,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1,
+        "word_timing": {
+          "eligible_words": 95,
+          "reference_words": 96,
+          "visible_lags_ms": [
+                               703, 2367, 2047, 1727, 1567, 1247, 997, 677, 437, 798, 558, 2020,
+                               837, 677, 517, 623, 463, 303, 666, 506, 266, 381, 726, 486,
+                               166, 516, 436, 759, 599, 668, 588, 428, 599, 1040, 800, 560,
+                               480, 955, 715, 789, 629, 309, 895, 735, 528, 368, 632, 864,
+                               544, 783, 623, 143, 676, 2377, 754, 594, 434, 274, 712, 472,
+                               702, 542, 864, 624, 1073, 593, 764, 884, 484, 56, 712, 632,
+                               232, 0, 2579, 2259, 643, 323, 681, 521, 748, 2908, 2748, 2108,
+                               987, 907, 507, 837, 597, 2055, 1044, 724, 564, 324, 207
+          ],
+          "checked_lags_ms": [
+                               2367, 2047, 1727, 1567, 1247, 1595, 2020, 1860, 1540, 1300, 1060, 1372,
+                               1669, 1509, 1349, 1772, 1612, 1452, 2151, 1991, 1751, 1351, 2086, 1846,
+                               1526, 2488, 2408, 2088, 1928, 1528, 1448, 1288, 1995, 1835, 1595, 1355,
+                               2531, 2211, 1971, 1731, 1571, 2624, 2384, 2224, 1744, 1584, 2617, 2377,
+                               2217, 1897, 1657, 1497, 2462, 2222, 1982, 1822, 1662, 1502, 2707, 2467,
+                               2067, 1907, 1747, 2984, 2664, 2184, 2024, 3139, 2739, 2579, 2259, 1859,
+                               1779, 1699, 3148, 2908, 2748, 2108, 1868, 1548, 1308, 2535, 2215, 2055,
+                               1895, 1815, 1415, 2538.295366999446, 2298.295366999446, 2138.295366999446, 1978.2953669994458, 1818.2953669994458, 1658.2953669994458, 1418.2953669994458, 698.2953669994458
+          ]
+        },
+        "visible_word_p95_ms": 2259,
+        "checked_word_p95_ms": 2739
+      },
+      {
+        "name": "pauses",
+        "audio_ms": 10283,
+        "load_ms": -1,
+        "first_live_ms": 1201,
+        "release_to_final_ms": 406,
+        "recasts": 14,
+        "recast_total_ms": 3362,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. Leave the final copy on the table.",
+        "reference_words": 23,
+        "word_errors": 1,
+        "wer": 0.043478260869565216,
+        "draft_events": 21,
+        "first_visible_ms": 1201,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 22,
+          "reference_words": 23,
+          "visible_lags_ms": [
+                               881, 561, 846, 686, 366, 691, 51, 346, 678, 438, 719, 559,
+                               841, 601, 281, 132, 851, 611, 591, 431, 593, 33
+          ],
+          "checked_lags_ms": [
+                               1856, 2065, 1745, 1585, 1265, 1105, 1482, 1162, 1526, 1286, 1505, 1345,
+                               1624, 1384, 1789, 1969, 2546.8706520003616, 2306.8706520003616, 1506.8706520003616, 1346.8706520003616, 1106.8706520003616, 546.8706520003616
+          ]
+        },
+        "visible_word_p95_ms": 846,
+        "checked_word_p95_ms": 2065
+      },
+      {
+        "name": "silence",
+        "audio_ms": 1999,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 225,
+        "recasts": 2,
+        "recast_total_ms": 357,
+        "selection": "empty",
+        "text": "",
+        "reference": "",
+        "reference_words": 0,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 0,
+        "first_visible_ms": null,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 0,
+          "reference_words": 0,
+          "visible_lags_ms": [],
+          "checked_lags_ms": []
+        },
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-827",
+        "audio_ms": 5009,
+        "load_ms": -1,
+        "first_live_ms": 612,
+        "release_to_final_ms": 283,
+        "recasts": 7,
+        "recast_total_ms": 1285,
+        "selection": "recast",
+        "text": "I mean if you already started on on your stuff. We can",
+        "reference": "I MEAN IF YOU ALREADY STARTED ON ON DOING YOUR STUFF I GUESS WE CAN",
+        "reference_words": 15,
+        "word_errors": 3,
+        "wer": 0.2,
+        "draft_events": 13,
+        "first_visible_ms": 612,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1,
+        "word_timing": {
+          "eligible_words": 12,
+          "reference_words": 15,
+          "visible_lags_ms": [
+                               452, 292, 720, 640, 766, 366, 699, 974, 278, 2238, 545, 225
+          ],
+          "checked_lags_ms": [
+                               1502, 1342, 1182, 1739, 1854, 1454, 1294, 2221, 2238, 1678, 746.5179909990547, 426.51799099905475
+          ]
+        },
+        "visible_word_p95_ms": 974,
+        "checked_word_p95_ms": 2221
+      },
+      {
+        "name": "ami-2852",
+        "audio_ms": 389,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 190,
+        "recasts": 1,
+        "recast_total_ms": 171,
+        "selection": "recast",
+        "text": "Yeah.",
+        "reference": "I CAN'T",
+        "reference_words": 2,
+        "word_errors": 2,
+        "wer": 1.0,
+        "draft_events": 1,
+        "first_visible_ms": 593,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 0,
+          "reference_words": 2,
+          "visible_lags_ms": [],
+          "checked_lags_ms": []
+        },
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-4533",
+        "audio_ms": 1149,
+        "load_ms": -1,
+        "first_live_ms": 1201,
+        "release_to_final_ms": 244,
+        "recasts": 1,
+        "recast_total_ms": 199,
+        "selection": "recast",
+        "text": "If not, it can't.",
+        "reference": "IF NOT IT CAN'T",
+        "reference_words": 4,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 2,
+        "first_visible_ms": 1201,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 4,
+          "reference_words": 4,
+          "visible_lags_ms": [
+                               961, 721, 768, 368
+          ],
+          "checked_lags_ms": [
+                               1166.9586059995345, 926.9586059995345, 766.9586059995345, 366.9586059995345
+          ]
+        },
+        "visible_word_p95_ms": 768,
+        "checked_word_p95_ms": 926.9586059995345
+      },
+      {
+        "name": "ami-6016",
+        "audio_ms": 1169,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 215,
+        "recasts": 1,
+        "recast_total_ms": 198,
+        "selection": "recast",
+        "text": "You can't",
+        "reference": "YOU CAN'T",
+        "reference_words": 2,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 1,
+        "first_visible_ms": 1399,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 2,
+          "reference_words": 2,
+          "visible_lags_ms": [
+                               1079, 599
+          ],
+          "checked_lags_ms": [
+                               1077.8933109992795, 597.8933109992795
+          ]
+        },
+        "visible_word_p95_ms": 599,
+        "checked_word_p95_ms": 597.8933109992795
+      }
+    ]
+  },
+  {
+    "file": "target/performance/confirmation-final/baseline-2.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "tts-05s",
+        "wall_s": 5.301784151999527,
+        "cpu_s": 2.97,
+        "one_core_percent": 56.018878076729834,
+        "rss_start_kib": 17356,
+        "rss_end_kib": 222648,
+        "rss_peak_kib": 222648,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.593805772,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.10345989960499
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.78,
+            "voluntary_per_s": 219.17150277831672
+          }
+        ]
+      },
+      {
+        "name": "warm-short",
+        "wall_s": 5.278929506001077,
+        "cpu_s": 2.27,
+        "one_core_percent": 43.00114251231179,
+        "rss_start_kib": 223204,
+        "rss_end_kib": 223208,
+        "rss_peak_kib": 223256,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.67816038,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 197.38850439572195
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.34,
+            "voluntary_per_s": 203.2609071176676
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.57,
+            "voluntary_per_s": 21.216422737352072
+          }
+        ]
+      },
+      {
+        "name": "tts-15s",
+        "wall_s": 12.276583466000375,
+        "cpu_s": 6.86,
+        "one_core_percent": 55.87873873051539,
+        "rss_start_kib": 224476,
+        "rss_end_kib": 230392,
+        "rss_peak_kib": 230440,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1520024,
+        "gpu_reported_total_peak_kib": 1570836,
+        "gpu_engine_s": 4.059705936,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 196.79742386723788
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.83,
+            "voluntary_per_s": 193.13190893593585
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.84,
+            "voluntary_per_s": 17.431559895525208
+          }
+        ]
+      },
+      {
+        "name": "tts-30s",
+        "wall_s": 24.782449968000947,
+        "cpu_s": 16.05,
+        "one_core_percent": 64.76357269246475,
+        "rss_start_kib": 232716,
+        "rss_end_kib": 241664,
+        "rss_peak_kib": 241664,
+        "gpu_reported_total_start_kib": 1520024,
+        "gpu_reported_total_end_kib": 1520496,
+        "gpu_reported_total_peak_kib": 1592152,
+        "gpu_engine_s": 7.911640048,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.23635097867145
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.77,
+            "voluntary_per_s": 190.73981814160803
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.69,
+            "voluntary_per_s": 10.93515775679623
+          }
+        ]
+      },
+      {
+        "name": "tts-60s",
+        "wall_s": 46.68773149200024,
+        "cpu_s": 30.73,
+        "one_core_percent": 65.82028943784829,
+        "rss_start_kib": 249944,
+        "rss_end_kib": 254284,
+        "rss_peak_kib": 254336,
+        "gpu_reported_total_start_kib": 1520496,
+        "gpu_reported_total_end_kib": 1520880,
+        "gpu_reported_total_peak_kib": 1591252,
+        "gpu_engine_s": 14.930838312,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.11,
+            "voluntary_per_s": 197.24667928185644
+          },
+          {
+            "name": "engine",
+            "cpu_s": 3.39,
+            "voluntary_per_s": 191.48499432943822
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 6.89,
+            "voluntary_per_s": 8.846007008731318
+          }
+        ]
+      },
+      {
+        "name": "tts-recast-number",
+        "wall_s": 20.095264534998933,
+        "cpu_s": 10.95,
+        "one_core_percent": 54.490449632692936,
+        "rss_start_kib": 254284,
+        "rss_end_kib": 255500,
+        "rss_peak_kib": 255544,
+        "gpu_reported_total_start_kib": 1520880,
+        "gpu_reported_total_end_kib": 1520688,
+        "gpu_reported_total_peak_kib": 1584516,
+        "gpu_engine_s": 6.583686044,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 197.21064099941745
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.37,
+            "voluntary_per_s": 190.09453661816167
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 2.72,
+            "voluntary_per_s": 5.672978317924196
+          }
+        ]
+      },
+      {
+        "name": "quiet",
+        "wall_s": 12.293874222999875,
+        "cpu_s": 6.52,
+        "one_core_percent": 53.03454290920043,
+        "rss_start_kib": 255500,
+        "rss_end_kib": 255500,
+        "rss_peak_kib": 255552,
+        "gpu_reported_total_start_kib": 1520688,
+        "gpu_reported_total_end_kib": 1520304,
+        "gpu_reported_total_peak_kib": 1571116,
+        "gpu_engine_s": 4.056071864,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.09002679293351
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.82,
+            "voluntary_per_s": 192.9416192954347
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.64,
+            "voluntary_per_s": 12.851929109898265
+          }
+        ]
+      },
+      {
+        "name": "noisy",
+        "wall_s": 24.827950556998985,
+        "cpu_s": 15.78,
+        "one_core_percent": 63.55740061497596,
+        "rss_start_kib": 255500,
+        "rss_end_kib": 255816,
+        "rss_peak_kib": 255868,
+        "gpu_reported_total_start_kib": 1520304,
+        "gpu_reported_total_end_kib": 1520496,
+        "gpu_reported_total_peak_kib": 1591316,
+        "gpu_engine_s": 7.940144056,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 196.99572015706426
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.77,
+            "voluntary_per_s": 190.95414215183843
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.59,
+            "voluntary_per_s": 8.01516015359963
+          }
+        ]
+      },
+      {
+        "name": "pauses",
+        "wall_s": 10.954830114000288,
+        "cpu_s": 5.07,
+        "one_core_percent": 46.280955042109994,
+        "rss_start_kib": 255816,
+        "rss_end_kib": 255816,
+        "rss_peak_kib": 255868,
+        "gpu_reported_total_start_kib": 1520496,
+        "gpu_reported_total_end_kib": 1520688,
+        "gpu_reported_total_peak_kib": 1564484,
+        "gpu_engine_s": 3.68819282,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 196.80816384771035
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.68,
+            "voluntary_per_s": 192.06139922800676
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.41,
+            "voluntary_per_s": 7.7591344745154815
+          }
+        ]
+      },
+      {
+        "name": "silence",
+        "wall_s": 2.2203709829991567,
+        "cpu_s": 0.38,
+        "one_core_percent": 17.11425716286008,
+        "rss_start_kib": 255816,
+        "rss_end_kib": 255816,
+        "rss_peak_kib": 255860,
+        "gpu_reported_total_start_kib": 1520688,
+        "gpu_reported_total_end_kib": 1520880,
+        "gpu_reported_total_peak_kib": 1529872,
+        "gpu_engine_s": 0.556536604,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 195.46283180740198
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.14,
+            "voluntary_per_s": 195.91320699589832
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.09,
+            "voluntary_per_s": 6.755627827444769
+          }
+        ]
+      },
+      {
+        "name": "ami-827",
+        "wall_s": 5.301440666999042,
+        "cpu_s": 1.97,
+        "one_core_percent": 37.1597104210382,
+        "rss_start_kib": 255816,
+        "rss_end_kib": 255816,
+        "rss_peak_kib": 255860,
+        "gpu_reported_total_start_kib": 1520880,
+        "gpu_reported_total_end_kib": 1520112,
+        "gpu_reported_total_peak_kib": 1542600,
+        "gpu_engine_s": 1.522324128,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 197.682114321056
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.34,
+            "voluntary_per_s": 201.83192969802474
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.48,
+            "voluntary_per_s": 9.054142640659053
+          }
+        ]
+      },
+      {
+        "name": "ami-2852",
+        "wall_s": 0.5861349570004677,
+        "cpu_s": 0.13,
+        "one_core_percent": 22.179192427844953,
+        "rss_start_kib": 255816,
+        "rss_end_kib": 255816,
+        "rss_peak_kib": 255852,
+        "gpu_reported_total_start_kib": 1520112,
+        "gpu_reported_total_end_kib": 1521072,
+        "gpu_reported_total_peak_kib": 1521984,
+        "gpu_engine_s": 0.15129478,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 199.61273185060458
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 191.08227322451037
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 136.4873380175074
+          }
+        ]
+      },
+      {
+        "name": "ami-4533",
+        "wall_s": 1.407887244999074,
+        "cpu_s": 0.28,
+        "one_core_percent": 19.88795629725193,
+        "rss_start_kib": 255816,
+        "rss_end_kib": 255816,
+        "rss_peak_kib": 255852,
+        "gpu_reported_total_start_kib": 1521072,
+        "gpu_reported_total_end_kib": 1520304,
+        "gpu_reported_total_peak_kib": 1526340,
+        "gpu_engine_s": 0.341427528,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 197.4589946655727
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.14,
+            "voluntary_per_s": 217.34695096282462
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 21.308524604198492
+          }
+        ]
+      },
+      {
+        "name": "ami-6016",
+        "wall_s": 1.4177707499984535,
+        "cpu_s": 0.25,
+        "one_core_percent": 17.633316246669125,
+        "rss_start_kib": 255816,
+        "rss_end_kib": 255880,
+        "rss_peak_kib": 255880,
+        "gpu_reported_total_start_kib": 1520304,
+        "gpu_reported_total_end_kib": 1520304,
+        "gpu_reported_total_peak_kib": 1526440,
+        "gpu_engine_s": 0.343391828,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 196.08247666296066
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.12,
+            "voluntary_per_s": 216.53712350909686
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 53.605281389874136
+          }
+        ]
+      },
+      {
+        "name": "unload",
+        "wall_s": 2.9978161939998245,
+        "cpu_s": 0.01,
+        "one_core_percent": 0.33357615520308265,
+        "rss_start_kib": 255880,
+        "rss_end_kib": 152804,
+        "rss_peak_kib": 255880,
+        "gpu_reported_total_start_kib": 795988,
+        "gpu_reported_total_end_kib": 36572,
+        "gpu_reported_total_peak_kib": 795988,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.33357615520308265
+          }
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "name": "tts-05s",
+        "audio_ms": 4990,
+        "load_ms": 436,
+        "first_live_ms": 766,
+        "release_to_final_ms": 297,
+        "recasts": 7,
+        "recast_total_ms": 1460,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1203,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 16,
+          "reference_words": 16,
+          "visible_lags_ms": [
+                               883, 563, 849, 689, 369, 704, 64, 348, 727, 487, 718, 558,
+                               957, 717, 397, 422
+          ],
+          "checked_lags_ms": [
+                               1888, 2142, 1822, 1662, 1342, 1182, 1223, 1607, 1447, 1207, 1471, 1311,
+                               1540.799028000256, 1300.799028000256, 980.7990280002559, 500.79902800025593
+          ]
+        },
+        "visible_word_p95_ms": 883,
+        "checked_word_p95_ms": 1888
+      },
+      {
+        "name": "warm-short",
+        "audio_ms": 4990,
+        "load_ms": -1,
+        "first_live_ms": 1203,
+        "release_to_final_ms": 273,
+        "recasts": 8,
+        "recast_total_ms": 1421,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1203,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 16,
+          "reference_words": 16,
+          "visible_lags_ms": [
+                               883, 563, 846, 686, 366, 697, 57, 337, 687, 447, 725, 565,
+                               845, 605, 285, 412
+          ],
+          "checked_lags_ms": [
+                               1870, 2056, 1736, 1576, 1256, 1096, 1472, 1152, 1561, 1321, 1632, 1472,
+                               1517.59300300022, 1277.59300300022, 957.59300300022, 477.59300300022005
+          ]
+        },
+        "visible_word_p95_ms": 846,
+        "checked_word_p95_ms": 1870
+      },
+      {
+        "name": "tts-15s",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1201,
+        "release_to_final_ms": 469,
+        "recasts": 15,
+        "recast_total_ms": 3786,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 32,
+        "first_visible_ms": 1201,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 45,
+          "reference_words": 45,
+          "visible_lags_ms": [
+                               881, 561, 848, 688, 368, 702, 142, 344, 677, 437, 716, 556,
+                               837, 677, 517, 626, 466, 306, 669, 509, 269, 364, 124, 502,
+                               182, 521, 361, 634, 474, 74, 683, 523, 602, 442, 804, 564,
+                               484, 164, 526, 286, 854, 454, 657, 417, 0
+          ],
+          "checked_lags_ms": [
+                               1858, 1538, 1218, 1565, 1245, 1595, 2082, 1682, 1522, 1282, 1486, 1326,
+                               1530, 1370, 1210, 1475, 1315, 2022, 1782, 1622, 1382, 1870, 1630, 1390,
+                               2112, 1872, 1712, 1472, 1312, 2089, 1929, 1769, 1529, 1369, 2250, 2010,
+                               1930, 1610, 2593.539370000435, 2353.539370000435, 2193.539370000435, 1793.5393700004352, 1633.5393700004352, 1393.5393700004352, 673.5393700004352
+          ]
+        },
+        "visible_word_p95_ms": 837,
+        "checked_word_p95_ms": 2193.539370000435
+      },
+      {
+        "name": "tts-30s",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1200,
+        "release_to_final_ms": 577,
+        "recasts": 23,
+        "recast_total_ms": 8226,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 62,
+        "first_visible_ms": 1200,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 96,
+          "reference_words": 96,
+          "visible_lags_ms": [
+                               880, 480, 761, 681, 361, 612, 132, 347, 678, 438, 723, 563,
+                               843, 683, 523, 617, 457, 297, 659, 499, 259, 376, 136, 479,
+                               159, 521, 361, 790, 630, 230, 508, 348, 795, 715, 801, 561,
+                               481, 161, 714, 474, 628, 308, 668, 508, 28, 365, 570, 1021,
+                               861, 541, 301, 700, 140, 618, 378, 594, 434, 194, 716, 476,
+                               763, 523, 363, 615, 1022, 542, 756, 436, 877, 477, 1221, 901,
+                               501, 539, 459, 219, 582, 342, 667, 669, 269, 685, 525, 205,
+                               536, 376, 296, 509, 761, 601, 441, 1001, 841, 681, 441, 204
+          ],
+          "checked_lags_ms": [
+                               1866, 1466, 1146, 1571, 1251, 1011, 2074, 1674, 1514, 1274, 1507, 1347,
+                               1647, 1487, 1327, 1768, 1608, 1448, 1208, 2000, 1760, 1360, 2042, 1802,
+                               1482, 2396, 2236, 1996, 1836, 1436, 1276, 2315, 2075, 1995, 1675, 1435,
+                               1355, 2254, 2014, 1774, 1614, 2491, 2251, 2091, 1611, 1451, 2446, 2286,
+                               2126, 1806, 1566, 1486, 2443, 2203, 1963, 1803, 1643, 1403, 2731, 2491,
+                               2171, 1931, 1771, 1531, 2944, 2464, 2304, 1984, 1824, 3177, 3017, 2697,
+                               2297, 2137, 2057, 1817, 3389, 3149, 2589, 2349, 1949, 1789, 1629, 1309,
+                               2548, 2388, 2308, 1908, 1668, 1508, 2221.2861849997716, 2061.2861849997716, 1901.2861849997716, 1741.2861849997716, 1501.2861849997716, 781.2861849997716
+          ]
+        },
+        "visible_word_p95_ms": 880,
+        "checked_word_p95_ms": 2731
+      },
+      {
+        "name": "tts-60s",
+        "audio_ms": 46172,
+        "load_ms": -1,
+        "first_live_ms": 1199,
+        "release_to_final_ms": 502,
+        "recasts": 38,
+        "recast_total_ms": 15286,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early, we can watch the boats come into the harbour. In the afternoon, we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference_words": 191,
+        "word_errors": 1,
+        "wer": 0.005235602094240838,
+        "draft_events": 116,
+        "first_visible_ms": 1199,
+        "checked_revisions_including_final": 3,
+        "checked_revisions_before_release": 3,
+        "word_timing": {
+          "eligible_words": 191,
+          "reference_words": 191,
+          "visible_lags_ms": [
+                               879, 479, 754, 674, 354, 620, 140, 340, 690, 450, 715, 555,
+                               833, 673, 513, 620, 460, 300, 661, 501, 261, 357, 117, 476,
+                               156, 708, 548, 629, 469, 69, 682, 522, 594, 514, 1031, 791,
+                               711, 391, 524, 284, 851, 451, 656, 496, 16, 363, 573, 1002,
+                               842, 522, 362, 713, 153, 499, 259, 787, 627, 387, 716, 476,
+                               758, 518, 358, 684, 910, 430, 762, 442, 884, 484, 927, 607,
+                               207, 650, 570, 330, 575, 415, 285, 680, 280, 679, 519, 279,
+                               627, 467, 307, 712, 759, 599, 439, 886, 726, 566, 406, 542,
+                               864, 624, 464, 224, 787, 707, 467, 441, 726, 566, 486, 697,
+                               797, 557, 317, 665, 505, 680, 440, 645, 485, 847, 767, 447,
+                               367, 804, 484, 244, 497, 17, 588, 508, 732, 572, 840, 760,
+                               600, 360, 708, 388, 754, 594, 434, 810, 730, 170, 1370, 602,
+                               442, 282, 617, 297, 137, 597, 437, 436, 116, 856, 696, 456,
+                               525, 365, 205, 456, 296, 920, 440, 624, 304, 144, 398, 355,
+                               551, 471, 311, 578, 498, 338, 98, 465, 305, 558, 318, 606,
+                               366, 286, 564, 404, 244, 497, 337, 945, 545, 225, 14
+          ],
+          "checked_lags_ms": [
+                               1843, 1443, 1123, 1564, 1244, 1511, 2067, 1667, 1507, 1267, 1482, 1322,
+                               1524, 1364, 1204, 1468, 1308, 1905, 1665, 1505, 1265, 1749, 1509, 1269,
+                               2042, 1802, 1642, 1402, 1242, 1992, 1832, 1672, 1432, 1352, 2215, 1975,
+                               1895, 1575, 1335, 2318, 2158, 1758, 1598, 1438, 2233, 2073, 1673, 1513,
+                               2739, 2419, 2259, 2099, 1539, 2829, 2589, 2429, 2269, 2029, 1949, 1709,
+                               2796, 2556, 2396, 2156, 1836, 1356, 2605, 2285, 2125, 1725, 1565, 2981,
+                               2581, 2421, 2341, 2101, 1861, 1701, 2845, 2605, 2205, 2045, 1885, 1645,
+                               1485, 2782, 2622, 2222, 1982, 1822, 1662, 1502, 2779, 2619, 2459, 1979,
+                               1819, 1579, 1419, 2883, 2563, 2483, 2243, 2003, 1683, 3181, 3101, 2461,
+                               2301, 2061, 1821, 1581, 1421, 2404, 2164, 1764, 1604, 1364, 2798, 2478,
+                               2398, 2318, 1998, 1758, 3314, 2834, 2674, 2594, 2434, 2274, 1954, 1874,
+                               1714, 1474, 2810, 2490, 2250, 2090, 1930, 1370, 2517, 2437, 1877, 1717,
+                               1557, 1397, 2644, 2324, 2164, 2004, 1844, 3087, 2767, 2607, 2447, 2207,
+                               1967, 1807, 1647, 3172, 3012, 2852, 2372, 2212, 1892, 1732, 1412, 2081,
+                               1761, 1681, 1521, 2804, 2724, 2564, 2324, 2164, 2004, 1684, 1444, 2696,
+                               2456, 2376, 2136, 1976, 1816, 2285.4933409995283, 2125.4933409995283, 1885.4933409995283, 1485.4933409995283, 1165.4933409995283, 685.4933409995283
+          ]
+        },
+        "visible_word_p95_ms": 864,
+        "checked_word_p95_ms": 2834
+      },
+      {
+        "name": "tts-recast-number",
+        "audio_ms": 19229,
+        "load_ms": -1,
+        "first_live_ms": 1212,
+        "release_to_final_ms": 852,
+        "recasts": 21,
+        "recast_total_ms": 6621,
+        "selection": "recast",
+        "text": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at nine thirty and ends at eleven forty five. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference_words": 56,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 52,
+        "first_visible_ms": 1212,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 56,
+          "reference_words": 56,
+          "visible_lags_ms": [
+                               892, 652, 492, 92, 433, 625, 465, 305, 263, 353, 565, 405,
+                               448, 541, 381, 221, 23, 195, 399, 159, 203, 523, 571, 411,
+                               957, 557, 317, 0, 781, 1134, 734, 841, 41, 642, 929, 609,
+                               943, 0, 0, 0, 902, 662, 502, 446, 366, 126, 298, 510,
+                               190, 527, 287, 583, 682, 442, 533, 53
+          ],
+          "checked_lags_ms": [
+                               1338, 1098, 1442, 1568, 1328, 1515, 1355, 1195, 1567, 1167, 1367, 1207,
+                               1281, 1715, 1555, 1395, 1518, 1118, 1692, 1452, 1997, 1677, 1277, 2256,
+                               2096, 1696, 1456, 1774, 1614, 2403, 2003, 1843, 2359, 2359, 2039, 1719,
+                               1559, 2430, 2190, 2030, 1550, 1470, 1230, 2123, 1723, 1403, 5419, 5419,
+                               5419, 2699, 2459, 2059, 1659, 1933.8635330003308, 1533.8635330003308, 1053.8635330003308
+          ]
+        },
+        "visible_word_p95_ms": 929,
+        "checked_word_p95_ms": 2699
+      },
+      {
+        "name": "quiet",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1205,
+        "release_to_final_ms": 488,
+        "recasts": 15,
+        "recast_total_ms": 3956,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 32,
+        "first_visible_ms": 1205,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 45,
+          "reference_words": 45,
+          "visible_lags_ms": [
+                               885, 565, 846, 686, 366, 691, 131, 345, 677, 437, 714, 554,
+                               837, 677, 517, 629, 469, 309, 658, 498, 258, 440, 120, 482,
+                               162, 521, 361, 790, 630, 230, 506, 346, 782, 702, 382, 566,
+                               486, 166, 689, 449, 617, 217, 657, 417, 0
+          ],
+          "checked_lags_ms": [
+                               1856, 1536, 1216, 1585, 1265, 1105, 1560, 1160, 1521, 1281, 1502, 1342,
+                               1660, 1500, 1340, 1800, 1640, 1480, 2180, 2020, 1780, 1380, 1961, 1801,
+                               1481, 2369, 2209, 1969, 1809, 1409, 1249, 2276, 2036, 1956, 1636, 1396,
+                               2547, 2227, 1987, 1747, 1587, 1812.3548900016613, 1652.3548900016613, 1412.3548900016613, 692.3548900016613
+          ]
+        },
+        "visible_word_p95_ms": 790,
+        "checked_word_p95_ms": 2227
+      },
+      {
+        "name": "noisy",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1202,
+        "release_to_final_ms": 625,
+        "recasts": 23,
+        "recast_total_ms": 8203,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go, When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 1,
+        "wer": 0.010416666666666666,
+        "draft_events": 62,
+        "first_visible_ms": 1202,
+        "checked_revisions_including_final": 3,
+        "checked_revisions_before_release": 2,
+        "word_timing": {
+          "eligible_words": 95,
+          "reference_words": 96,
+          "visible_lags_ms": [
+                               698, 2376, 2056, 1736, 1576, 1256, 1005, 685, 445, 1472, 802, 562,
+                               846, 686, 526, 620, 460, 300, 662, 502, 262, 393, 725, 485,
+                               165, 525, 445, 757, 597, 666, 586, 426, 684, 1036, 796, 556,
+                               476, 841, 601, 780, 620, 300, 937, 777, 524, 364, 646, 867,
+                               547, 786, 626, 146, 672, 2370, 764, 604, 444, 284, 722, 482,
+                               692, 532, 868, 628, 1066, 586, 772, 881, 481, 41, 708, 628,
+                               228, 0, 668, 348, 3148, 2828, 680, 520, 694, 1151, 1071, 671,
+                               3635, 3475, 2835, 1395, 840, 600, 1042, 722, 562, 322, 214
+          ],
+          "checked_lags_ms": [
+                               2376, 2056, 1736, 1576, 1256, 1096, 1472, 1312, 1515, 1275, 1035, 1350,
+                               1649, 1489, 1329, 1753, 1593, 1433, 1193, 1959, 1719, 1319, 1957, 1717,
+                               1397, 2267, 2187, 1867, 1707, 2520, 2440, 2280, 1960, 1800, 1560, 2574,
+                               2494, 2174, 1934, 1694, 1534, 2627, 2387, 2227, 1747, 1587, 2610, 2370,
+                               2210, 1890, 1650, 1490, 2452, 2212, 1972, 1812, 1652, 1492, 2795, 2555,
+                               2155, 1995, 1835, 3428, 3108, 2628, 2468, 3708, 3308, 3148, 2828, 2428,
+                               2348, 2268, 1948, 3635, 3475, 2835, 2595, 2275, 2035, 1875, 1555, 1395,
+                               2694, 2614, 2214, 2054, 1814, 1654, 2106.816663999125, 1946.816663999125, 1786.816663999125, 1546.816663999125, 826.816663999125
+          ]
+        },
+        "visible_word_p95_ms": 2376,
+        "checked_word_p95_ms": 3148
+      },
+      {
+        "name": "pauses",
+        "audio_ms": 10283,
+        "load_ms": -1,
+        "first_live_ms": 1206,
+        "release_to_final_ms": 649,
+        "recasts": 15,
+        "recast_total_ms": 3506,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. Leave the final copy on the table.",
+        "reference_words": 23,
+        "word_errors": 1,
+        "wer": 0.043478260869565216,
+        "draft_events": 22,
+        "first_visible_ms": 1206,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 22,
+          "reference_words": 23,
+          "visible_lags_ms": [
+                               886, 566, 850, 690, 370, 703, 63, 343, 675, 435, 715, 555,
+                               834, 594, 274, 140, 837, 597, 402, 242, 602, 42
+          ],
+          "checked_lags_ms": [
+                               1860, 2065, 1745, 1585, 1265, 1105, 1495, 1175, 1537, 1297, 1499, 1339,
+                               1539, 1299, 1625, 1720, 2416, 2176, 1754.2854179999267, 1594.2854179999267, 1354.2854179999267, 794.2854179999267
+          ]
+        },
+        "visible_word_p95_ms": 837,
+        "checked_word_p95_ms": 2065
+      },
+      {
+        "name": "silence",
+        "audio_ms": 1999,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 220,
+        "recasts": 2,
+        "recast_total_ms": 355,
+        "selection": "empty",
+        "text": "",
+        "reference": "",
+        "reference_words": 0,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 0,
+        "first_visible_ms": null,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 0,
+          "reference_words": 0,
+          "visible_lags_ms": [],
+          "checked_lags_ms": []
+        },
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-827",
+        "audio_ms": 5009,
+        "load_ms": -1,
+        "first_live_ms": 613,
+        "release_to_final_ms": 277,
+        "recasts": 7,
+        "recast_total_ms": 1295,
+        "selection": "recast",
+        "text": "I mean if you already started on on your stuff. We can",
+        "reference": "I MEAN IF YOU ALREADY STARTED ON ON DOING YOUR STUFF I GUESS WE CAN",
+        "reference_words": 15,
+        "word_errors": 3,
+        "wer": 0.2,
+        "draft_events": 13,
+        "first_visible_ms": 613,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1,
+        "word_timing": {
+          "eligible_words": 12,
+          "reference_words": 15,
+          "visible_lags_ms": [
+                               453, 293, 721, 641, 764, 364, 725, 975, 281, 2203, 540, 220
+          ],
+          "checked_lags_ms": [
+                               1548, 1388, 1228, 1781, 1301, 1609, 1449, 2215, 2203, 1643, 740.4013420013507, 420.4013420013507
+          ]
+        },
+        "visible_word_p95_ms": 975,
+        "checked_word_p95_ms": 2203
+      },
+      {
+        "name": "ami-2852",
+        "audio_ms": 389,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 184,
+        "recasts": 1,
+        "recast_total_ms": 171,
+        "selection": "recast",
+        "text": "Yeah.",
+        "reference": "I CAN'T",
+        "reference_words": 2,
+        "word_errors": 2,
+        "wer": 1.0,
+        "draft_events": 1,
+        "first_visible_ms": 586,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 0,
+          "reference_words": 2,
+          "visible_lags_ms": [],
+          "checked_lags_ms": []
+        },
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-4533",
+        "audio_ms": 1149,
+        "load_ms": -1,
+        "first_live_ms": 1200,
+        "release_to_final_ms": 245,
+        "recasts": 1,
+        "recast_total_ms": 199,
+        "selection": "recast",
+        "text": "If not, it can't.",
+        "reference": "IF NOT IT CAN'T",
+        "reference_words": 4,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 2,
+        "first_visible_ms": 1200,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 4,
+          "reference_words": 4,
+          "visible_lags_ms": [
+                               960, 720, 768, 368
+          ],
+          "checked_lags_ms": [
+                               1167.1763600004488, 927.1763600004488, 767.1763600004488, 367.17636000044877
+          ]
+        },
+        "visible_word_p95_ms": 768,
+        "checked_word_p95_ms": 927.1763600004488
+      },
+      {
+        "name": "ami-6016",
+        "audio_ms": 1169,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 233,
+        "recasts": 1,
+        "recast_total_ms": 201,
+        "selection": "recast",
+        "text": "You can't",
+        "reference": "YOU CAN'T",
+        "reference_words": 2,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 1,
+        "first_visible_ms": 1417,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 2,
+          "reference_words": 2,
+          "visible_lags_ms": [
+                               1097, 617
+          ],
+          "checked_lags_ms": [
+                               1096.368877999048, 616.368877999048
+          ]
+        },
+        "visible_word_p95_ms": 617,
+        "checked_word_p95_ms": 616.368877999048
+      }
+    ]
+  },
+  {
+    "file": "target/performance/confirmation-final/baseline-3.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "tts-05s",
+        "wall_s": 5.29211121499975,
+        "cpu_s": 2.68,
+        "one_core_percent": 50.641414949933676,
+        "rss_start_kib": 17596,
+        "rss_end_kib": 223784,
+        "rss_peak_kib": 223784,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.579348888,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 197.2747657004879
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.78,
+            "voluntary_per_s": 218.62730260101964
+          }
+        ]
+      },
+      {
+        "name": "warm-short",
+        "wall_s": 5.287693550000768,
+        "cpu_s": 1.99,
+        "one_core_percent": 37.63455618564944,
+        "rss_start_kib": 224256,
+        "rss_end_kib": 224764,
+        "rss_peak_kib": 224796,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.676394564,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.06134444948094
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.33,
+            "voluntary_per_s": 204.43696098837708
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.52,
+            "voluntary_per_s": 7.753853284480536
+          }
+        ]
+      },
+      {
+        "name": "tts-15s",
+        "wall_s": 12.306878651999796,
+        "cpu_s": 6.88,
+        "one_core_percent": 55.903695766773815,
+        "rss_start_kib": 226032,
+        "rss_end_kib": 232732,
+        "rss_peak_kib": 232780,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1520024,
+        "gpu_reported_total_peak_kib": 1570836,
+        "gpu_engine_s": 4.036510296,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.12553187528093
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.87,
+            "voluntary_per_s": 192.90025254407126
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.82,
+            "voluntary_per_s": 12.432071878366852
+          }
+        ]
+      },
+      {
+        "name": "tts-30s",
+        "wall_s": 24.73033098400083,
+        "cpu_s": 15.33,
+        "one_core_percent": 61.98865680333058,
+        "rss_start_kib": 235056,
+        "rss_end_kib": 240252,
+        "rss_peak_kib": 240252,
+        "gpu_reported_total_start_kib": 1520024,
+        "gpu_reported_total_end_kib": 1520480,
+        "gpu_reported_total_peak_kib": 1590960,
+        "gpu_engine_s": 7.85271214,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.005046279078
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.77,
+            "voluntary_per_s": 192.35488611444458
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.58,
+            "voluntary_per_s": 7.6828733154812845
+          }
+        ]
+      },
+      {
+        "name": "tts-60s",
+        "wall_s": 46.71846728899982,
+        "cpu_s": 30.33,
+        "one_core_percent": 64.9207941955352,
+        "rss_start_kib": 248376,
+        "rss_end_kib": 255732,
+        "rss_peak_kib": 255784,
+        "gpu_reported_total_start_kib": 1520480,
+        "gpu_reported_total_end_kib": 1520868,
+        "gpu_reported_total_peak_kib": 1591240,
+        "gpu_engine_s": 14.751444136,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.11,
+            "voluntary_per_s": 196.9670782022139
+          },
+          {
+            "name": "engine",
+            "cpu_s": 3.41,
+            "voluntary_per_s": 190.78108759142933
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 6.81,
+            "voluntary_per_s": 7.149207141875619
+          }
+        ]
+      },
+      {
+        "name": "tts-recast-number",
+        "wall_s": 19.79809620099877,
+        "cpu_s": 11.48,
+        "one_core_percent": 57.98537335837806,
+        "rss_start_kib": 255732,
+        "rss_end_kib": 255732,
+        "rss_peak_kib": 255784,
+        "gpu_reported_total_start_kib": 1520868,
+        "gpu_reported_total_end_kib": 1520676,
+        "gpu_reported_total_peak_kib": 1582888,
+        "gpu_engine_s": 6.523760828,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.1906773441707
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.34,
+            "voluntary_per_s": 191.33152811980497
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 2.76,
+            "voluntary_per_s": 16.61775943807176
+          }
+        ]
+      },
+      {
+        "name": "quiet",
+        "wall_s": 12.26539082599993,
+        "cpu_s": 6.8,
+        "one_core_percent": 55.44054891088751,
+        "rss_start_kib": 255732,
+        "rss_end_kib": 255732,
+        "rss_peak_kib": 255784,
+        "gpu_reported_total_start_kib": 1520676,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1571104,
+        "gpu_engine_s": 4.027001212,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.22159972858364
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.82,
+            "voluntary_per_s": 196.24323710074444
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.64,
+            "voluntary_per_s": 12.39259328596309
+          }
+        ]
+      },
+      {
+        "name": "noisy",
+        "wall_s": 24.70033858900024,
+        "cpu_s": 15.65,
+        "one_core_percent": 63.359455351633876,
+        "rss_start_kib": 255732,
+        "rss_end_kib": 255732,
+        "rss_peak_kib": 255784,
+        "gpu_reported_total_start_kib": 1520292,
+        "gpu_reported_total_end_kib": 1520484,
+        "gpu_reported_total_peak_kib": 1591068,
+        "gpu_engine_s": 7.880086916,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.16328917728882
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.78,
+            "voluntary_per_s": 191.00952737955822
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.55,
+            "voluntary_per_s": 13.845964044893794
+          }
+        ]
+      },
+      {
+        "name": "pauses",
+        "wall_s": 10.95384622200072,
+        "cpu_s": 5.21,
+        "one_core_percent": 47.563201951253916,
+        "rss_start_kib": 255732,
+        "rss_end_kib": 256068,
+        "rss_peak_kib": 256112,
+        "gpu_reported_total_start_kib": 1520484,
+        "gpu_reported_total_end_kib": 1520676,
+        "gpu_reported_total_peak_kib": 1564808,
+        "gpu_engine_s": 3.623300772,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 197.2823021433008
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.7,
+            "voluntary_per_s": 189.15730219385435
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.33,
+            "voluntary_per_s": 14.332865079360586
+          }
+        ]
+      },
+      {
+        "name": "silence",
+        "wall_s": 2.2352324330004194,
+        "cpu_s": 0.37,
+        "one_core_percent": 16.553088374050564,
+        "rss_start_kib": 256068,
+        "rss_end_kib": 256068,
+        "rss_peak_kib": 256104,
+        "gpu_reported_total_start_kib": 1520676,
+        "gpu_reported_total_end_kib": 1520868,
+        "gpu_reported_total_peak_kib": 1529860,
+        "gpu_engine_s": 0.554584316,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 195.50539512054314
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.16,
+            "voluntary_per_s": 195.50539512054314
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.09,
+            "voluntary_per_s": 5.815949969261009
+          }
+        ]
+      },
+      {
+        "name": "ami-827",
+        "wall_s": 5.308592233001036,
+        "cpu_s": 1.87,
+        "one_core_percent": 35.22591146434424,
+        "rss_start_kib": 256068,
+        "rss_end_kib": 256068,
+        "rss_peak_kib": 256104,
+        "gpu_reported_total_start_kib": 1520868,
+        "gpu_reported_total_end_kib": 1520100,
+        "gpu_reported_total_peak_kib": 1542588,
+        "gpu_engine_s": 1.665113424,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.60417714490433
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.3,
+            "voluntary_per_s": 203.82051446214155
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.51,
+            "voluntary_per_s": 11.302431485885853
+          }
+        ]
+      },
+      {
+        "name": "ami-2852",
+        "wall_s": 0.5796180079996702,
+        "cpu_s": 0.13,
+        "one_core_percent": 22.428564710859355,
+        "rss_start_kib": 256068,
+        "rss_end_kib": 256068,
+        "rss_peak_kib": 256104,
+        "gpu_reported_total_start_kib": 1520100,
+        "gpu_reported_total_end_kib": 1521060,
+        "gpu_reported_total_peak_kib": 1521972,
+        "gpu_engine_s": 0.146957408,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 196.6812597721513
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 193.230711355096
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 132.8461140566285
+          }
+        ]
+      },
+      {
+        "name": "ami-4533",
+        "wall_s": 1.4203791540003294,
+        "cpu_s": 0.27,
+        "one_core_percent": 19.009008914244976,
+        "rss_start_kib": 256068,
+        "rss_end_kib": 256068,
+        "rss_peak_kib": 256104,
+        "gpu_reported_total_start_kib": 1521060,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1526328,
+        "gpu_engine_s": 0.342493684,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 196.42642544719808
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.12,
+            "voluntary_per_s": 214.7313969942488
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 27.457457320576076
+          }
+        ]
+      },
+      {
+        "name": "ami-6016",
+        "wall_s": 1.4252007610011788,
+        "cpu_s": 0.25,
+        "one_core_percent": 17.54138833215184,
+        "rss_start_kib": 256068,
+        "rss_end_kib": 256068,
+        "rss_peak_kib": 256104,
+        "gpu_reported_total_start_kib": 1520292,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1526428,
+        "gpu_engine_s": 0.347488648,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 196.4635493201006
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.12,
+            "voluntary_per_s": 214.7065931855385
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 54.72913159631374
+          }
+        ]
+      },
+      {
+        "name": "unload",
+        "wall_s": 2.998759057998541,
+        "cpu_s": 0.01,
+        "one_core_percent": 0.3334712728362475,
+        "rss_start_kib": 256068,
+        "rss_end_kib": 152936,
+        "rss_peak_kib": 256068,
+        "gpu_reported_total_start_kib": 795988,
+        "gpu_reported_total_end_kib": 36572,
+        "gpu_reported_total_peak_kib": 795988,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.3334712728362475
+          }
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "name": "tts-05s",
+        "audio_ms": 4990,
+        "load_ms": 446,
+        "first_live_ms": 767,
+        "release_to_final_ms": 288,
+        "recasts": 7,
+        "recast_total_ms": 1306,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1214,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 16,
+          "reference_words": 16,
+          "visible_lags_ms": [
+                               894, 574, 841, 681, 361, 712, 72, 438, 677, 437, 718, 558,
+                               842, 602, 282, 293
+          ],
+          "checked_lags_ms": [
+                               1992, 1672, 1352, 1878, 1558, 1398, 1402, 1622, 1462, 1222, 1491, 1331,
+                               1530.6241420005244, 1290.6241420005244, 970.6241420005244, 490.62414200052444
+          ]
+        },
+        "visible_word_p95_ms": 842,
+        "checked_word_p95_ms": 1878
+      },
+      {
+        "name": "warm-short",
+        "audio_ms": 4990,
+        "load_ms": -1,
+        "first_live_ms": 1211,
+        "release_to_final_ms": 284,
+        "recasts": 8,
+        "recast_total_ms": 1321,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1211,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 16,
+          "reference_words": 16,
+          "visible_lags_ms": [
+                               891, 571, 832, 672, 352, 697, 57, 342, 673, 433, 724, 564,
+                               843, 603, 283, 294
+          ],
+          "checked_lags_ms": [
+                               1841, 1521, 1201, 1561, 1241, 1592, 1980, 1660, 1500, 1260, 1506, 1346,
+                               1527.3359950008307, 1287.3359950008307, 967.3359950008307, 487.33599500083074
+          ]
+        },
+        "visible_word_p95_ms": 843,
+        "checked_word_p95_ms": 1841
+      },
+      {
+        "name": "tts-15s",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1211,
+        "release_to_final_ms": 499,
+        "recasts": 15,
+        "recast_total_ms": 4039,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 32,
+        "first_visible_ms": 1212,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 45,
+          "reference_words": 45,
+          "visible_lags_ms": [
+                               892, 572, 838, 678, 358, 700, 140, 340, 687, 447, 724, 564,
+                               844, 684, 524, 617, 457, 297, 660, 500, 260, 373, 133, 602,
+                               282, 529, 369, 669, 509, 109, 506, 346, 644, 484, 800, 560,
+                               480, 160, 525, 285, 618, 218, 825, 585, 0
+          ],
+          "checked_lags_ms": [
+                               1847, 1527, 1207, 1563, 1243, 1591, 2043, 1643, 1483, 1243, 1493, 1333,
+                               1550, 1390, 1230, 1514, 1354, 2122, 1882, 1722, 1482, 2156, 1916, 1676,
+                               1356, 2226, 2066, 1826, 1666, 2442, 2282, 2122, 1882, 1722, 1482, 2509,
+                               2429, 2109, 1869, 1629, 2224.830488999869, 1824.830488999869, 1664.830488999869, 1424.830488999869, 704.830488999869
+          ]
+        },
+        "visible_word_p95_ms": 825,
+        "checked_word_p95_ms": 2282
+      },
+      {
+        "name": "tts-30s",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1202,
+        "release_to_final_ms": 526,
+        "recasts": 23,
+        "recast_total_ms": 7931,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 63,
+        "first_visible_ms": 1202,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 96,
+          "reference_words": 96,
+          "visible_lags_ms": [
+                               882, 482, 763, 683, 363, 614, 134, 340, 687, 447, 710, 550,
+                               845, 685, 525, 618, 458, 298, 660, 500, 260, 372, 132, 480,
+                               160, 527, 367, 757, 597, 197, 505, 345, 718, 638, 803, 563,
+                               483, 163, 592, 352, 627, 307, 870, 710, 230, 357, 557, 1028,
+                               868, 548, 308, 694, 134, 659, 419, 608, 448, 208, 718, 478,
+                               888, 648, 488, 621, 904, 424, 770, 450, 876, 476, 1028, 708,
+                               308, 549, 469, 229, 574, 334, 566, 654, 254, 683, 523, 203,
+                               536, 376, 296, 499, 767, 607, 447, 906, 746, 586, 346, 196
+          ],
+          "checked_lags_ms": [
+                               1867, 1467, 1147, 1588, 1268, 1028, 1572, 1172, 1516, 1276, 1509, 1349,
+                               1645, 1485, 1325, 1732, 1572, 1412, 1172, 1892, 1652, 1252, 1957, 1717,
+                               1397, 2302, 2142, 1902, 1742, 1342, 2338, 2178, 1938, 1858, 1538, 2554,
+                               2474, 2154, 1914, 1674, 1514, 2628, 2388, 2228, 1748, 1588, 1188, 2403,
+                               2243, 1923, 1683, 1603, 2603, 2363, 2123, 1963, 1803, 1563, 1483, 2690,
+                               2370, 2130, 1970, 1730, 1410, 2360, 2200, 1880, 1720, 3107, 2947, 2627,
+                               2227, 2067, 1987, 1747, 3224, 2984, 2424, 2184, 1784, 1624, 1464, 2426,
+                               2266, 2106, 2026, 1626, 1386, 2327.8195210001286, 2167.8195210001286, 2007.8195210001286, 1847.8195210001286, 1687.8195210001286, 1447.8195210001286, 727.8195210001286
+          ]
+        },
+        "visible_word_p95_ms": 882,
+        "checked_word_p95_ms": 2628
+      },
+      {
+        "name": "tts-60s",
+        "audio_ms": 46172,
+        "load_ms": -1,
+        "first_live_ms": 1197,
+        "release_to_final_ms": 535,
+        "recasts": 37,
+        "recast_total_ms": 15362,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early, we can watch the boats come into the harbour. In the afternoon, we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference_words": 191,
+        "word_errors": 1,
+        "wer": 0.005235602094240838,
+        "draft_events": 116,
+        "first_visible_ms": 1197,
+        "checked_revisions_including_final": 3,
+        "checked_revisions_before_release": 3,
+        "word_timing": {
+          "eligible_words": 191,
+          "reference_words": 191,
+          "visible_lags_ms": [
+                               877, 477, 755, 675, 355, 622, 142, 343, 666, 426, 725, 565,
+                               844, 684, 524, 622, 462, 302, 663, 503, 263, 531, 291, 485,
+                               165, 637, 477, 629, 469, 69, 622, 462, 616, 536, 973, 733,
+                               653, 333, 517, 277, 625, 225, 666, 506, 26, 357, 562, 1006,
+                               846, 526, 366, 723, 163, 497, 257, 832, 672, 432, 717, 477,
+                               755, 515, 355, 694, 901, 421, 755, 435, 879, 479, 923, 603,
+                               203, 600, 520, 280, 585, 425, 276, 750, 350, 679, 519, 279,
+                               627, 467, 307, 685, 759, 599, 439, 881, 721, 561, 401, 536,
+                               856, 616, 456, 216, 715, 635, 395, 452, 722, 562, 482, 668,
+                               797, 557, 317, 662, 502, 672, 432, 634, 474, 836, 756, 436,
+                               356, 806, 486, 246, 498, 18, 653, 573, 717, 557, 839, 759,
+                               599, 359, 948, 628, 742, 582, 422, 1038, 958, 398, 602, 442,
+                               282, 615, 295, 135, 587, 427, 2667, 438, 118, 808, 648, 408,
+                               525, 365, 205, 457, 297, 971, 491, 603, 283, 123, 402, 589,
+                               539, 459, 299, 583, 503, 343, 103, 452, 292, 564, 324, 604,
+                               364, 284, 554, 394, 234, 502, 342, 909, 509, 189, 8
+          ],
+          "checked_lags_ms": [
+                               1844, 1444, 1124, 1613, 1293, 1706, 1226, 1318, 1683, 1443, 1666, 1506,
+                               1186, 1660, 1500, 1972, 1812, 1652, 1412, 2317, 2077, 1677, 1437, 2302,
+                               1982, 1742, 1582, 1342, 1182, 2019, 1859, 1699, 1459, 1379, 2339, 2099,
+                               2019, 1699, 1459, 2371, 2211, 1811, 1651, 1491, 2246, 2086, 1686, 1526,
+                               1366, 2468, 2308, 2148, 1588, 2868, 2628, 2468, 2308, 2068, 1988, 1748,
+                               1428, 2579, 2419, 2179, 1859, 1379, 2646, 2326, 2166, 1766, 1606, 2992,
+                               2592, 2432, 2352, 2112, 1872, 1712, 2817, 2577, 2177, 2017, 1857, 1617,
+                               1457, 2776, 2616, 2216, 1976, 1816, 1656, 2917, 2757, 2597, 2437, 1957,
+                               1797, 1557, 1397, 2882, 2562, 2482, 2242, 2002, 1682, 3185, 3105, 2465,
+                               2305, 2065, 1825, 1585, 1425, 2406, 2166, 1766, 1606, 2789, 2709, 2389,
+                               2309, 2229, 1909, 1669, 3006, 2526, 2366, 2286, 2126, 1966, 1646, 1566,
+                               3109, 2869, 2709, 2389, 2149, 1989, 1829, 2667, 2507, 2427, 1867, 1707,
+                               1547, 1387, 2606, 2286, 2126, 1966, 1806, 3024, 2704, 2544, 2384, 2144,
+                               1904, 1744, 1584, 3042, 2882, 2722, 2242, 2082, 1762, 1602, 2722, 2082,
+                               1762, 1682, 1522, 2794, 2714, 2554, 2314, 2154, 1994, 1674, 1434, 2645,
+                               2405, 2325, 2085, 1925, 1765, 2316.971513998942, 2156.971513998942, 1916.971513998942, 1516.971513998942, 1196.971513998942, 716.9715139989421
+          ]
+        },
+        "visible_word_p95_ms": 881,
+        "checked_word_p95_ms": 2869
+      },
+      {
+        "name": "tts-recast-number",
+        "audio_ms": 19229,
+        "load_ms": -1,
+        "first_live_ms": 1206,
+        "release_to_final_ms": 553,
+        "recasts": 21,
+        "recast_total_ms": 6409,
+        "selection": "recast",
+        "text": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at nine thirty and ends at eleven forty five. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference_words": 56,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 52,
+        "first_visible_ms": 1206,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1,
+        "word_timing": {
+          "eligible_words": 56,
+          "reference_words": 56,
+          "visible_lags_ms": [
+                               886, 646, 486, 86, 443, 608, 448, 288, 265, 358, 558, 398,
+                               439, 546, 386, 226, 24, 118, 405, 165, 196, 386, 812, 652,
+                               762, 362, 122, 78, 1021, 907, 507, 840, 40, 657, 923, 603,
+                               955, 0, 0, 0, 727, 487, 327, 434, 354, 114, 300, 502,
+                               182, 510, 270, 471, 940, 700, 553, 73
+          ],
+          "checked_lags_ms": [
+                               1348, 1108, 1467, 1567, 1327, 1517, 1357, 1197, 1573, 1173, 1328, 1168,
+                               1130, 1391, 2085, 1925, 2117, 1717, 1397, 1157, 1532, 1212, 3106, 2946,
+                               2786, 2386, 2146, 2524, 2364, 1884, 1484, 2648, 1848, 1848, 1528, 2807,
+                               2647, 2175, 1935, 1775, 1295, 1215, 3601, 3601, 3601, 2081, 1761, 2564,
+                               2244, 2084, 1844, 1444, 1875.153193999795, 1635.153193999795, 1235.153193999795, 755.1531939997949
+          ]
+        },
+        "visible_word_p95_ms": 923,
+        "checked_word_p95_ms": 3106
+      },
+      {
+        "name": "quiet",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1203,
+        "release_to_final_ms": 460,
+        "recasts": 15,
+        "recast_total_ms": 3701,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 32,
+        "first_visible_ms": 1203,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 45,
+          "reference_words": 45,
+          "visible_lags_ms": [
+                               883, 563, 843, 683, 363, 688, 128, 340, 691, 451, 716, 556,
+                               836, 676, 516, 625, 465, 305, 666, 506, 266, 356, 36, 476,
+                               156, 518, 358, 657, 497, 97, 491, 331, 597, 517, 197, 558,
+                               478, 158, 520, 280, 611, 211, 657, 417, 0
+          ],
+          "checked_lags_ms": [
+                               1852, 1532, 1212, 1582, 1262, 1102, 1560, 1160, 1537, 1297, 1515, 1355,
+                               1636, 1476, 1316, 1716, 1556, 1396, 1156, 1857, 1617, 1217, 1777, 1617,
+                               1297, 2117, 1957, 1717, 1557, 2128, 1968, 1808, 1568, 1488, 1168, 2038,
+                               1958, 1638, 1398, 2341.638519999906, 2181.638519999906, 1781.6385199999058, 1621.6385199999058, 1381.6385199999058, 661.6385199999058
+          ]
+        },
+        "visible_word_p95_ms": 716,
+        "checked_word_p95_ms": 2117
+      },
+      {
+        "name": "noisy",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1201,
+        "release_to_final_ms": 495,
+        "recasts": 23,
+        "recast_total_ms": 7976,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go, When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 1,
+        "wer": 0.010416666666666666,
+        "draft_events": 62,
+        "first_visible_ms": 1201,
+        "checked_revisions_including_final": 3,
+        "checked_revisions_before_release": 3,
+        "word_timing": {
+          "eligible_words": 95,
+          "reference_words": 96,
+          "visible_lags_ms": [
+                               698, 2377, 2057, 1737, 1577, 1257, 1008, 688, 448, 1474, 791, 551,
+                               832, 672, 512, 619, 459, 299, 661, 501, 261, 347, 914, 674,
+                               354, 528, 448, 732, 572, 656, 576, 416, 603, 1046, 806, 566,
+                               486, 871, 631, 782, 622, 302, 908, 748, 527, 367, 646, 861,
+                               541, 785, 625, 145, 712, 2365, 760, 600, 440, 280, 719, 479,
+                               714, 554, 858, 618, 1247, 767, 775, 884, 484, 212, 714, 634,
+                               234, 0, 2930, 2610, 644, 324, 683, 523, 695, 3175, 3015, 2375,
+                               976, 896, 496, 845, 605, 1074, 754, 594, 354, 2274, 206
+          ],
+          "checked_lags_ms": [
+                               2377, 2057, 1737, 1577, 1257, 1097, 1474, 1314, 1519, 1279, 1039, 1336,
+                               1631, 1471, 1311, 1707, 1547, 1387, 1147, 1847, 1607, 2299, 2059, 1819,
+                               1499, 2464, 2384, 2064, 1904, 2536, 2456, 2296, 1976, 1816, 1576, 1336,
+                               2530, 2210, 1970, 1730, 1570, 2621, 2381, 2221, 1741, 1581, 2605, 2365,
+                               2205, 1885, 1645, 1485, 2475, 2235, 1995, 1835, 1675, 1515, 2782, 2542,
+                               2142, 1982, 1822, 1582, 2901, 2421, 2261, 3490, 3090, 2930, 2610, 2210,
+                               2130, 2050, 1730, 3175, 3015, 2375, 2135, 1815, 1575, 1415, 2434, 2274,
+                               2114, 2034, 1634, 1474, 2298.489004998919, 2138.489004998919, 1978.489004998919, 1818.489004998919, 1658.489004998919, 1418.489004998919, 698.489004998919
+          ]
+        },
+        "visible_word_p95_ms": 2375,
+        "checked_word_p95_ms": 2901
+      },
+      {
+        "name": "pauses",
+        "audio_ms": 10283,
+        "load_ms": -1,
+        "first_live_ms": 1196,
+        "release_to_final_ms": 650,
+        "recasts": 14,
+        "recast_total_ms": 3623,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. Leave the final copy on the table.",
+        "reference_words": 23,
+        "word_errors": 1,
+        "wer": 0.043478260869565216,
+        "draft_events": 21,
+        "first_visible_ms": 1196,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 22,
+          "reference_words": 23,
+          "visible_lags_ms": [
+                               876, 556, 839, 679, 359, 707, 67, 352, 682, 442, 720, 560,
+                               845, 605, 285, 214, 842, 602, 402, 242, 843, 283
+          ],
+          "checked_lags_ms": [
+                               1863, 1543, 1223, 1585, 1265, 1105, 1486, 1166, 1638, 1398, 1925, 1765,
+                               1445, 1958, 1638, 1734, 2283, 2043, 1754.654663999463, 1594.654663999463, 1354.654663999463, 794.6546639994631
+          ]
+        },
+        "visible_word_p95_ms": 843,
+        "checked_word_p95_ms": 1958
+      },
+      {
+        "name": "silence",
+        "audio_ms": 1999,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 234,
+        "recasts": 2,
+        "recast_total_ms": 354,
+        "selection": "empty",
+        "text": "",
+        "reference": "",
+        "reference_words": 0,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 0,
+        "first_visible_ms": null,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 0,
+          "reference_words": 0,
+          "visible_lags_ms": [],
+          "checked_lags_ms": []
+        },
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-827",
+        "audio_ms": 5009,
+        "load_ms": -1,
+        "first_live_ms": 612,
+        "release_to_final_ms": 287,
+        "recasts": 8,
+        "recast_total_ms": 1297,
+        "selection": "recast",
+        "text": "I mean if you already started on on your stuff. We can",
+        "reference": "I MEAN IF YOU ALREADY STARTED ON ON DOING YOUR STUFF I GUESS WE CAN",
+        "reference_words": 15,
+        "word_errors": 3,
+        "wer": 0.2,
+        "draft_events": 13,
+        "first_visible_ms": 612,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1,
+        "word_timing": {
+          "eligible_words": 12,
+          "reference_words": 15,
+          "visible_lags_ms": [
+                               452, 292, 724, 644, 768, 368, 693, 986, 277, 2200, 540, 220
+          ],
+          "checked_lags_ms": [
+                               1505, 1345, 1185, 1603, 1651, 1251, 1091, 2288, 2200, 1640, 747.6641930001642, 427.66419300016423
+          ]
+        },
+        "visible_word_p95_ms": 986,
+        "checked_word_p95_ms": 2200
+      },
+      {
+        "name": "ami-2852",
+        "audio_ms": 389,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 177,
+        "recasts": 1,
+        "recast_total_ms": 164,
+        "selection": "recast",
+        "text": "Yeah.",
+        "reference": "I CAN'T",
+        "reference_words": 2,
+        "word_errors": 2,
+        "wer": 1.0,
+        "draft_events": 1,
+        "first_visible_ms": 579,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 0,
+          "reference_words": 2,
+          "visible_lags_ms": [],
+          "checked_lags_ms": []
+        },
+        "visible_word_p95_ms": null,
+        "checked_word_p95_ms": null
+      },
+      {
+        "name": "ami-4533",
+        "audio_ms": 1149,
+        "load_ms": -1,
+        "first_live_ms": 1212,
+        "release_to_final_ms": 259,
+        "recasts": 1,
+        "recast_total_ms": 200,
+        "selection": "recast",
+        "text": "If not, it can't.",
+        "reference": "IF NOT IT CAN'T",
+        "reference_words": 4,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 2,
+        "first_visible_ms": 1212,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 4,
+          "reference_words": 4,
+          "visible_lags_ms": [
+                               972, 732, 780, 380
+          ],
+          "checked_lags_ms": [
+                               1179.641196000157, 939.6411960001569, 779.6411960001569, 379.6411960001569
+          ]
+        },
+        "visible_word_p95_ms": 780,
+        "checked_word_p95_ms": 939.6411960001569
+      },
+      {
+        "name": "ami-6016",
+        "audio_ms": 1169,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 241,
+        "recasts": 1,
+        "recast_total_ms": 205,
+        "selection": "recast",
+        "text": "You can't",
+        "reference": "YOU CAN'T",
+        "reference_words": 2,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 1,
+        "first_visible_ms": 1425,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0,
+        "word_timing": {
+          "eligible_words": 2,
+          "reference_words": 2,
+          "visible_lags_ms": [
+                               1105, 625
+          ],
+          "checked_lags_ms": [
+                               1104.5291509996605, 624.5291509996605
+          ]
+        },
+        "visible_word_p95_ms": 625,
+        "checked_word_p95_ms": 624.5291509996605
+      }
+    ]
+  }
+]

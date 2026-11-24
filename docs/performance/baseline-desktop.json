@@ -1,0 +1,52 @@
+[
+  {
+    "name": "cold",
+    "released": 1461.987371429,
+    "release_to_first_ms": 446.3424909999958,
+    "release_to_last_ms": 613.877592000108,
+    "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+    "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+  },
+  {
+    "name": "warm-1",
+    "released": 1468.217584928,
+    "release_to_first_ms": 757.9865039999731,
+    "release_to_last_ms": 925.1082560001578,
+    "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+    "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+  },
+  {
+    "name": "warm-2",
+    "released": 1474.755387188,
+    "release_to_first_ms": 574.1028180000285,
+    "release_to_last_ms": 741.7022080001061,
+    "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+    "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+  },
+  {
+    "name": "warm-3",
+    "released": 1481.100066506,
+    "release_to_first_ms": 517.4718989999292,
+    "release_to_last_ms": 685.2081309998539,
+    "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+    "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+  },
+  {
+    "name": "short-tap",
+    "text": "",
+    "passed": true
+  },
+  {
+    "name": "cancel",
+    "text": "",
+    "passed": true
+  },
+  {
+    "name": "rapid-follow-up",
+    "released": 1496.938369208,
+    "release_to_first_ms": 733.9387459999216,
+    "release_to_last_ms": 900.2202679998845,
+    "text": "The train leaves the station at 9. Please bring your coat and wait by the door.The train leaves the station at 9. Please bring your coat and wait by the door.",
+    "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. The train leaves the station at nine. Please bring your coat and wait by the door."
+  }
+]

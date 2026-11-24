@@ -1,9 +1,14 @@
 //! Linux desktop integration for the shared dictation engine.
 
+#[path = "linux/a11y.rs"]
 mod a11y;
+#[path = "linux/pad.rs"]
 mod pad;
+#[path = "linux/portal.rs"]
 mod portal;
+#[path = "linux/trace_window.rs"]
 mod trace_window;
+#[path = "linux/tray.rs"]
 mod tray;
 
 use std::cell::{Cell, RefCell};
@@ -11,10 +16,14 @@ use std::io::Write;
 use std::process::{Command, Stdio};
 use std::rc::Rc;
 use std::sync::Arc;
-use std::sync::mpsc::{self, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use futures_channel::mpsc::{self, UnboundedSender as Sender};
+use futures_util::{
+    StreamExt,
+    future::{Either, select},
+};
 use gtk4::{gio, glib, prelude::*};
 
 use crate::audio::{AudioBuffer, Capture, KeepOpen, SAMPLE_RATE};
@@ -39,6 +48,8 @@ const PORTAL_FOCUS_POLL: Duration = Duration::from_millis(20);
 const READ_BACK_DELAY: Duration = Duration::from_millis(300);
 const TEXT_TRACE_ACTION: &str = "text-trace";
 
+// Keep short-lived events inline rather than allocating for every Draft update.
+#[allow(clippy::large_enum_variant)]
 enum Message {
     Key(KeyEvent, Instant),
     Engine(EngineEvent),
@@ -169,11 +180,22 @@ impl Keyboard {
 }
 
 pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
+    run_with_id(settings, warning, APP_ID)
+}
+
+/// A separate identity lets desktop benchmarks coexist with the installed instance.
+pub(crate) fn run_with_id(
+    settings: Settings,
+    warning: Option<String>,
+    application_id: &str,
+) -> Result<(), String> {
     gtk4::init().map_err(|e| e.to_string())?;
     let layer_shell = gtk4_layer_shell::is_supported();
 
     let open_trace = std::env::args().any(|arg| arg == "--text-trace");
-    let application = gtk4::Application::builder().application_id(APP_ID).build();
+    let application = gtk4::Application::builder()
+        .application_id(application_id)
+        .build();
     // Memory only; it exists only while the setting is on (ADR 0010).
     let trace_store: Option<SharedStore> = settings.text_trace.then(|| {
         Rc::new(RefCell::new(TraceStore::new(
@@ -204,10 +226,10 @@ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
         log::info!("Text Trace is on: the last Dictations are kept in memory only");
     }
 
-    let (sender, receiver) = mpsc::channel();
+    let (sender, mut receiver) = mpsc::unbounded();
     let keys = sender.clone();
     let on_key = move |event| {
-        let _ = keys.send(Message::Key(event, Instant::now()));
+        let _ = keys.unbounded_send(Message::Key(event, Instant::now()));
     };
     let (keyboard, session_bus) = if layer_shell {
         (
@@ -217,7 +239,7 @@ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
     } else {
         let trigger = crate::hotkey::Chord::parse(&settings.talk_key)?.portal_trigger();
         let (bus, shortcuts) = glib::MainContext::default().block_on(async {
-            let bus = portal::connect(APP_ID).await?;
+            let bus = portal::connect(application_id).await?;
             let shortcuts = portal::Shortcuts::new(&bus, &trigger, on_key.clone()).await?;
             Ok::<_, String>((bus, shortcuts))
         })?;
@@ -234,7 +256,7 @@ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
         MicrophoneOpen::Dictation => KeepOpen::Never,
     };
     let capture = Capture::new(settings.microphone.clone(), keep_open, move |message| {
-        let _ = microphone.send(Message::MicrophoneError(message));
+        let _ = microphone.unbounded_send(Message::MicrophoneError(message));
     });
     // On small GNOME systems, leave CPU headroom for the desktop. A positive
     // setting overrides this default, and layer-shell desktops retain automatic sizing.
@@ -258,7 +280,7 @@ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
             text_trace: settings.text_trace,
         },
         move |event| {
-            let _ = speech.send(Message::Engine(event));
+            let _ = speech.unbounded_send(Message::Engine(event));
         },
     );
 
@@ -333,7 +355,7 @@ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
         match tray::Tray::new(&bus, move |command| match command {
             tray::MenuCommand::TextTrace => application.activate_action(TEXT_TRACE_ACTION, None),
             tray::MenuCommand::TogglePause => {
-                let _ = sender.send(Message::TogglePause);
+                let _ = sender.unbounded_send(Message::TogglePause);
             }
             tray::MenuCommand::OpenSettings => open_file(&crate::paths::settings_file()),
             tray::MenuCommand::OpenLog => open_file(&crate::paths::log_file()),
@@ -344,25 +366,53 @@ pub fn run(settings: Settings, warning: Option<String>) -> Result<(), String> {
         }
     }
     let tick = app.clone();
-    let source = glib::timeout_add_local(FRAME, move || {
-        let mut app = tick.borrow_mut();
-        for message in receiver.try_iter() {
-            app.receive(message);
+    let messages = glib::spawn_future_local(async move {
+        let mut next_frame = Instant::now();
+        loop {
+            let wait = {
+                let app = tick.borrow();
+                if app.audio.is_some()
+                    || app.output.is_some()
+                    || app.deadline.is_some()
+                    || app.message_until.is_some()
+                {
+                    next_frame.saturating_duration_since(Instant::now())
+                } else {
+                    // Capture's open/failed state changes outside this queue. Keep the
+                    // tray current while leaving a hidden, idle Scratch Pad asleep.
+                    Duration::from_millis(500)
+                }
+            };
+            // A key, decode result or tray command wakes immediately, including
+            // while the idle timer sleeps. Dropping the losing timeout removes it.
+            let event = select(receiver.next(), Box::pin(glib::timeout_future(wait))).await;
+            let mut app = tick.borrow_mut();
+            match event {
+                Either::Left((Some(message), _)) => app.receive(message),
+                Either::Left((None, _)) => break,
+                Either::Right(_) => {}
+            }
+            while let Ok(message) = receiver.try_recv() {
+                app.receive(message);
+            }
+            let frame_due = Instant::now() >= next_frame;
+            app.tick(frame_due);
+            app.pad.flush_overlay();
+            if frame_due {
+                next_frame = Instant::now() + FRAME;
+                if let Keyboard::Portal { shortcuts } = &app.keyboard
+                    && let Some(shell) = app.pad.shell_bus()
+                {
+                    let sender = app.sender.clone();
+                    shortcuts.poll_control(&shell, move |event| {
+                        let _ = sender.unbounded_send(Message::Key(event, Instant::now()));
+                    });
+                }
+            }
         }
-        app.tick();
-        app.pad.flush_overlay();
-        if let Keyboard::Portal { shortcuts } = &app.keyboard
-            && let Some(shell) = app.pad.shell_bus()
-        {
-            let sender = app.sender.clone();
-            shortcuts.poll_control(&shell, move |event| {
-                let _ = sender.send(Message::Key(event, Instant::now()));
-            });
-        }
-        glib::ControlFlow::Continue
     });
     main_loop.run();
-    source.remove();
+    messages.abort();
     Ok(())
 }
 
@@ -866,7 +916,7 @@ impl App {
                     Message::PortalOutputFailed { text, error }
                 }
             };
-            let _ = sender.send(message);
+            let _ = sender.unbounded_send(message);
         });
     }
 
@@ -882,7 +932,7 @@ impl App {
         true
     }
 
-    fn tick(&mut self) {
+    fn tick(&mut self, animate: bool) {
         self.expire_deadline();
         self.update_tray();
         let now = Instant::now();
@@ -890,8 +940,12 @@ impl App {
             self.message_until = None;
             self.pad.hide();
         }
-        if let Some(audio) = &self.audio {
-            self.pad.update_meter(audio.level());
+        if animate && let Some(audio) = &self.audio {
+            if audio.is_closed() {
+                self.pad.clear_meter();
+            } else if let Some(level) = audio.take_level() {
+                self.pad.update_meter(level);
+            }
         }
         if self.output.is_some() && self.keyboard.modifiers_released() {
             let pending = self.output.take().unwrap();
@@ -926,7 +980,7 @@ impl App {
                             Message::OutputFailed(pending.text)
                         }
                     };
-                    let _ = sender.send(event);
+                    let _ = sender.unbounded_send(event);
                 });
             } else {
                 self.copy_output(&pending.text);

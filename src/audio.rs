@@ -15,7 +15,7 @@
 
 use std::collections::VecDeque;
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -32,39 +32,85 @@ pub const SAMPLE_RATE: usize = 16_000;
 /// The audio of one Dictation, at 16 kHz mono.
 #[derive(Default)]
 pub struct AudioBuffer {
-    samples: Mutex<Vec<f32>>,
-    /// The largest input peak since the last display update, 0..1, as f32 bits.
+    samples: Mutex<Samples>,
+    /// The largest input peak since the last display update, as f32 bits plus one.
+    /// Zero means no capture batch has arrived, distinct from a silent batch.
     level: AtomicU32,
     /// Set when the capture stopped and no more samples come.
     closed: AtomicBool,
+    /// Absolute end of the last nonzero input sample. No amplitude threshold:
+    /// even arbitrarily quiet speech prevents reuse of a silence-only preview.
+    last_nonzero: AtomicUsize,
+}
+
+#[derive(Default)]
+struct Samples {
+    /// The absolute sample position of pcm[0], after fixed audio was released.
+    offset: usize,
+    pcm: Vec<f32>,
 }
 
 impl AudioBuffer {
     pub fn push(&self, samples: &[f32]) {
-        self.samples.lock().unwrap().extend_from_slice(samples);
+        let mut stored = self.samples.lock().unwrap();
+        stored.pcm.extend_from_slice(samples);
+        if let Some(index) = samples.iter().rposition(|&sample| sample != 0.0) {
+            self.last_nonzero.store(
+                stored.offset + stored.pcm.len() - samples.len() + index + 1,
+                Ordering::Relaxed,
+            );
+        }
     }
 
     pub fn len(&self) -> usize {
-        self.samples.lock().unwrap().len()
+        let samples = self.samples.lock().unwrap();
+        samples.offset + samples.pcm.len()
+    }
+
+    pub fn last_nonzero_sample(&self) -> usize {
+        self.last_nonzero.load(Ordering::Relaxed)
     }
 
     pub fn copy_range(&self, from: usize, to: usize) -> Vec<f32> {
         let samples = self.samples.lock().unwrap();
-        let to = to.min(samples.len());
-        samples[from.min(to)..to].to_vec()
+        let to = to.saturating_sub(samples.offset).min(samples.pcm.len());
+        let from = from.saturating_sub(samples.offset).min(to);
+        samples.pcm[from..to].to_vec()
     }
 
-    pub fn level(&self) -> f32 {
-        f32::from_bits(self.level.swap(0, Ordering::Relaxed))
+    /// Borrows the retained audio without copying it. Released samples are not included.
+    pub fn with_samples<R>(&self, read: impl FnOnce(&[f32]) -> R) -> R {
+        read(&self.samples.lock().unwrap().pcm)
+    }
+
+    /// Releases audio before an absolute position. The caller can retain small summaries
+    /// of that audio before it goes, without making another full PCM allocation.
+    pub fn discard_before(&self, position: usize, summarize: impl FnOnce(&[f32])) {
+        let mut samples = self.samples.lock().unwrap();
+        let take = position
+            .saturating_sub(samples.offset)
+            .min(samples.pcm.len());
+        if take != 0 {
+            summarize(&samples.pcm[..take]);
+            samples.pcm.drain(..take);
+            samples.offset += take;
+        }
+    }
+
+    pub fn take_level(&self) -> Option<f32> {
+        self.level
+            .swap(0, Ordering::Relaxed)
+            .checked_sub(1)
+            .map(f32::from_bits)
     }
 
     fn record_peak(&self, level: f32) {
         // Nonnegative f32 bit patterns sort in the same order as their values.
-        self.level.fetch_max(level.to_bits(), Ordering::Relaxed);
+        self.level.fetch_max(level.to_bits() + 1, Ordering::Relaxed);
     }
 
     pub fn close(&self) {
-        self.level.store(0, Ordering::Relaxed);
+        self.level.store(1, Ordering::Relaxed);
         self.closed.store(true, Ordering::SeqCst);
     }
 
@@ -577,25 +623,81 @@ fn open_microphone(name: &str, shared: Arc<Shared>) -> Result<cpal::Stream, Stri
     let supported = device
         .default_input_config()
         .map_err(|e| format!("The microphone cannot open: {e}"))?;
-    let config = supported.config();
-    let stream = match supported.sample_format() {
-        SampleFormat::F32 => build::<f32>(&device, config, shared),
-        SampleFormat::I16 => build::<i16>(&device, config, shared),
-        SampleFormat::I24 => build::<cpal::I24>(&device, config, shared),
-        SampleFormat::I32 => build::<i32>(&device, config, shared),
-        SampleFormat::U16 => build::<u16>(&device, config, shared),
-        SampleFormat::F64 => build::<f64>(&device, config, shared),
-        other => {
-            return Err(format!(
-                "The microphone sample format {other} is not supported."
-            ));
+    let default = supported.config();
+    #[cfg(target_os = "linux")]
+    let config = capture_config(default, supported.buffer_size());
+    #[cfg(not(target_os = "linux"))]
+    let config = default;
+    let preferred = config.buffer_size != default.buffer_size;
+    let make = |config| {
+        match supported.sample_format() {
+            SampleFormat::F32 => build::<f32>(&device, config, shared.clone()),
+            SampleFormat::I16 => build::<i16>(&device, config, shared.clone()),
+            SampleFormat::I24 => build::<cpal::I24>(&device, config, shared.clone()),
+            SampleFormat::I32 => build::<i32>(&device, config, shared.clone()),
+            SampleFormat::U16 => build::<u16>(&device, config, shared.clone()),
+            SampleFormat::F64 => build::<f64>(&device, config, shared.clone()),
+            other => {
+                return Err(format!(
+                    "The microphone sample format {other} is not supported."
+                ));
+            }
         }
+        .map_err(|e| format!("The microphone cannot open: {e}"))
+    };
+    let (mut stream, preferred) = match make(config) {
+        Ok(stream) => (stream, preferred),
+        Err(error) if preferred => {
+            log::warn!("{error}; using the microphone's default callback size");
+            (make(default)?, false)
+        }
+        Err(error) => return Err(error),
+    };
+    // ALSA may round the request. Do not introduce a large delivery delay on
+    // hardware whose nearest supported period is much larger than requested.
+    if preferred
+        && stream
+            .buffer_size()
+            .is_ok_and(|frames| frames > default.sample_rate / 20)
+    {
+        drop(stream);
+        stream = make(default)?;
     }
-    .map_err(|e| format!("The microphone cannot open: {e}"))?;
+    if let Ok(frames) = stream.buffer_size() {
+        log::info!(
+            "microphone callbacks: {frames} frames at {} Hz",
+            default.sample_rate
+        );
+    }
     stream
         .play()
         .map_err(|e| format!("The microphone cannot start: {e}"))?;
     Ok(stream)
+}
+
+#[cfg(target_os = "linux")]
+fn capture_config(
+    mut config: cpal::StreamConfig,
+    limits: &cpal::SupportedBufferSize,
+) -> cpal::StreamConfig {
+    // Batch the same samples instead of waking the capture pipeline about 100
+    // times per second. Unknown or incompatible device limits retain defaults.
+    // A power-of-two period avoids just missing PipeWire's graph quantum:
+    // at 48 kHz, 2048 frames (42.7 ms) gave fewer wakes and earlier first input
+    // than 2304 (48 ms). Do not round beyond 50 ms or outside device limits.
+    let requested = (u64::from(config.sample_rate) * 40 / 1000) as u32;
+    if let cpal::SupportedBufferSize::Range { min, max } = limits {
+        let aligned = requested.next_power_of_two();
+        let frames = if aligned <= config.sample_rate / 20 && (*min..=*max).contains(&aligned) {
+            aligned
+        } else {
+            requested
+        };
+        if (*min..=*max).contains(&frames) {
+            config.buffer_size = cpal::BufferSize::Fixed(frames);
+        }
+    }
+    config
 }
 
 fn build<T>(
@@ -621,7 +723,11 @@ where
             }));
             out.clear();
             resampler.process(&mono, &mut out);
-            shared.push(&out, normalized_peak(&mono));
+            #[cfg(target_os = "linux")]
+            let level = normalized_peak(&out);
+            #[cfg(not(target_os = "linux"))]
+            let level = normalized_peak(&mono);
+            shared.push(&out, level);
         },
         move |e: cpal::Error| {
             if stream_stopped(e.kind()) {
@@ -715,6 +821,83 @@ mod tests {
     use super::*;
 
     #[test]
+    fn silence_tracking_keeps_tiny_signals_and_absolute_positions() {
+        let buffer = AudioBuffer::default();
+        buffer.push(&[0.0, 0.1, 0.0]);
+        assert_eq!(buffer.last_nonzero_sample(), 2);
+        buffer.push(&[0.0; 10]);
+        buffer.discard_before(10, |_| {});
+        assert_eq!(buffer.last_nonzero_sample(), 2);
+        buffer.push(&[1e-30, 0.0]);
+        assert_eq!(buffer.last_nonzero_sample(), 14);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn capture_batching_respects_device_limits() {
+        let native = cpal::StreamConfig {
+            channels: 1,
+            sample_rate: 48_000,
+            buffer_size: cpal::BufferSize::Default,
+        };
+        let allowed = cpal::SupportedBufferSize::Range { min: 64, max: 4096 };
+        assert_eq!(
+            capture_config(native, &allowed).buffer_size,
+            cpal::BufferSize::Fixed(2048)
+        );
+        assert_eq!(
+            capture_config(
+                native,
+                &cpal::SupportedBufferSize::Range { min: 16, max: 2000 }
+            )
+            .buffer_size,
+            cpal::BufferSize::Fixed(1920)
+        );
+        let slower = cpal::StreamConfig {
+            sample_rate: 16000,
+            ..native
+        };
+        assert_eq!(
+            capture_config(slower, &allowed).buffer_size,
+            cpal::BufferSize::Fixed(640)
+        );
+        assert_eq!(
+            capture_config(native, &cpal::SupportedBufferSize::Unknown),
+            native
+        );
+        assert_eq!(
+            capture_config(
+                native,
+                &cpal::SupportedBufferSize::Range {
+                    min: 4096,
+                    max: 8192
+                }
+            ),
+            native
+        );
+    }
+
+    #[test]
+    fn released_audio_keeps_absolute_positions_for_live_and_recast_reads() {
+        let buffer = AudioBuffer::default();
+        let first: Vec<_> = (0..4800).map(|i| i as f32).collect();
+        buffer.push(&first);
+        let mut discarded = Vec::new();
+        buffer.discard_before(1600, |old| discarded.extend_from_slice(old));
+        assert_eq!(discarded, first[..1600]);
+        assert_eq!(buffer.len(), 4800);
+        assert_eq!(buffer.copy_range(1600, 3200), first[1600..3200]);
+        assert_eq!(buffer.with_samples(|s| s.len()), 3200);
+        buffer.push(&[4800.0, 4801.0]);
+        assert_eq!(buffer.len(), 4802);
+        assert_eq!(buffer.copy_range(4799, 4802), [4799.0, 4800.0, 4801.0]);
+        buffer.discard_before(4802, |_| {});
+        buffer.push(&[4802.0]);
+        assert_eq!(buffer.copy_range(4802, 4803), [4802.0]);
+        assert_eq!(buffer.len(), 4803);
+    }
+
+    #[test]
     fn peak_maps_decibels() {
         assert_eq!(normalized_peak(&[]), 0.0);
         assert_eq!(normalized_peak(&[0.0; 100]), 0.0);
@@ -728,11 +911,34 @@ mod tests {
         let audio = AudioBuffer::default();
         audio.record_peak(0.75);
         audio.record_peak(0.1);
-        assert_eq!(audio.level(), 0.75);
-        assert_eq!(audio.level(), 0.0);
+        assert_eq!(audio.take_level(), Some(0.75));
+        assert_eq!(audio.take_level(), None);
         audio.record_peak(1.0);
         audio.close();
-        assert_eq!(audio.level(), 0.0);
+        assert_eq!(audio.take_level(), Some(0.0));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn meter_stays_lit_between_capture_batches_and_clears_on_silence() {
+        let shared = Shared::default();
+        let audio = Arc::new(AudioBuffer::default());
+        shared.attach(audio.clone());
+        let mut meter = crate::meter::PeakMeter::default();
+        let start = Instant::now();
+        for (ms, batch) in [(0, Some(0.8)), (33, None), (66, Some(0.0))] {
+            if let Some(peak) = batch {
+                shared.push(&[0.0; 683], peak);
+            }
+            if let Some(level) = audio.take_level() {
+                meter.update_at(level, start + Duration::from_millis(ms));
+            }
+            assert_eq!(
+                meter.segments().filter(|segment| segment.lit).count(),
+                if ms < 66 { 8 } else { 0 },
+                "frame at {ms} ms"
+            );
+        }
     }
 
     /// Opens the default microphone three times, one after the other, as follow-up Dictations do.

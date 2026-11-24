@@ -1,0 +1,113 @@
+{
+  "device": "Default Audio Device via CPAL 0.18.2, 48000 Hz stereo, ALSA/PipeWire",
+  "method": "Three opens per configuration; first-sample times include opening. No audio was saved. Default and 40 ms comparison used the same optimized resampler to isolate capture configuration.",
+  "default_first_samples_ms": [
+    67,
+    17,
+    20
+  ],
+  "40ms_first_samples_ms": [
+    51,
+    43,
+    36
+  ],
+  "48ms_first_samples_ms": [
+    143,
+    93,
+    85
+  ],
+  "selected_ms": 42.666666666666664,
+  "reason": "A power-of-two period at 48 kHz avoids the extra PipeWire graph wakeups of 1920 frames and the later first input of 2304 frames; supported rates/limits and a 50 ms rounding guard apply.",
+  "raw_logs": [
+    "target/performance/period-probe/default.log",
+    "target/performance/period-probe/40ms.log",
+    "target/performance-mic-48.log"
+  ],
+  "selected_frames_at_48000_hz": 2048,
+  "interleaved_probe": [
+    {
+      "trial": 1,
+      "requested_frames": 0,
+      "actual_frames": 512,
+      "first_ms": 67,
+      "audio_ms": 1439
+    },
+    {
+      "trial": 1,
+      "requested_frames": 1920,
+      "actual_frames": 1920,
+      "first_ms": 50,
+      "audio_ms": 1439
+    },
+    {
+      "trial": 1,
+      "requested_frames": 2048,
+      "actual_frames": 2048,
+      "first_ms": 42,
+      "audio_ms": 1492
+    },
+    {
+      "trial": 1,
+      "requested_frames": 2304,
+      "actual_frames": 2304,
+      "first_ms": 78,
+      "audio_ms": 1487
+    },
+    {
+      "trial": 2,
+      "requested_frames": 0,
+      "actual_frames": 512,
+      "first_ms": 27,
+      "audio_ms": 1492
+    },
+    {
+      "trial": 2,
+      "requested_frames": 1920,
+      "actual_frames": 1920,
+      "first_ms": 30,
+      "audio_ms": 1479
+    },
+    {
+      "trial": 2,
+      "requested_frames": 2048,
+      "actual_frames": 2048,
+      "first_ms": 42,
+      "audio_ms": 1492
+    },
+    {
+      "trial": 2,
+      "requested_frames": 2304,
+      "actual_frames": 2304,
+      "first_ms": 78,
+      "audio_ms": 1487
+    },
+    {
+      "trial": 3,
+      "requested_frames": 0,
+      "actual_frames": 512,
+      "first_ms": 27,
+      "audio_ms": 1503
+    },
+    {
+      "trial": 3,
+      "requested_frames": 1920,
+      "actual_frames": 1920,
+      "first_ms": 41,
+      "audio_ms": 1479
+    },
+    {
+      "trial": 3,
+      "requested_frames": 2048,
+      "actual_frames": 2048,
+      "first_ms": 34,
+      "audio_ms": 1492
+    },
+    {
+      "trial": 3,
+      "requested_frames": 2304,
+      "actual_frames": 2304,
+      "first_ms": 68,
+      "audio_ms": 1487
+    }
+  ]
+}
