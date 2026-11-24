@@ -23,6 +23,8 @@
 - Short tap and Escape while recording: cancelled; the app quit cleanly from the tray.
 - Not verified in the real app after fix 7: the clipboard restore after a successful paste (the run lost the focus to other windows). The real-clipboard unit tests cover it.
 
+The test window and the Alt cases are now part of `scripts\e2e-test.ps1`, which prints a verdict per case. `scripts\e2e-sandbox.ps1` runs it in Windows Sandbox, so a run no longer takes over the desktop.
+
 Replay results are in the session notes. Reproduce them with `LIVETYPER_TEST_LIVE_THREADS=1`, `LIVETYPER_TEST_RECAST_THREADS=3|1`, process affinity `0xF`, and `cargo test --release --locked --no-default-features recast_replay -- --ignored --nocapture`.
 
 **Found while measuring (not a parity gap):** the first Vulkan decode after a new build or driver update took about 24 s on the NVIDIA GPU, because the driver compiles its shaders on first use. That cold take would paste nothing. A second run took 1.0 s. A warm-up decode at startup, or after the installer runs, would hide this one-time cost.

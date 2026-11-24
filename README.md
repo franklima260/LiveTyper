@@ -321,7 +321,15 @@ $env:LIVETYPER_TEST_AUDIO = "tests\fixtures\tts-15s.wav"
 cargo run --release
 ```
 
-`scripts\e2e-test.ps1` tests the release build end to end with real key events: it starts LiveTyper with `LIVETYPER_TEST_AUDIO`, opens a Notepad, holds the Talk Key, and reads the pasted text. Quit a running LiveTyper first. See the help at the top of the script.
+`scripts\e2e-test.ps1` tests the release build end to end with real key events: it starts LiveTyper with `LIVETYPER_TEST_AUDIO`, opens a test window, holds the Talk Key, reads the pasted text, and checks the clipboard, Escape, and the Alt-held paste cases. It prints a pass or fail for each case and exits with 1 on a failure. It uses the keyboard and clipboard of the desktop it runs on.
+
+To keep your desktop free, run it in Windows Sandbox instead:
+
+```powershell
+.\scripts\e2e-sandbox.ps1
+```
+
+This builds the CPU-only release, starts a disposable sandbox with no network and no shared clipboard, runs the test there, and prints the verdict. The results, screenshots and app log go to `target\e2e-sandbox\<time>\results`. Windows Sandbox must be on (Windows 11 Pro or Enterprise; `Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All` in an elevated PowerShell, then restart). The sandbox has no Vulkan GPU, so the Vulkan build still needs a run on the desktop. See the help at the top of each script.
 
 Measure the model speed with the spike example. The results of the first run are in [docs/research/2026-11-01-spike-results.md](docs/research/2026-11-01-spike-results.md):
 
