@@ -10,6 +10,18 @@
 | 4 | CPU-only deadline default | **Changed.** On 4 cores (affinity 0xF, Core Ultra 7 265H) the final Recast of the 20 s `number-boundary` clip took 3.1 s, past the 2 s deadline. `DEFAULT_RELEASE_DEADLINE_MS` is now 10 s for CPU-only builds, as on Linux. The Vulkan build keeps 2 s (its final Recasts finished in 0.1–0.45 s). |
 | 5 | One Recast thread on ≤4 cores | **Rejected by data.** With 1 Recast thread, final Recasts took 1.2–4.7 s instead of 0.3–3.1 s. Three of eight clips missed the 2 s deadline, and one of those inserted worse text (post-roll WER 0.143 vs 0). Windows keeps the automatic split. |
 | 6 | Paste-target guard | **Not done.** This is a product decision; see below. |
+| 7 | Clipboard restore undone on window close (found in the end-to-end run, also on `main`) | **Fixed.** After the restore, the paste window still owns the clipboard. Its `WM_RENDERALLFORMATS` handler then wrote the dictated text over the user's clipboard, so a successful paste (and an Escape-cancelled one) left the text on the clipboard. The handler now renders only while our delayed render is still pending (`Transaction::delayed`). Real-clipboard test `closing_the_window_keeps_the_restored_clipboard` fails without the fix. |
+
+### End-to-end run (2026-11-24, Vulkan release build)
+
+`scripts\e2e-test.ps1` could not load in Windows PowerShell 5.1 (a 2-D index inside a method call); that is fixed. The Windows 11 Notepad app has no classic `Edit` control, so the run used a WinForms text box as the target.
+
+- Normal 5 s take: pasted "Please send a quarterly report to Maria before Friday afternoon." (WER 0.1), final Recast 330–370 ms after release.
+- Alt still down 1.2 s after release: waited, then pasted.
+- Alt down for 7 s: no keys sent, `NotPasted`, text left on the clipboard.
+- Alt down, Escape 1.5 s after release: `Cancelled`, and with fix 7 the user's clipboard came back.
+- Short tap and Escape while recording: cancelled; the app quit cleanly from the tray.
+- Not verified in the real app after fix 7: the clipboard restore after a successful paste (the run lost the focus to other windows). The real-clipboard unit tests cover it.
 
 Replay results are in the session notes. Reproduce them with `LIVETYPER_TEST_LIVE_THREADS=1`, `LIVETYPER_TEST_RECAST_THREADS=3|1`, process affinity `0xF`, and `cargo test --release --locked --no-default-features recast_replay -- --ignored --nocapture`.
 

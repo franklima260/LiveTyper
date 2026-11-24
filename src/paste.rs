@@ -136,6 +136,10 @@ struct Transaction {
     receipt: Option<Instant>,
     ownership_lost: bool,
     expected_sequence: u32,
+    /// True while the clipboard holds our text as a delayed render that nobody asked for yet.
+    /// Only then does closing the window render it (`WM_RENDERALLFORMATS`): after a restore, the
+    /// window still owns the clipboard, and a render there would replace the user's clipboard.
+    delayed: bool,
 }
 
 thread_local! {
@@ -198,9 +202,15 @@ fn transact(
         Keys::Cancelled => {
             // Pump first: a clipboard manager may have asked for the text while we waited.
             pump_messages(hwnd);
-            if clipboard_unchanged()
-                && let Err(e) = restore_clipboard(hwnd, &saved)
-            {
+            if !clipboard_unchanged() {
+                let (lost, expected) =
+                    TRANSACTION.with_borrow(|t| (t.ownership_lost, t.expected_sequence));
+                let now = unsafe { GetClipboardSequenceNumber() };
+                log::warn!(
+                    "paste: the clipboard changed during the wait (ownership lost: {lost}, \
+                     sequence {expected} -> {now}); not restored after Escape"
+                );
+            } else if let Err(e) = restore_clipboard(hwnd, &saved) {
                 log::error!("paste: cannot restore the clipboard after Escape: {e}");
             }
             return Ok(PasteResult::Cancelled);
@@ -230,6 +240,14 @@ fn transact(
     };
 
     let unchanged = clipboard_unchanged();
+    if !unchanged {
+        let (lost, expected) = TRANSACTION.with_borrow(|t| (t.ownership_lost, t.expected_sequence));
+        let now = unsafe { GetClipboardSequenceNumber() };
+        log::info!(
+            "paste: the clipboard changed after the keys (ownership lost: {lost}, \
+             sequence {expected} -> {now}); the user's clipboard is not restored"
+        );
+    }
     if pasted {
         // If the restore fails, the text stays on the clipboard. The paste is done all the same.
         if unchanged && let Err(e) = restore_clipboard(hwnd, &saved) {
@@ -296,11 +314,17 @@ unsafe extern "system" fn window_proc(
                 }
                 // The render does not change the sequence number (see the test
                 // `sequence_number_on_render`), thus `expected_sequence` stays correct.
-                TRANSACTION.with_borrow_mut(|t| t.receipt = Some(Instant::now()));
+                TRANSACTION.with_borrow_mut(|t| {
+                    t.receipt = Some(Instant::now());
+                    t.delayed = false;
+                });
             }
             LRESULT(0)
         }
         WM_RENDERALLFORMATS => {
+            if !TRANSACTION.with_borrow(|t| t.delayed) {
+                return LRESULT(0);
+            }
             unsafe {
                 if OpenClipboard(Some(hwnd)).is_ok() {
                     if GetClipboardOwner().is_ok_and(|owner| owner == hwnd) {
@@ -424,8 +448,16 @@ fn publish_delayed(hwnd: HWND) -> Result<()> {
         let _ = CloseClipboard();
         result?;
     }
-    TRANSACTION.with_borrow_mut(|t| t.expected_sequence = unsafe { GetClipboardSequenceNumber() });
+    TRANSACTION.with_borrow_mut(|t| {
+        t.expected_sequence = unsafe { GetClipboardSequenceNumber() };
+        t.delayed = true;
+    });
     Ok(())
+}
+
+/// Our EmptyClipboard removed any delayed render of ours.
+fn clear_delayed() {
+    TRANSACTION.with_borrow_mut(|t| t.delayed = false);
 }
 
 fn publish_text(hwnd: HWND) -> Result<()> {
@@ -433,6 +465,7 @@ fn publish_text(hwnd: HWND) -> Result<()> {
     open_clipboard(hwnd)?;
     unsafe {
         let result = EmptyClipboard().and_then(|()| {
+            clear_delayed();
             set_privacy_formats();
             set_clipboard_bytes(u32::from(CF_UNICODETEXT.0), as_bytes(&text))
         });
@@ -445,6 +478,7 @@ fn restore_clipboard(hwnd: HWND, saved: &[SavedFormat]) -> Result<()> {
     open_clipboard(hwnd)?;
     unsafe {
         let result = EmptyClipboard().map(|()| {
+            clear_delayed();
             for item in saved {
                 let _ = set_clipboard_bytes(item.format, &item.bytes);
             }
@@ -967,5 +1001,61 @@ mod tests {
             unchanged,
             "the paste must still restore the user's clipboard"
         );
+    }
+
+    /// After the restore, the paste window still owns the clipboard. Closing it must not put the
+    /// dictated text back over the user's clipboard.
+    #[test]
+    #[ignore = "uses the real clipboard"]
+    fn closing_the_window_keeps_the_restored_clipboard() {
+        const TEXT: &str = "LiveTyper restore test";
+        const USER: &str = "LiveTyper user clipboard";
+        let hwnd = create_window().unwrap();
+        TRANSACTION.with_borrow_mut(|t| {
+            *t = Transaction {
+                text: USER.encode_utf16().chain([0]).collect(),
+                ..Default::default()
+            }
+        });
+        publish_text(hwnd).unwrap();
+        let saved = save_clipboard(hwnd).unwrap();
+        TRANSACTION.with_borrow_mut(|t| t.text = TEXT.encode_utf16().chain([0]).collect());
+        publish_delayed(hwnd).unwrap();
+        // The target's read.
+        assert_eq!(read_clipboard_text(hwnd), TEXT);
+        restore_clipboard(hwnd, &saved).unwrap();
+        unsafe {
+            let _ = DestroyWindow(hwnd);
+        }
+        let other = create_window().unwrap();
+        let after = read_clipboard_text(other);
+        unsafe {
+            let _ = DestroyWindow(other);
+        }
+        assert_eq!(after, USER);
+    }
+
+    /// The text that nobody asked for stays on the clipboard after the window closes.
+    #[test]
+    #[ignore = "uses the real clipboard"]
+    fn closing_the_window_renders_an_unread_text() {
+        const TEXT: &str = "LiveTyper render-all test";
+        let hwnd = create_window().unwrap();
+        TRANSACTION.with_borrow_mut(|t| {
+            *t = Transaction {
+                text: TEXT.encode_utf16().chain([0]).collect(),
+                ..Default::default()
+            }
+        });
+        publish_delayed(hwnd).unwrap();
+        unsafe {
+            let _ = DestroyWindow(hwnd);
+        }
+        let other = create_window().unwrap();
+        let after = read_clipboard_text(other);
+        unsafe {
+            let _ = DestroyWindow(other);
+        }
+        assert_eq!(after, TEXT);
     }
 }

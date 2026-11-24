@@ -260,10 +260,14 @@ function Get-WordErrorRate([string]$expected, [string]$actual) {
     for ($i = 1; $i -le $r.Count; $i++) {
         for ($j = 1; $j -le $h.Count; $j++) {
             $c = if ($r[$i - 1] -eq $h[$j - 1]) { 0 } else { 1 }
-            $d[$i, $j] = [math]::Min([math]::Min($d[($i - 1), $j] + 1, $d[$i, ($j - 1)] + 1), $d[($i - 1), ($j - 1)] + $c)
+            # Windows PowerShell 5.1 cannot parse a 2-D index with an expression inside a method call.
+            $i1 = $i - 1; $j1 = $j - 1
+            $del = $d[$i1, $j] + 1; $ins = $d[$i, $j1] + 1; $sub = $d[$i1, $j1] + $c
+            $d[$i, $j] = [math]::Min([math]::Min($del, $ins), $sub)
         }
     }
-    [pscustomobject]@{ Errors = $d[$r.Count, $h.Count]; RefWords = $r.Count; WER = [math]::Round($d[$r.Count, $h.Count] / [math]::Max(1, $r.Count), 3) }
+    $errors = $d[$r.Count, $h.Count]
+    [pscustomobject]@{ Errors = $errors; RefWords = $r.Count; WER = [math]::Round($errors / [math]::Max(1, $r.Count), 3) }
 }
 
 function Get-WavSeconds([string]$path) { ((Get-Item $path).Length - 44) / 32000.0 }
