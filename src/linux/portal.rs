@@ -196,6 +196,9 @@ impl HeldKey {
 pub struct Shortcuts {
     held: Rc<RefCell<HeldKey>>,
     check_control: bool,
+    /// The Talk Key that GNOME bound, for example "Ctrl+Space". GNOME Settings can keep a binding
+    /// that differs from the 	alk_key setting.
+    bound: Option<String>,
     control_unavailable_for: Rc<Cell<Option<u64>>>,
     control_query: Rc<Cell<bool>>,
     _signals: gio::SignalSubscription,
@@ -285,12 +288,18 @@ impl Shortcuts {
         Ok(Self {
             held,
             check_control: is_gnome_control_space(binding),
+            bound: binding_label(binding),
             control_unavailable_for: Rc::default(),
             control_query: Rc::default(),
             _signals: signals,
             _closed: closed,
             _session: session,
         })
+    }
+
+    /// The bound Talk Key, as the settings write keys, if GNOME's description can be read.
+    pub fn bound_key(&self) -> Option<&str> {
+        self.bound.as_deref()
     }
 
     pub fn poll_control(
@@ -330,6 +339,82 @@ impl Shortcuts {
 // GNOME 50 formats a single binding as the translated "Press %s" with the
 // GTK accelerator unchanged. Match the bound key, since GNOME may have kept
 // a user's earlier binding instead of accepting our preferred trigger.
+/// "Press <Control>space" (the first word is translated) becomes "Ctrl+Space".
+fn binding_label(description: &str) -> Option<String> {
+    let mut words = description.split_whitespace();
+    let _verb = words.next()?;
+    let accelerator = words.next()?;
+    if words.next().is_some() {
+        // More than one binding, for example "... or F9": no single key to name.
+        return None;
+    }
+    let mut parts = Vec::new();
+    let mut rest = accelerator;
+    while let Some(after) = rest.strip_prefix('<') {
+        let (modifier, tail) = after.split_once('>')?;
+        parts.push(
+            match modifier.to_ascii_lowercase().as_str() {
+                "control" | "ctrl" | "primary" => "Ctrl",
+                "shift" => "Shift",
+                "alt" => "Alt",
+                "super" | "meta" => "Super",
+                _ => return None,
+            }
+            .to_owned(),
+        );
+        rest = tail;
+    }
+    let mut key = rest.chars();
+    let first = key.next()?;
+    parts.push(first.to_uppercase().chain(key).collect());
+    Some(parts.join("+"))
+}
+
+/// Ctrl+V, or Ctrl+Shift+V for a terminal, as evdev key presses and releases.
+fn paste_keys(terminal: bool) -> Vec<(i32, u32)> {
+    const CTRL: i32 = 29;
+    const SHIFT: i32 = 42;
+    const V: i32 = 47;
+    if terminal {
+        vec![(CTRL, 1), (SHIFT, 1), (V, 1), (V, 0), (SHIFT, 0), (CTRL, 0)]
+    } else {
+        vec![(CTRL, 1), (V, 1), (V, 0), (CTRL, 0)]
+    }
+}
+
+/// Window classes of terminals, which paste with Ctrl+Shift+V (the Linux counterpart of
+/// src/terminals.rs). Compared without case.
+const TERMINAL_CLASSES: &[&str] = &[
+    "org.gnome.Terminal",
+    "gnome-terminal-server",
+    "org.gnome.Ptyxis",
+    "ptyxis",
+    "org.gnome.Console",
+    "kgx",
+    "kitty",
+    "Alacritty",
+    "org.wezfurlong.wezterm",
+    "foot",
+    "footclient",
+    "com.mitchellh.ghostty",
+    "XTerm",
+    "UXTerm",
+    "org.kde.konsole",
+    "konsole",
+    "com.gexperts.Tilix",
+    "Terminator",
+    "com.raggesilver.BlackBox",
+    "io.elementary.terminal",
+    "st-256color",
+    "URxvt",
+];
+
+pub fn is_terminal_class(class: &str) -> bool {
+    TERMINAL_CLASSES
+        .iter()
+        .any(|terminal| terminal.eq_ignore_ascii_case(class))
+}
+
 fn is_gnome_control_space(description: &str) -> bool {
     let mut words = description.split_whitespace();
     words.next().is_some()
@@ -484,6 +569,7 @@ impl PasteSession {
     pub async fn paste(
         &self,
         text: String,
+        terminal: bool,
         verify_focus: impl Future<Output = Result<(), String>>,
     ) -> Result<(), String> {
         let Session { bus, path } = &self.session;
@@ -505,9 +591,9 @@ impl PasteSession {
         glib::timeout_future(Duration::from_millis(50)).await;
         verify_focus.await?;
 
-        // Evdev keycodes for left Ctrl and V, emitted by the compositor.
+        // Evdev keycodes for left Ctrl, left Shift (terminals) and V, emitted by the compositor.
         let mut result = Ok(());
-        for (key, pressed) in [(29i32, 1u32), (47, 1), (47, 0), (29, 0)] {
+        for (key, pressed) in paste_keys(terminal) {
             if result.is_err() && pressed == 1 {
                 continue;
             }
@@ -690,5 +776,28 @@ mod tests {
         assert!(!is_gnome_control_space("Press F9"));
         assert!(!is_gnome_control_space("Press <Shift><Control>F10"));
         assert!(!is_gnome_control_space("Press <Control>space or F9"));
+        assert_eq!(
+            binding_label("Press <Control>space").as_deref(),
+            Some("Ctrl+Space")
+        );
+        assert_eq!(binding_label("Appuyez F9").as_deref(), Some("F9"));
+        assert_eq!(
+            binding_label("Press <Shift><Control>F10").as_deref(),
+            Some("Shift+Ctrl+F10")
+        );
+        assert_eq!(binding_label("Press <Control>space or F9"), None);
+        assert_eq!(binding_label("Press <Hyper>x"), None);
+    }
+
+    #[test]
+    fn terminals_get_ctrl_shift_v() {
+        assert!(is_terminal_class("org.gnome.Ptyxis"));
+        assert!(is_terminal_class("KITTY"));
+        assert!(!is_terminal_class("org.gnome.TextEditor"));
+        assert_eq!(paste_keys(false), vec![(29, 1), (47, 1), (47, 0), (29, 0)]);
+        assert_eq!(
+            paste_keys(true),
+            vec![(29, 1), (42, 1), (47, 1), (47, 0), (42, 0), (29, 0)]
+        );
     }
 }

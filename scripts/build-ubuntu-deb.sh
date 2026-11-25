@@ -24,6 +24,8 @@ sed -e 's|^Exec=livetyper$|Exec=/usr/bin/livetyper|' \
     -e 's|^Exec=livetyper --text-trace$|Exec=/usr/bin/livetyper --text-trace|' \
     data/io.github.franklima260.LiveTyper.desktop \
     > "$stage/usr/share/applications/io.github.franklima260.LiveTyper.desktop"
+install -Dm644 assets/app-icon.png \
+    "$stage/usr/share/icons/hicolor/256x256/apps/io.github.franklima260.LiveTyper.png"
 extension="$stage/usr/share/gnome-shell/extensions/livetyper@franklima260.github.io"
 install -d "$extension"
 install -m644 data/gnome-shell/{metadata.json,extension.js,stylesheet.css} "$extension/"

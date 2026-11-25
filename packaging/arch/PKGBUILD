@@ -1,0 +1,56 @@
+# LiveTyper for Arch Linux and CachyOS (KDE Plasma).
+# Build it from this folder: makepkg -si
+# It builds the CPU version from the checkout two folders up, like the Ubuntu package.
+# For the Vulkan version, set _backend=vulkan (needs vulkan-icd-loader, shaderc, spirv-headers).
+
+pkgname=livetyper
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Local speech-to-text dictation: hold a key, speak, and the text appears'
+arch=('x86_64')
+url='https://github.com/franklima260/LiveTyper'
+# The project has no license file yet. Set this when it has one.
+license=('unknown')
+depends=('gtk4' 'gtk4-layer-shell' 'alsa-lib' 'glib2' 'cairo' 'ttf-dejavu' 'ydotool' 'curl')
+makedepends=('cargo' 'cmake' 'pkgconf')
+optdepends=('vulkan-icd-loader: for the Vulkan build')
+_backend=${_backend:-cpu}
+_root=$(realpath "$startdir/../..")
+
+prepare() {
+    cd "$_root"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$_root"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR="$srcdir/target"
+    if [[ $_backend == vulkan ]]; then
+        cargo build --frozen --release
+    else
+        cargo build --frozen --release --no-default-features
+    fi
+}
+
+check() {
+    cd "$_root"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR="$srcdir/target"
+    if [[ $_backend == vulkan ]]; then
+        cargo test --frozen --release
+    else
+        cargo test --frozen --release --no-default-features
+    fi
+}
+
+package() {
+    cd "$_root"
+    install -Dm755 "$srcdir/target/release/livetyper" "$pkgdir/usr/bin/livetyper"
+    install -Dm755 scripts/download-models.sh "$pkgdir/usr/bin/livetyper-download-models"
+    install -Dm644 data/io.github.franklima260.LiveTyper.desktop \
+        "$pkgdir/usr/share/applications/io.github.franklima260.LiveTyper.desktop"
+    install -Dm644 assets/app-icon.png \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/io.github.franklima260.LiveTyper.png"
+}

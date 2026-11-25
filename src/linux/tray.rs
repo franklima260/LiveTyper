@@ -110,6 +110,7 @@ const MENU_XML: &str = r#"<node>
 pub enum MenuCommand {
     TextTrace,
     TogglePause,
+    PasteLast,
     OpenSettings,
     OpenLog,
     Quit,
@@ -136,7 +137,7 @@ struct Shown {
 pub struct Tray {
     bus: gio::DBusConnection,
     shown: Rc<RefCell<Shown>>,
-    paused: Rc<Cell<bool>>,
+    menu_state: Rc<Cell<MenuState>>,
     revision: Rc<Cell<u32>>,
     _item: gio::RegistrationId,
     _menu: gio::RegistrationId,
@@ -151,7 +152,7 @@ impl Tray {
             icon: IconState::Ready,
             tip: String::new(),
         }));
-        let paused = Rc::new(Cell::new(false));
+        let menu_state = Rc::new(Cell::new(MenuState::default()));
         let revision = Rc::new(Cell::new(1u32));
         let icons: Rc<HashMap<IconState, Pixmaps>> = Rc::new(
             [
@@ -178,7 +179,7 @@ impl Tray {
             .map_err(|e| format!("tray icon: {e}"))?;
 
         let menu_info = interface(MENU_XML, "com.canonical.dbusmenu")?;
-        let menu_paused = paused.clone();
+        let menu_shown = menu_state.clone();
         let menu_revision = revision.clone();
         let menu = bus
             .register_object(MENU_PATH, &menu_info)
@@ -186,7 +187,7 @@ impl Tray {
                 let reply = menu_call(
                     method,
                     &params,
-                    &menu_items(menu_paused.get()),
+                    &menu_items(menu_shown.get()),
                     menu_revision.get(),
                     &on_command,
                 );
@@ -234,7 +235,7 @@ impl Tray {
         Ok(Tray {
             bus: bus.clone(),
             shown,
-            paused,
+            menu_state,
             revision,
             _item: item,
             _menu: menu,
@@ -260,9 +261,10 @@ impl Tray {
         }
     }
 
-    /// Switches the menu item between "Pause dictation" and "Resume dictation".
-    pub fn set_paused(&self, paused: bool) {
-        if self.paused.replace(paused) == paused {
+    /// Updates the menu: "Pause dictation" or "Resume dictation", and whether Paste Last
+    /// Dictation can run. Sends an update only when something changed.
+    pub fn set_menu(&self, state: MenuState) {
+        if self.menu_state.replace(state) == state {
             return;
         }
         self.revision.set(self.revision.get() + 1);
@@ -371,35 +373,69 @@ fn fallback(rgb: [u8; 3]) -> Pixmaps {
         .collect()
 }
 
-/// One menu item: id, label (`None` for a separator), and command.
-type Item = (i32, Option<&'static str>, Option<MenuCommand>);
+/// What the menu shows. The same items and rules as the Windows tray menu (`src/tray.rs`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct MenuState {
+    pub paused: bool,
+    /// Paste Last Dictation can run: there is a last text and nothing else runs.
+    pub can_paste_last: bool,
+}
 
-fn menu_items(paused: bool) -> Vec<Item> {
+/// One menu item. A separator has no label and no command.
+#[derive(Debug, Clone, Copy)]
+struct Item {
+    id: i32,
+    label: Option<&'static str>,
+    command: Option<MenuCommand>,
+    enabled: bool,
+}
+
+fn menu_items(state: MenuState) -> Vec<Item> {
+    let item = |id, label, command, enabled| Item {
+        id,
+        label: Some(label),
+        command: Some(command),
+        enabled,
+    };
+    let separator = |id| Item {
+        id,
+        label: None,
+        command: None,
+        enabled: true,
+    };
     vec![
-        (1, Some("Text Trace…"), Some(MenuCommand::TextTrace)),
-        (
+        item(1, "Text Trace…", MenuCommand::TextTrace, true),
+        item(
             2,
-            Some(if paused {
+            if state.paused {
                 "Resume dictation"
             } else {
                 "Pause dictation"
-            }),
-            Some(MenuCommand::TogglePause),
+            },
+            MenuCommand::TogglePause,
+            true,
         ),
-        (3, None, None),
-        (4, Some("Open settings"), Some(MenuCommand::OpenSettings)),
-        (5, Some("Open log"), Some(MenuCommand::OpenLog)),
-        (6, None, None),
-        (7, Some("Quit"), Some(MenuCommand::Quit)),
+        separator(3),
+        item(
+            4,
+            "Paste Last Dictation",
+            MenuCommand::PasteLast,
+            state.can_paste_last,
+        ),
+        separator(5),
+        item(6, "Open settings", MenuCommand::OpenSettings, true),
+        item(7, "Open log", MenuCommand::OpenLog, true),
+        separator(8),
+        item(9, "Quit", MenuCommand::Quit, true),
     ]
 }
 
-fn item_props(label: Option<&str>) -> HashMap<String, glib::Variant> {
+fn item_props(item: &Item) -> HashMap<String, glib::Variant> {
     let mut props = HashMap::new();
-    match label {
+    match item.label {
         Some(label) => {
             props.insert("label".to_owned(), label.to_variant());
-            props.insert("enabled".to_owned(), true.to_variant());
+            props.insert("enabled".to_owned(), item.enabled.to_variant());
         }
         None => {
             props.insert("type".to_owned(), "separator".to_variant());
@@ -410,10 +446,10 @@ fn item_props(label: Option<&str>) -> HashMap<String, glib::Variant> {
 }
 
 fn layout(items: &[Item]) -> glib::Variant {
-    let children = items.iter().map(|(id, label, _)| {
+    let children = items.iter().map(|item| {
         let child = glib::Variant::tuple_from_iter([
-            id.to_variant(),
-            item_props(*label).to_variant(),
+            item.id.to_variant(),
+            item_props(item).to_variant(),
             glib::Variant::array_from_iter_with_type(
                 glib::VariantTy::VARIANT,
                 Vec::<glib::Variant>::new(),
@@ -446,8 +482,8 @@ fn menu_call(
             let ids = params.child_value(0).get::<Vec<i32>>().unwrap_or_default();
             let props: Vec<(i32, HashMap<String, glib::Variant>)> = items
                 .iter()
-                .filter(|(id, _, _)| ids.is_empty() || ids.contains(id))
-                .map(|(id, label, _)| (*id, item_props(*label)))
+                .filter(|item| ids.is_empty() || ids.contains(&item.id))
+                .map(|item| (item.id, item_props(item)))
                 .collect();
             Some((props,).to_variant())
         }
@@ -456,8 +492,8 @@ fn menu_call(
             let name = params.child_value(1).get::<String>().unwrap_or_default();
             let value = items
                 .iter()
-                .find(|(item, _, _)| *item == id)
-                .and_then(|(_, label, _)| item_props(*label).remove(&name))
+                .find(|item| item.id == id)
+                .and_then(|item| item_props(item).remove(&name))
                 .unwrap_or_else(|| "".to_variant());
             Some(glib::Variant::tuple_from_iter([
                 glib::Variant::from_variant(&value),
@@ -488,11 +524,13 @@ fn menu_call(
     }
 }
 
+/// Runs the command of a clicked item. A disabled item does nothing, even if a tray host sends
+/// the click anyway.
 fn run(items: &[Item], id: i32, on_command: &impl Fn(MenuCommand)) {
     if let Some(command) = items
         .iter()
-        .find(|(item, _, _)| *item == id)
-        .and_then(|(_, _, command)| *command)
+        .find(|item| item.id == id && item.enabled)
+        .and_then(|item| item.command)
     {
         on_command(command);
     }
@@ -520,7 +558,7 @@ mod tests {
 
     #[test]
     fn layout_has_the_dbusmenu_type_and_every_item() {
-        let items = menu_items(false);
+        let items = menu_items(MenuState::default());
         let layout = layout(&items);
         assert_eq!(layout.type_().as_str(), "(ia{sv}av)");
         assert_eq!(layout.child_value(2).n_children(), items.len());
@@ -531,14 +569,20 @@ mod tests {
 
     #[test]
     fn the_pause_item_names_what_it_will_do() {
-        let label = |paused| menu_items(paused)[1].1;
+        let label = |paused| {
+            menu_items(MenuState {
+                paused,
+                ..MenuState::default()
+            })[1]
+                .label
+        };
         assert_eq!(label(false), Some("Pause dictation"));
         assert_eq!(label(true), Some("Resume dictation"));
     }
 
     #[test]
     fn a_click_runs_its_command_and_a_separator_does_nothing() {
-        let items = menu_items(false);
+        let items = menu_items(MenuState::default());
         let ran = Cell::new(None);
         assert!(menu_call("Event", &click(1), &items, 1, &|c| ran.set(Some(c))).is_none());
         assert_eq!(ran.get(), Some(MenuCommand::TextTrace));
@@ -547,6 +591,26 @@ mod tests {
         ran.set(None);
         menu_call("Event", &click(3), &items, 1, &|c| ran.set(Some(c)));
         assert_eq!(ran.get(), None);
+    }
+
+    #[test]
+    fn paste_last_runs_only_when_it_can() {
+        let ran = Cell::new(None);
+        let off = menu_items(MenuState::default());
+        menu_call("Event", &click(4), &off, 1, &|c| ran.set(Some(c)));
+        assert_eq!(ran.get(), None);
+        assert_eq!(
+            item_props(&off[3])
+                .get("enabled")
+                .and_then(|v| v.get::<bool>()),
+            Some(false)
+        );
+        let on = menu_items(MenuState {
+            can_paste_last: true,
+            ..MenuState::default()
+        });
+        menu_call("Event", &click(4), &on, 1, &|c| ran.set(Some(c)));
+        assert_eq!(ran.get(), Some(MenuCommand::PasteLast));
     }
 
     #[test]

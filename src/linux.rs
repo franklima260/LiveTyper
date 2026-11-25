@@ -2,6 +2,10 @@
 
 #[path = "linux/a11y.rs"]
 mod a11y;
+#[path = "linux/autostart.rs"]
+mod autostart;
+#[path = "linux/kwin.rs"]
+mod kwin;
 #[path = "linux/pad.rs"]
 mod pad;
 #[path = "linux/portal.rs"]
@@ -46,6 +50,8 @@ const PORTAL_FOCUS_TIMEOUT: Duration = Duration::from_secs(1);
 const PORTAL_FOCUS_POLL: Duration = Duration::from_millis(20);
 /// The Text Trace reads the Target Text Box back this long after a paste.
 const READ_BACK_DELAY: Duration = Duration::from_millis(300);
+/// Paste Last Dictation waits this long for the tray menu to give the focus back, as on Windows.
+const PASTE_LAST_DELAY: Duration = Duration::from_millis(150);
 const TEXT_TRACE_ACTION: &str = "text-trace";
 
 // Keep short-lived events inline rather than allocating for every Draft update.
@@ -56,13 +62,28 @@ enum Message {
     MicrophoneError(String),
     OutputFailed(String),
     OutputDone,
-    PortalOutputFailed { text: String, error: String },
+    PortalOutputFailed {
+        text: String,
+        error: String,
+    },
     TogglePause,
+    PasteLast,
+    /// The portal paste sends its keys now: Escape can no longer stop it.
+    PortalKeysGoing,
+    /// Escape stopped a portal paste before its keys.
+    OutputCancelled,
 }
+
+/// The error of a portal paste that Escape stopped.
+const PASTE_CANCELLED: &str = "cancelled with Escape before the paste keys";
 
 struct PendingOutput {
     text: String,
     until: Instant,
+    /// Not before this time: Paste Last Dictation lets the tray menu give the focus back first.
+    not_before: Instant,
+    /// A Dictation's text gets the follow-up space rule; Paste Last Dictation does not.
+    follow_up: bool,
 }
 
 /// The Text Trace, when `text_trace` is on.
@@ -157,11 +178,22 @@ struct App {
     paused: bool,
     /// Why the last Dictation could not run (no microphone, no models), until one works again.
     problem: Option<String>,
+    /// For Paste Last Dictation. In memory only, as on Windows.
+    last_text: Option<String>,
+    /// Set by Escape while a portal paste waits for the focus or the modifiers.
+    portal_cancel: Option<Rc<Cell<bool>>>,
+    /// KDE: the focused window, from a KWin script, for the follow-up space rule.
+    kwin: Option<kwin::FocusWatch>,
 }
 
 enum Keyboard {
     Evdev(Hotkeys),
-    Portal { shortcuts: portal::Shortcuts },
+    Portal {
+        shortcuts: portal::Shortcuts,
+    },
+    /// The Talk Key could not start. LiveTyper keeps running, so that the tray shows why and the
+    /// user can open the settings or the log, as the Windows app does when its key hook fails.
+    None,
 }
 
 impl Keyboard {
@@ -174,7 +206,7 @@ impl Keyboard {
     fn modifiers_released(&self) -> bool {
         match self {
             Self::Evdev(hotkeys) => hotkeys.modifiers_released(),
-            Self::Portal { .. } => true,
+            Self::Portal { .. } | Self::None => true,
         }
     }
 }
@@ -225,27 +257,49 @@ pub(crate) fn run_with_id(
     if trace_store.is_some() {
         log::info!("Text Trace is on: the last Dictations are kept in memory only");
     }
+    // Only the app's own identity registers at login, not a desktop benchmark.
+    if application_id == APP_ID
+        && let Err(error) = autostart::apply(settings.start_with_windows)
+    {
+        log::error!("start at login: {error}");
+    }
 
     let (sender, mut receiver) = mpsc::unbounded();
     let keys = sender.clone();
     let on_key = move |event| {
         let _ = keys.unbounded_send(Message::Key(event, Instant::now()));
     };
+    // A Talk Key that cannot start does not end LiveTyper: it shows why and keeps the tray.
+    let mut key_problem: Option<String> = None;
     let (keyboard, session_bus) = if layer_shell {
-        (
-            Keyboard::Evdev(Hotkeys::new(&settings.talk_key, on_key.clone())?),
-            application.dbus_connection(),
-        )
+        match Hotkeys::new(&settings.talk_key, on_key.clone()) {
+            Ok(hotkeys) => (Keyboard::Evdev(hotkeys), application.dbus_connection()),
+            Err(error) => {
+                key_problem = Some(error);
+                (Keyboard::None, application.dbus_connection())
+            }
+        }
     } else {
-        let trigger = crate::hotkey::Chord::parse(&settings.talk_key)?.portal_trigger();
-        let (bus, shortcuts) = glib::MainContext::default().block_on(async {
+        let started = glib::MainContext::default().block_on(async {
+            let trigger = crate::hotkey::Chord::parse(&settings.talk_key)?.portal_trigger();
             let bus = portal::connect(application_id).await?;
             let shortcuts = portal::Shortcuts::new(&bus, &trigger, on_key.clone()).await?;
             Ok::<_, String>((bus, shortcuts))
-        })?;
-        log::info!("Talk Key uses the desktop Global Shortcuts portal");
-        (Keyboard::Portal { shortcuts }, Some(bus))
+        });
+        match started {
+            Ok((bus, shortcuts)) => {
+                log::info!("Talk Key uses the desktop Global Shortcuts portal");
+                (Keyboard::Portal { shortcuts }, Some(bus))
+            }
+            Err(error) => {
+                key_problem = Some(error);
+                (Keyboard::None, application.dbus_connection())
+            }
+        }
     };
+    if let Some(error) = &key_problem {
+        log::error!("the Talk Key cannot start: {error}");
+    }
 
     let microphone = sender.clone();
     let keep_open = match settings.microphone_open {
@@ -289,6 +343,7 @@ pub(crate) fn run_with_id(
         pad: ScratchPad::new(
             &application,
             settings.scratch_pad_width,
+            settings.scratch_pad_x.zip(settings.scratch_pad_y),
             layer_shell,
             on_key,
         ),
@@ -324,7 +379,18 @@ pub(crate) fn run_with_id(
         tray: None,
         paused: false,
         problem: None,
+        last_text: None,
+        portal_cancel: None,
+        kwin: None,
     };
+    if let (Keyboard::Evdev(_), Some(bus)) = (&app.keyboard, &app.session_bus) {
+        match kwin::FocusWatch::start(bus, application_id) {
+            Ok(watch) => app.kwin = Some(watch),
+            Err(error) => {
+                log::warn!("KWin focus: {error}; follow-up Dictations get no space")
+            }
+        }
+    }
     if let (Some(trace), Some(bus)) = (&app.trace, &app.session_bus) {
         let focus = trace.focus.clone();
         let bus = bus.clone();
@@ -340,13 +406,29 @@ pub(crate) fn run_with_id(
     if open_trace {
         application.activate_action(TEXT_TRACE_ACTION, None);
     }
-    if let Some(message) = warning {
+    if let Some(error) = key_problem {
+        let message = format!("The Talk Key does not work: {error}");
+        app.problem = Some(message.trim_end_matches('.').to_owned());
+        app.show_message(&message);
+    } else if let Some(message) = warning {
         app.show_message(&message);
     }
     let app = Rc::new(RefCell::new(app));
     let main_loop = glib::MainLoop::new(None, false);
     let quit = main_loop.clone();
-    app.borrow().pad.connect_close(move || quit.quit());
+    {
+        // Closing the GNOME message window ends LiveTyper only when there is no tray to quit from.
+        let app_for_close = Rc::downgrade(&app);
+        app.borrow().pad.connect_close(move || {
+            let has_tray = app_for_close
+                .upgrade()
+                .is_some_and(|app| app.try_borrow().is_ok_and(|app| app.tray.is_some()));
+            if !has_tray {
+                quit.quit();
+            }
+            !has_tray
+        });
+    }
     let tray_bus = app.borrow().session_bus.clone();
     if let Some(bus) = tray_bus {
         let quit = main_loop.clone();
@@ -356,6 +438,9 @@ pub(crate) fn run_with_id(
             tray::MenuCommand::TextTrace => application.activate_action(TEXT_TRACE_ACTION, None),
             tray::MenuCommand::TogglePause => {
                 let _ = sender.unbounded_send(Message::TogglePause);
+            }
+            tray::MenuCommand::PasteLast => {
+                let _ = sender.unbounded_send(Message::PasteLast);
             }
             tray::MenuCommand::OpenSettings => open_file(&crate::paths::settings_file()),
             tray::MenuCommand::OpenLog => open_file(&crate::paths::log_file()),
@@ -438,7 +523,15 @@ impl App {
                 });
             }
             Message::Key(KeyEvent::Escape, _) => {
-                if self.dictation.next() == Next::None && self.output.take().is_some() {
+                // A portal paste that still waits for the focus or the modifiers stops, as on
+                // Windows and KDE. With a next Dictation, Escape cancels that one instead.
+                if self.dictation.next() == Next::None
+                    && let Some(cancel) = self.portal_cancel.take()
+                {
+                    log::info!("paste cancelled before the paste keys");
+                    cancel.set(true);
+                    self.set_escape(false);
+                } else if self.dictation.next() == Next::None && self.output.take().is_some() {
                     self.set_escape(false);
                     self.step(Event::PasteDone);
                 } else {
@@ -512,13 +605,27 @@ impl App {
             Message::Engine(_) => {}
             Message::MicrophoneError(message) => {
                 if self.dictation.next() != Next::None {
+                    // The microphone records for the next Dictation: only that one stops. Tell
+                    // the user, as the Windows app does.
                     log::warn!("{message}");
                     self.step(Event::Escape);
+                    self.show_message(&message);
                 } else if matches!(self.dictation.state(), State::Recording | State::Finishing) {
                     self.fail(&message);
                 }
             }
             Message::TogglePause => self.toggle_pause(),
+            Message::PasteLast => self.paste_last(),
+            Message::PortalKeysGoing => {
+                self.portal_cancel = None;
+                if self.dictation.next() == Next::None {
+                    self.set_escape(false);
+                }
+            }
+            Message::OutputCancelled => {
+                self.portal_cancel = None;
+                self.step(Event::PasteDone);
+            }
             Message::OutputFailed(text) => self.copy_output(&text),
             Message::OutputDone => {
                 if let Some(trace) = &self.trace {
@@ -530,9 +637,11 @@ impl App {
                 self.step(Event::PasteDone);
             }
             Message::PortalOutputFailed { text, error } => {
+                self.portal_cancel = None;
                 log::warn!("Portal could not insert the dictation: {error}");
                 self.step(Event::PasteDone);
-                self.pad.show(Status::Message(
+                // A window, so that the user can select and copy the text.
+                self.pad.show_window(Status::Message(
                     "Automatic paste unavailable. Last dictation:",
                 ));
                 self.message_until = None;
@@ -553,6 +662,13 @@ impl App {
         let Some(tray) = &self.tray else { return };
         let state = self.dictation.state();
         let recording = state == State::Recording || self.dictation.next() == Next::Recording;
+        // On GNOME, the key that GNOME bound; it can differ from the setting.
+        let talk_key = match &self.keyboard {
+            Keyboard::Portal { shortcuts } => {
+                shortcuts.bound_key().unwrap_or(&self.settings.talk_key)
+            }
+            _ => &self.settings.talk_key,
+        };
         let (icon, tip) = if self.paused {
             (
                 tray::IconState::Muted,
@@ -572,18 +688,43 @@ impl App {
         } else if !self.capture.is_open() {
             (
                 tray::IconState::Muted,
-                format!(
-                    "Microphone closed. It opens when you hold {}.",
-                    self.settings.talk_key
-                ),
+                format!("Microphone closed. It opens when you hold {}.", talk_key),
             )
         } else {
             (
                 tray::IconState::Ready,
-                format!("Hold {} to dictate", self.settings.talk_key),
+                format!("Hold {talk_key} to dictate"),
             )
         };
         tray.set_state(icon, &tip);
+        tray.set_menu(tray::MenuState {
+            paused: self.paused,
+            can_paste_last: self.last_text.is_some()
+                && state == State::Idle
+                && self.output.is_none()
+                && !self.paused,
+        });
+    }
+
+    /// Pastes the last Dictation's text again, into the window that has the focus, as on
+    /// Windows. It takes the same path as a Dictation's text, without the follow-up space.
+    fn paste_last(&mut self) {
+        // The Talk Key can start a Dictation while the menu shows.
+        if self.dictation.state() != State::Idle || self.output.is_some() || self.paused {
+            log::info!("Paste Last Dictation not done: a Dictation runs");
+            return;
+        }
+        let Some(text) = self.last_text.clone() else {
+            return;
+        };
+        self.trace_id = None;
+        let now = Instant::now();
+        self.output = Some(PendingOutput {
+            text,
+            until: now + PASTE_LAST_DELAY + MODIFIER_WAIT,
+            not_before: now + PASTE_LAST_DELAY,
+            follow_up: false,
+        });
     }
 
     /// Pausing cancels a Dictation that records (one that finishes still pastes) and closes the
@@ -597,9 +738,7 @@ impl App {
             self.step(Event::Escape);
         }
         self.capture.pause(self.paused);
-        if let Some(tray) = &self.tray {
-            tray.set_paused(self.paused);
-        }
+        self.update_tray();
         self.show_message(if self.paused {
             "Dictation paused. Resume it from the tray menu."
         } else {
@@ -662,9 +801,13 @@ impl App {
                     }
                     self.step(Event::PasteDone);
                 } else {
+                    self.last_text = Some(text.clone());
+                    let now = Instant::now();
                     self.output = Some(PendingOutput {
                         text,
-                        until: Instant::now() + MODIFIER_WAIT,
+                        until: now + MODIFIER_WAIT,
+                        not_before: now,
+                        follow_up: true,
                     });
                 }
             }
@@ -813,7 +956,7 @@ impl App {
         }
     }
 
-    fn paste_with_portal(&self, text: String) {
+    fn paste_with_portal(&self, text: String, follow_up: bool, cancel: Rc<Cell<bool>>) {
         let trace = self.trace.clone();
         let trace_id = self.trace_id;
         let bus = self
@@ -845,6 +988,9 @@ impl App {
                         let Some((current, modifiers_held)) = pad::paste_target(shell).await else {
                             return Err("Could not verify GNOME focus for automatic paste.".into());
                         };
+                        if cancel.get() {
+                            return Err(PASTE_CANCELLED.into());
+                        }
                         let elapsed = started_waiting.elapsed();
                         if current == expected {
                             // Shift, Alt or Super would change the synthetic Ctrl+V.
@@ -866,21 +1012,42 @@ impl App {
                     glib::timeout_future(PORTAL_FOCUS_FALLBACK).await;
                     None
                 };
-                let (sent, follow_up) =
-                    portal::follow_up_text(&text, target, started, last_paste.get());
+                if cancel.get() {
+                    return Err(PASTE_CANCELLED.into());
+                }
+                // Terminals paste with Ctrl+Shift+V, as on Windows.
+                let terminal = match (&shell, target) {
+                    (Some(shell), Some(_)) => pad::paste_target_class(shell)
+                        .await
+                        .is_some_and(|class| portal::is_terminal_class(&class)),
+                    _ => false,
+                };
+                let method = if terminal {
+                    "Remote Desktop portal Ctrl+Shift+V (terminal)"
+                } else {
+                    "Remote Desktop portal Ctrl+V"
+                };
+                let _ = sender.unbounded_send(Message::PortalKeysGoing);
+                let (sent, follow_up) = if follow_up {
+                    let (sent, why) =
+                        portal::follow_up_text(&text, target, started, last_paste.get());
+                    (sent, Some(why))
+                } else {
+                    (text.clone(), None)
+                };
                 if let Some(trace) = &trace {
                     trace.record_paste(
                         trace_id,
                         PasteTrace {
-                            method: "Remote Desktop portal Ctrl+V".into(),
-                            follow_up: Some(follow_up),
+                            method: method.into(),
+                            follow_up,
                             sent: sent.clone(),
                             result: "pending".into(),
                         },
                     );
                 }
                 session
-                    .paste(sent, async {
+                    .paste(sent, terminal, async {
                         if let (Some(shell), Some(target)) = (&shell, target)
                             && pad::paste_target(shell).await != Some((target, false))
                         {
@@ -897,6 +1064,23 @@ impl App {
                 Ok(()) => {
                     log::info!("Dictation sent through the Remote Desktop paste portal");
                     Message::OutputDone
+                }
+                Err(error) if error == PASTE_CANCELLED => {
+                    if let Some(trace) = &trace {
+                        if !trace.has_paste(trace_id) {
+                            trace.record_paste(
+                                trace_id,
+                                PasteTrace {
+                                    method: "Remote Desktop portal Ctrl+V".into(),
+                                    follow_up: None,
+                                    sent: text.clone(),
+                                    result: String::new(),
+                                },
+                            );
+                        }
+                        trace.set_paste_result(trace_id, PASTE_CANCELLED);
+                    }
+                    Message::OutputCancelled
                 }
                 Err(error) => {
                     if let Some(trace) = &trace {
@@ -947,24 +1131,49 @@ impl App {
                 self.pad.update_meter(level);
             }
         }
-        if self.output.is_some() && self.keyboard.modifiers_released() {
+        if self
+            .output
+            .as_ref()
+            .is_some_and(|output| now >= output.not_before)
+            && self.keyboard.modifiers_released()
+        {
             let pending = self.output.take().unwrap();
-            if self.dictation.next() == Next::None {
+            let portal = matches!(self.keyboard, Keyboard::Portal { .. });
+            // A portal paste can still wait for the focus: Escape stays armed until its keys go.
+            if self.dictation.next() == Next::None && !portal {
                 self.set_escape(false);
             }
-            if matches!(self.keyboard, Keyboard::Portal { .. }) {
-                self.paste_with_portal(pending.text);
+            if portal {
+                let cancel = Rc::new(Cell::new(false));
+                self.portal_cancel = Some(cancel.clone());
+                self.paste_with_portal(pending.text, pending.follow_up, cancel);
             } else if pending
                 .text
                 .bytes()
                 .all(|c| c.is_ascii_graphic() || c == b' ')
             {
+                // The follow-up space rule, with the window from KWin, as on Windows and GNOME.
+                let target = self.kwin.as_ref().and_then(kwin::FocusWatch::active);
+                let (text, follow_up) = if pending.follow_up {
+                    let (text, why) = portal::follow_up_text(
+                        &pending.text,
+                        target,
+                        self.recording_started_at,
+                        self.last_portal_paste.get(),
+                    );
+                    self.last_portal_paste
+                        .set(target.map(|target| (target, Instant::now())));
+                    (text, Some(why))
+                } else {
+                    (pending.text.clone(), None)
+                };
+                let pending = PendingOutput { text, ..pending };
                 if let Some(trace) = &self.trace {
                     trace.record_paste(
                         self.trace_id,
                         PasteTrace {
                             method: "ydotool type".into(),
-                            follow_up: None,
+                            follow_up,
                             sent: pending.text.clone(),
                             result: "pending".into(),
                         },
@@ -1036,10 +1245,22 @@ fn is_plain_us_layout((short_name, _, long_name): &(String, String, String)) -> 
     short_name == "us" && long_name == "English (US)"
 }
 
-/// Opens a file in its default app.
+/// Opens a file in its default app, or in the default text editor if no app is set for its type
+/// (for example `.toml`), as the Windows app falls back to Notepad.
 fn open_file(path: &std::path::Path) {
-    let uri = gio::File::for_path(path).uri();
-    if let Err(error) = gio::AppInfo::launch_default_for_uri(&uri, None::<&gio::AppLaunchContext>) {
+    let file = gio::File::for_path(path);
+    let Err(error) =
+        gio::AppInfo::launch_default_for_uri(&file.uri(), None::<&gio::AppLaunchContext>)
+    else {
+        return;
+    };
+    let editor = gio::AppInfo::default_for_type("text/plain", false);
+    let opened = editor.is_some_and(|editor| {
+        editor
+            .launch(&[file], None::<&gio::AppLaunchContext>)
+            .is_ok()
+    });
+    if !opened {
         log::error!("cannot open {}: {error}", path.display());
     }
 }
@@ -1063,13 +1284,35 @@ fn type_text(text: &str, bus: Option<&gio::DBusConnection>) -> std::io::Result<(
         .stderr(Stdio::null())
         .spawn()?;
     let written = child.stdin.take().unwrap().write_all(text.as_bytes());
-    let status = child.wait()?;
+    // A hung ydotoold must not hang the Dictation: stop ydotool, and the Klipper fallback runs.
+    let limit = ydotool_time_limit(text);
+    let started = Instant::now();
+    let status = loop {
+        if let Some(status) = child.try_wait()? {
+            break status;
+        }
+        if started.elapsed() >= limit {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(std::io::Error::other(format!(
+                "ydotool did not finish in {} ms",
+                limit.as_millis()
+            )));
+        }
+        thread::sleep(Duration::from_millis(20));
+    };
     written?;
     if status.success() {
         Ok(())
     } else {
         Err(std::io::Error::other(status.to_string()))
     }
+}
+
+/// How long ydotool may take: it types about one character per 2 ms (key delay and hold of
+/// 1 ms each); the rest is a generous margin for a slow start.
+fn ydotool_time_limit(text: &str) -> Duration {
+    Duration::from_secs(5) + Duration::from_millis(10) * text.chars().count() as u32
 }
 
 // A Wayland window with no keyboard focus cannot claim the seat's clipboard.
@@ -1090,7 +1333,18 @@ fn copy_to_plasma_clipboard(bus: &gio::DBusConnection, text: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::is_plain_us_layout;
+    use super::{is_plain_us_layout, ydotool_time_limit};
+    use std::time::Duration;
+
+    #[test]
+    fn ydotool_gets_time_for_long_text_but_not_forever() {
+        assert_eq!(ydotool_time_limit(""), Duration::from_secs(5));
+        // 1000 characters type in about 2 s; the limit leaves room for a slow start.
+        assert_eq!(
+            ydotool_time_limit(&"a".repeat(1000)),
+            Duration::from_secs(15)
+        );
+    }
 
     #[test]
     fn kde_layout_check_uses_the_long_name_and_ignores_the_display_name() {

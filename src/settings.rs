@@ -165,7 +165,7 @@ min_hold_ms = 300
 live_threads = 0
 recast_threads = 0
 
-# Start LiveTyper when you sign in (Windows only for now).
+# Start LiveTyper when you sign in (on Linux: an entry in ~/.config/autostart).
 start_with_windows = true
 # How, on Windows: "registry" (a Run value in the registry) or "startup_folder" (a shortcut in the
 # Startup folder). If one way does not work on a PC, try the other.
@@ -366,7 +366,9 @@ mod tests {
         assert!(!s.start_with_windows);
         assert_eq!(s.startup_method, StartupMethod::StartupFolder);
         assert_eq!(text.lines().count(), TEMPLATE.lines().count());
-        assert!(text.contains("# Start LiveTyper when you sign in (Windows only for now)."));
+        assert!(text.contains(
+            "# Start LiveTyper when you sign in (on Linux: an entry in ~/.config/autostart)."
+        ));
         // A key that is not in the text is added; a commented key is not changed.
         let text = with_values(
             "# talk_key = \"F9\"

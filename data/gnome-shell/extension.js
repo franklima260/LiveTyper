@@ -21,6 +21,9 @@ const PAD_XML = `<node><interface name="${PAD_INTERFACE}">
         <arg type="u" direction="out" />
         <arg type="b" direction="out" />
     </method>
+    <method name="GetPasteTargetClass">
+        <arg type="s" direction="out" />
+    </method>
 </interface></node>`;
 
 export default class LiveTyperScratchPad extends Extension {
@@ -65,6 +68,7 @@ export default class LiveTyperScratchPad extends Extension {
         this._panel.add_child(this._meter);
         this._segments = [];
         this._width = 0;
+        this._anchor = null;
         this._escapeActions = new Set();
         this._cancelEnabled = false;
         this._accelerator = global.display.connect('accelerator-activated', (_display, action) => {
@@ -147,6 +151,17 @@ export default class LiveTyperScratchPad extends Extension {
         ]));
     }
 
+    GetPasteTargetClassAsync(_parameters, invocation) {
+        if (invocation.get_sender() !== this._appOwner) {
+            invocation.return_dbus_error('org.freedesktop.DBus.Error.AccessDenied',
+                'Only the active LiveTyper instance may query the paste target.');
+            return;
+        }
+        // Terminals paste with Ctrl+Shift+V; LiveTyper picks the keys by the window class.
+        const window = Main.sessionMode.isLocked ? null : global.display.get_focus_window();
+        invocation.return_value(new GLib.Variant('(s)', [window?.get_wm_class() ?? '']));
+    }
+
     _setEscape(enabled) {
         if (this._cancelEnabled === enabled)
             return;
@@ -186,7 +201,8 @@ export default class LiveTyperScratchPad extends Extension {
         }
     }
 
-    _update(visible, status, draft, meterVisible, width, segments, cancelEnabled = false) {
+    _update(visible, status, draft, meterVisible, width, segments, cancelEnabled = false,
+        hasPosition = false, x = 0, y = 0) {
         this._setEscape(cancelEnabled && !Main.sessionMode.isLocked);
         if (!visible || Main.sessionMode.isLocked) {
             this._panel.hide();
@@ -194,6 +210,8 @@ export default class LiveTyperScratchPad extends Extension {
         }
 
         this._width = width;
+        // scratch_pad_x and scratch_pad_y: the center of the bottom edge, as on Windows.
+        this._anchor = hasPosition ? [x, y] : null;
         this._status.text = status;
         this._draft.clutter_text.set_markup(draft);
         this._scroll.visible = draft.length > 0;
@@ -206,7 +224,12 @@ export default class LiveTyperScratchPad extends Extension {
     }
 
     _position() {
-        const monitor = Main.layoutManager.primaryMonitor;
+        const monitors = Main.layoutManager.monitors;
+        const anchored = this._anchor
+            ? monitors.find(m => this._anchor[0] >= m.x && this._anchor[0] < m.x + m.width &&
+                this._anchor[1] >= m.y && this._anchor[1] < m.y + m.height)
+            : null;
+        const monitor = anchored ?? Main.layoutManager.primaryMonitor;
         if (!monitor)
             return;
         const area = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
@@ -218,6 +241,13 @@ export default class LiveTyperScratchPad extends Extension {
             const textWidth = Math.max(1, width - theme.get_horizontal_padding() - meterWidth);
             const [, draftHeight] = this._draft.get_preferred_height(textWidth);
             this._scroll.height = Math.min(MAX_DRAFT_HEIGHT, Math.ceil(draftHeight));
+        }
+        if (anchored) {
+            const left = Math.min(Math.max(area.x, this._anchor[0] - width / 2), area.x + area.width - width);
+            const top = Math.min(Math.max(area.y, this._anchor[1] - this._panel.height),
+                area.y + area.height - this._panel.height);
+            this._panel.set_position(Math.round(left), Math.round(top));
+            return;
         }
         this._panel.set_position(
             Math.round(area.x + (area.width - width) / 2),

@@ -34,6 +34,10 @@ pub struct ScratchPad {
 struct ShellPad {
     bus: gio::DBusConnection,
     width: u32,
+    /// scratch_pad_x and scratch_pad_y: the center of the bottom edge, in layout pixels.
+    position: Option<(i32, i32)>,
+    /// The LiveTyper GNOME Shell extension answers: messages can use its overlay.
+    extension: Rc<Cell<bool>>,
     visible: Cell<bool>,
     cancel_enabled: Cell<bool>,
     _cancel: gio::SignalSubscription,
@@ -44,6 +48,7 @@ impl ScratchPad {
     pub fn new(
         application: &gtk4::Application,
         width: u32,
+        position: Option<(i32, i32)>,
         layer_shell: bool,
         on_key: impl Fn(KeyEvent) + 'static,
     ) -> Self {
@@ -62,6 +67,9 @@ impl ScratchPad {
             window.set_namespace(Some("livetyper-scratch-pad"));
             window.set_anchor(Edge::Bottom, true);
             window.set_margin(Edge::Bottom, BOTTOM_MARGIN as i32);
+            if let Some(point) = position {
+                place_at(&window, point, width.clamp(280, 1920) as i32);
+            }
             window.connect_realize(|window| {
                 if let Some(surface) = window.surface() {
                     surface.set_input_region(Some(&gtk4::cairo::Region::create()));
@@ -165,6 +173,8 @@ impl ScratchPad {
             } else {
                 application.dbus_connection().map(|bus| ShellPad {
                     width: width.clamp(280, 1920),
+                    position,
+                    extension: detect_extension(&bus),
                     visible: Cell::new(false),
                     cancel_enabled: Cell::new(false),
                     _cancel: bus.subscribe_to_signal(
@@ -183,10 +193,15 @@ impl ScratchPad {
         }
     }
 
-    pub fn connect_close(&self, on_close: impl Fn() + 'static) {
-        self.window.connect_close_request(move |_| {
-            on_close();
-            glib::Propagation::Proceed
+    /// on_close returns true to let the close end LiveTyper. Otherwise the window only hides.
+    pub fn connect_close(&self, on_close: impl Fn() -> bool + 'static) {
+        self.window.connect_close_request(move |window| {
+            if on_close() {
+                glib::Propagation::Proceed
+            } else {
+                window.set_visible(false);
+                glib::Propagation::Stop
+            }
         });
     }
 
@@ -200,7 +215,22 @@ impl ScratchPad {
         }
     }
 
+    /// Shows a message. With the GNOME Shell extension it uses the overlay, which takes no focus
+    /// and cannot be closed by mistake, as on KDE and Windows.
     pub fn show(&self, status: Status<'_>) {
+        if self
+            .shell
+            .as_ref()
+            .is_some_and(|shell| shell.extension.get())
+        {
+            self.show_overlay(status);
+        } else {
+            self.show_window(status);
+        }
+    }
+
+    /// Shows the pad as a normal window, for text that the user must be able to select.
+    pub fn show_window(&self, status: Status<'_>) {
         if let Some(shell) = &self.shell {
             shell.visible.set(false);
         }
@@ -302,6 +332,9 @@ impl ScratchPad {
                 shell.width,
                 segments,
                 shell.cancel_enabled.get(),
+                shell.position.is_some(),
+                shell.position.map_or(0, |(x, _)| x),
+                shell.position.map_or(0, |(_, y)| y),
             )
                 .to_variant()
         } else {
@@ -313,6 +346,9 @@ impl ScratchPad {
                 shell.width,
                 Vec::<(bool, bool, f64, f64, f64)>::new(),
                 shell.cancel_enabled.get(),
+                shell.position.is_some(),
+                shell.position.map_or(0, |(x, _)| x),
+                shell.position.map_or(0, |(_, y)| y),
             )
                 .to_variant()
         };
@@ -331,6 +367,82 @@ impl ScratchPad {
     }
 }
 
+/// Places the layer-shell Scratch Pad so that the center of its bottom edge is at point, on the
+/// monitor that contains it, as scratch_pad_x and scratch_pad_y do on Windows.
+fn place_at(window: &gtk4::ApplicationWindow, point: (i32, i32), width: i32) {
+    let Some(display) = gtk4::gdk::Display::default() else {
+        return;
+    };
+    let monitors = display.monitors();
+    let all: Vec<gtk4::gdk::Monitor> = (0..monitors.n_items())
+        .filter_map(|i| monitors.item(i).and_downcast::<gtk4::gdk::Monitor>())
+        .collect();
+    let rects: Vec<(i32, i32, i32, i32)> = all
+        .iter()
+        .map(|m| {
+            let g = m.geometry();
+            (g.x(), g.y(), g.width(), g.height())
+        })
+        .collect();
+    let Some((index, (left, bottom))) = margins_for(&rects, point, width) else {
+        return;
+    };
+    window.set_monitor(Some(&all[index]));
+    window.set_anchor(Edge::Left, true);
+    window.set_margin(Edge::Left, left);
+    window.set_margin(Edge::Bottom, bottom);
+}
+
+/// The monitor that contains point (or the first one), and the left and bottom margins that put
+/// the bottom center of a width-wide pad at point on it, kept on the monitor.
+fn margins_for(
+    monitors: &[(i32, i32, i32, i32)],
+    point: (i32, i32),
+    width: i32,
+) -> Option<(usize, (i32, i32))> {
+    let (x, y) = point;
+    let index = monitors
+        .iter()
+        .position(|&(mx, my, mw, mh)| x >= mx && x < mx + mw && y >= my && y < my + mh)
+        .or((!monitors.is_empty()).then_some(0))?;
+    let (mx, my, mw, mh) = monitors[index];
+    let left = (x - mx - width / 2).clamp(0, (mw - width).max(0));
+    let bottom = (my + mh - y).clamp(0, mh);
+    Some((index, (left, bottom)))
+}
+
+/// Asks the GNOME Shell extension a harmless question. Any answer means that it runs, also
+/// "access denied": it answers only the LiveTyper that has sent it a frame, which this one has not
+/// yet. No such object or method means that it is not installed or not enabled.
+fn detect_extension(bus: &gio::DBusConnection) -> Rc<Cell<bool>> {
+    let present = Rc::new(Cell::new(false));
+    let store = present.clone();
+    let bus = bus.clone();
+    glib::spawn_future_local(async move {
+        let reply = bus
+            .call_future(
+                Some(SHELL),
+                PAD_PATH,
+                PAD_INTERFACE,
+                "GetTalkControl",
+                None,
+                None,
+                gio::DBusCallFlags::NO_AUTO_START,
+                1000,
+            )
+            .await;
+        let answered = match &reply {
+            Ok(_) => true,
+            Err(error) => error.to_string().contains("AccessDenied"),
+        };
+        if !answered {
+            log::info!("GNOME Shell extension not found: messages use a window");
+        }
+        store.set(answered);
+    });
+    present
+}
+
 pub async fn paste_target(bus: &gio::DBusConnection) -> Option<(u32, bool)> {
     bus.call_future(
         Some(SHELL),
@@ -345,6 +457,26 @@ pub async fn paste_target(bus: &gio::DBusConnection) -> Option<(u32, bool)> {
     .await
     .ok()?
     .get()
+}
+
+/// The window class of the focused window (for example "org.gnome.Ptyxis"), or None if the
+/// extension does not have this method (an older version) or cannot tell.
+pub async fn paste_target_class(bus: &gio::DBusConnection) -> Option<String> {
+    let (class,) = bus
+        .call_future(
+            Some(SHELL),
+            PAD_PATH,
+            PAD_INTERFACE,
+            "GetPasteTargetClass",
+            None,
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            1000,
+        )
+        .await
+        .ok()?
+        .get::<(String,)>()?;
+    (!class.is_empty()).then_some(class)
 }
 
 pub async fn talk_control_held(bus: &gio::DBusConnection) -> Option<bool> {
@@ -372,6 +504,24 @@ mod tests {
     use std::time::{Duration, Instant};
 
     #[test]
+    fn the_pad_goes_to_the_monitor_with_the_point_and_stays_on_it() {
+        let monitors = [(0, 0, 1920, 1080), (1920, 0, 2560, 1440)];
+        // Bottom center at (960, 1000) on the first monitor: 640 wide, 80 above its bottom.
+        assert_eq!(
+            margins_for(&monitors, (960, 1000), 640),
+            Some((0, (640, 80)))
+        );
+        // On the second monitor, relative to it.
+        assert_eq!(
+            margins_for(&monitors, (1920 + 1280, 1400), 640),
+            Some((1, (960, 40)))
+        );
+        // A point outside every monitor uses the first one, kept on screen.
+        assert_eq!(margins_for(&monitors, (-500, 5000), 640), Some((0, (0, 0))));
+        assert_eq!(margins_for(&[], (0, 0), 640), None);
+    }
+
+    #[test]
     #[ignore = "requires GTK on Plasma and a prepared recorded-speech fixture in LIVETYPER_TEST_AUDIO"]
     fn scratch_pad_responds_to_recorded_speech_and_pauses() {
         use crate::audio::{AudioBuffer, Capture, KeepOpen, SAMPLE_RATE};
@@ -383,7 +533,7 @@ mod tests {
             .flags(gio::ApplicationFlags::NON_UNIQUE)
             .build();
         app.register(gio::Cancellable::NONE).unwrap();
-        let pad = ScratchPad::new(&app, 480, true, |_| {});
+        let pad = ScratchPad::new(&app, 480, None, true, |_| {});
         pad.show_overlay(Status::Listening);
         let buffer = Arc::new(AudioBuffer::default());
         let capture = Capture::new(String::new(), KeepOpen::Always, |error| panic!("{error}"));

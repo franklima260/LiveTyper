@@ -62,18 +62,26 @@ fn windows_line(record: &Record) -> String {
     )
 }
 
+/// Local date and time, as in the Windows log: `2026-11-25 10:08:41.075`.
 #[cfg(target_os = "linux")]
 fn linux_line(record: &Record) -> String {
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap_or_default();
-    format!(
-        "{}.{:03} {:<5} {}\n",
-        now.as_secs(),
-        now.subsec_millis(),
-        record.level(),
-        record.args()
-    )
+    use gtk4::glib;
+    let stamp = glib::DateTime::now_local()
+        .ok()
+        .and_then(|now| {
+            let millis = now.microsecond() / 1000;
+            now.format("%Y-%m-%d %H:%M:%S")
+                .ok()
+                .map(|time| format!("{time}.{millis:03}"))
+        })
+        .unwrap_or_else(|| {
+            // Without a local time zone: seconds since 1970, as before.
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default();
+            format!("{}.{:03}", now.as_secs(), now.subsec_millis())
+        });
+    format!("{stamp} {:<5} {}\n", record.level(), record.args())
 }
 
 /// Starts file logging if the platform log directory is writable.

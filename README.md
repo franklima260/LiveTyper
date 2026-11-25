@@ -74,38 +74,31 @@ Other behavior:
 - **First Dictation:** the models load on the first Dictation. The Scratch Pad shows "loading models…". LiveTyper keeps the audio, so you lose no words.
 - **Idle:** LiveTyper removes the models from memory after 10 minutes without a Dictation.
 
-The tray icon shows the state:
-
-| Icon color | State |
-|---|---|
-| White | Idle |
-| Red | Recording: you hold the Talk Key |
-| Amber | Finishing: the last Recast and the paste |
-
-The tray menu has these items: Paste Last Dictation, Open settings, Open log, Quit.
-
-On Linux, the tray icon shows what LiveTyper is doing. Its tooltip says why.
+The tray icon shows what LiveTyper is doing, on Windows and Linux. Its tooltip says why.
 
 - **Microphone and keyboard** (`assets/tray-icon.png`): ready, so the Talk Key starts a Dictation. It is red while you record and amber while LiveTyper finishes.
 - **Microphone with a slash** (`assets/tray-icon-muted.png`): LiveTyper cannot take a Dictation right now. That is when:
   - dictation is paused;
   - the microphone is closed, which is normal with `microphone_open = "after_use"` or `"dictation"` between Dictations;
-  - the microphone cannot open, or the models are missing.
+  - the microphone cannot open, the models are missing, or the Talk Key could not start.
 
-The menu has Text Trace…, Pause dictation (Resume dictation while paused), Open settings, Open log and Quit. Pausing stops a Dictation that records, closes the microphone, and makes the Talk Key do nothing until you resume. A Dictation that is already finishing still pastes.
+The menu has Text Trace…, Pause dictation (Resume dictation while paused), Paste Last Dictation, Open settings, Open log and Quit. Pausing stops a Dictation that records, closes the microphone, and makes the Talk Key do nothing until you resume. A Dictation that is already finishing still pastes. Paste Last Dictation is available when no Dictation runs.
 
 KDE Plasma shows the icon directly. GNOME shows it only with the AppIndicator extension, which Ubuntu turns on by default.
 
 ### Privacy
 
-- With the default `microphone_open = "always"`, the microphone is open all the time while LiveTyper runs, and Windows shows the microphone icon. The audio stays in memory only: LiveTyper keeps the last 3 s, and decodes nothing before you push the Talk Key. Set `microphone_open` to `"after_use"` or `"dictation"` to change this ([ADR 0009](docs/adr/0009-open-microphone-with-pre-roll.md)).
+- With the default `microphone_open = "always"`, the microphone is open all the time while LiveTyper runs, and the system shows that the microphone is in use. The audio stays in memory only: LiveTyper keeps the last 3 s, and decodes nothing before you push the Talk Key. Set `microphone_open` to `"after_use"` or `"dictation"` to change this ([ADR 0009](docs/adr/0009-open-microphone-with-pre-roll.md)).
 - The log never contains dictated text.
 - The optional [Text Trace](#text-trace-debugging-spacing-and-formatting) is off by default. When you turn it on, it keeps the last Dictations in memory only, and nothing reaches the disk unless you export it.
-- The paste puts the Draft on the clipboard for a moment, and then puts back what was on the clipboard before. Windows clipboard history does not keep the Draft.
+- The paste and the clipboard:
+  - **Windows:** the paste puts the Draft on the clipboard for a moment, and then puts back what was on the clipboard before. Windows clipboard history does not keep the Draft.
+  - **KDE:** LiveTyper types the Draft, so the clipboard is not used. Only when it cannot type does it copy the Draft to the clipboard for you to paste, and then Klipper's history can keep it.
+  - **GNOME:** the paste goes through the clipboard and leaves the Draft there; your earlier clipboard is not put back yet. Clipboard managers can keep it.
 
 ## Text Trace: debugging spacing and formatting
 
-If LiveTyper puts in double spaces, stray periods or capitals, or other odd formatting, the Text Trace records how each Dictation became the pasted text, so that the cause can be found. It is available on Linux. Windows support is not ready yet.
+If LiveTyper puts in double spaces, stray periods or capitals, or other odd formatting, the Text Trace records how each Dictation became the pasted text, so that the cause can be found. It works the same on Windows and Linux.
 
 The trace contains what you dictated, so it is built to be safe ([ADR 0010](docs/adr/0010-text-trace-memory-only-opt-in-export.md)):
 
@@ -126,13 +119,13 @@ For each Dictation:
   - the exact text sent;
   - what the text box showed afterwards.
 
-  The read-back takes the pasted text, plus at most 20 characters before it and 2 after the cursor. Those surrounding characters are text you did not dictate, so they are always hidden, even when you export real words. Some apps (many terminals, some browsers and Electron apps) do not expose their text, and then the trace says "read-back unavailable". LiveTyper never changes your accessibility settings to read more.
+  The read-back (UI Automation on Windows, AT-SPI on Linux) takes the pasted text, plus at most 20 characters before it and 2 after the cursor. Those surrounding characters are text you did not dictate, so they are always hidden, even when you export real words. Some apps (many terminals, some browsers and Electron apps) do not expose their text, and then the trace says "read-back unavailable". LiveTyper never changes your accessibility settings to read more.
 - **Recast steps:** the live words as they appeared, each Recast's words and timings, and which words the Draft kept.
 - **Audio:** the recording of the Dictation, exported only if you tick **Audio**.
 
 ### Use it safely, step by step
 
-1. **Turn it on.** In `~/.config/livetyper/settings.toml`, set:
+1. **Turn it on.** In the settings file (`%APPDATA%\LiveTyper\settings.toml` on Windows, `~/.config/livetyper/settings.toml` on Linux; **Open settings** in the tray menu opens it), set:
 
    ```toml
    text_trace = true
@@ -140,7 +133,7 @@ For each Dictation:
 
    Restart LiveTyper. The log notes "Text Trace is on".
 2. **Reproduce the problem.** Dictate as usual until the double space or odd formatting appears. Dictating something harmless while you test keeps the trace free of private content.
-3. **Open the Text Trace window.** Choose **Text Trace…** in the LiveTyper tray menu, right-click the LiveTyper icon in the app grid or dock and choose **Text Trace**, or run:
+3. **Open the Text Trace window.** Choose **Text Trace…** in the LiveTyper tray menu. On Linux you can also right-click the LiveTyper icon in the app grid or dock and choose **Text Trace**. Or run this; it opens the window in the LiveTyper that already runs:
 
    ```sh
    livetyper --text-trace
@@ -252,7 +245,7 @@ Approve the Talk Key when GNOME asks to add a global shortcut. Change an existin
 
 On the first paste, GNOME asks for keyboard control and clipboard access. In that dialog, turn on **Allow Remote Interaction**, leave **Allow Clipboard Access** on, then click **Share**. Leave **Remember This Selection** checked to reuse the permission on later pastes, including after restarting LiveTyper. LiveTyper opens the session to put the transcript on the clipboard and send Ctrl+V, then closes it after the transfer. GNOME may briefly show a remote-control indicator. If you decline, LiveTyper displays the transcript so you can copy it.
 
-The Shell draws the Scratch Pad at the bottom of the display, so the target field keeps keyboard focus. Press Escape while recording or finishing to discard the dictation. The extension registers Escape with GNOME Shell only while cancellation is available. The extension also lets LiveTyper recognize follow-ups in the same window. If a follow-up starts before the previous take pastes, it records immediately. If Shift, Alt, or Super is still down, automatic paste waits for those modifiers to be released. The Talk Key and basic automatic paste also work with the extension disabled. Keep the extension enabled for the default Ctrl+Space binding: on GNOME 50 the portal can miss the release when Ctrl comes up first, and the extension supplies the Ctrl state. If you run without the extension, use a single key such as F9. Use an editor that accepts Ctrl+V for automatic paste.
+The Shell draws the Scratch Pad at the bottom of the display, so the target field keeps keyboard focus. Press Escape while recording or finishing to discard the dictation. The extension registers Escape with GNOME Shell only while cancellation is available. The extension also lets LiveTyper recognize follow-ups in the same window. If a follow-up starts before the previous take pastes, it records immediately. If Shift, Alt, or Super is still down, automatic paste waits for those modifiers to be released. The Talk Key and basic automatic paste also work with the extension disabled. Keep the extension enabled for the default Ctrl+Space binding: on GNOME 50 the portal can miss the release when Ctrl comes up first, and the extension supplies the Ctrl state. If you run without the extension, use a single key such as F9. With the extension, terminals get Ctrl+Shift+V, as on Windows. Without it, use an editor that accepts Ctrl+V for automatic paste.
 
 To build the package on Ubuntu 26.04 amd64 with a stable Rust toolchain:
 
@@ -299,7 +292,7 @@ A key that is not in the file takes its default value. An unknown key or an inco
 | Key | Default | Meaning |
 |---|---|---|
 | `talk_key` | `"Ctrl+Space"` | The Talk Key. Examples: `"Ctrl+Space"`, `"Ctrl+Shift+Space"`, `"Ctrl+Alt+D"`, `"F9"`. LiveTyper takes this key before other apps, so an app that uses the same shortcut (for example PowerToys Peek, or a keyboard language switch) does not get it while LiveTyper runs. |
-| `scratch_pad_x` | not set | Scratch Pad position: the x value of the center of its bottom edge, in screen pixels. |
+| `scratch_pad_x` | not set | Scratch Pad position: the x value of the center of its bottom edge, in screen pixels (logical pixels on Linux). |
 | `scratch_pad_y` | not set | Scratch Pad position: the y value of the center of its bottom edge, in screen pixels. Without `scratch_pad_x` and `scratch_pad_y`, the Scratch Pad shows at the bottom center of the main screen. |
 | `scratch_pad_width` | `640` | Scratch Pad width, in pixels. |
 | `microphone` | `""` | The microphone name, as Windows shows it. Empty = the Windows default microphone. |
@@ -314,8 +307,8 @@ A key that is not in the file takes its default value. An unknown key or an inco
 | `min_hold_ms` | `300` | A shorter Talk Key push, in ms, does nothing. |
 | `live_threads` | `0` | CPU threads for the live model. `0` = automatic. |
 | `recast_threads` | `0` | CPU threads for the Recast model. Automatic on GNOME uses one thread on systems with up to four logical CPUs. A positive value overrides this. Other desktops use the engine’s automatic sizing. |
-| `start_with_windows` | `true` | Start LiveTyper when you sign in to Windows. |
-| `text_trace` | `false` | Linux only. Keep a memory-only [Text Trace](#text-trace-debugging-spacing-and-formatting) of the last Dictations for debugging spacing and formatting. Nothing is written to disk unless you export it. |
+| `start_with_windows` | `true` | Start LiveTyper when you sign in. On Linux this is an entry in `~/.config/autostart`. A build that runs from Cargo's `target` folder never registers itself. |
+| `text_trace` | `false` | Keep a memory-only [Text Trace](#text-trace-debugging-spacing-and-formatting) of the last Dictations for debugging spacing and formatting. Nothing is written to disk unless you export it. |
 | `text_trace_keep` | `10` | How many Dictations the Text Trace keeps in memory. `1` to `50`. |
 | `startup_method` | `"registry"` | How LiveTyper starts with Windows: `"registry"` (a `LiveTyper` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`) or `"startup_folder"` (a `LiveTyper.lnk` shortcut in the Startup folder). LiveTyper keeps the selected way and removes the other one. |
 
