@@ -153,7 +153,8 @@ struct SavedFormat {
 
 fn paste(text: &str, cancel: &Cancel, keys_sent: impl FnOnce()) -> Result<PasteResult> {
     let target = unsafe { GetForegroundWindow() };
-    let terminal = terminals::is_terminal(&class_name(target), &exe_path(target));
+    let class = class_name(target);
+    let terminal = terminals::is_terminal(&class, &exe_path(target));
     let hwnd = create_window()?;
     TRANSACTION.with_borrow_mut(|t| {
         *t = Transaction {
@@ -165,7 +166,10 @@ fn paste(text: &str, cancel: &Cancel, keys_sent: impl FnOnce()) -> Result<PasteR
     unsafe {
         let _ = DestroyWindow(hwnd);
     }
-    log::info!("paste: {:?} (terminal: {terminal})", result.as_ref().ok());
+    log::info!(
+        "paste: {:?} (terminal: {terminal}, target class: {class})",
+        result.as_ref().ok()
+    );
     result
 }
 

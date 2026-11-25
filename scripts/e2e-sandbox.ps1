@@ -11,8 +11,8 @@
     C:\models     your model folder, read-only
     C:\results    the run folder under target\e2e-sandbox, writable
   The sandbox has no network and no clipboard sharing with your desktop. In the sandbox,
-  scripts\e2e-sandbox-guest.ps1 runs scripts\e2e-test.ps1, writes the results, and shuts the
-  sandbox down. This script waits for that, prints the verdict, and exits with the test's exit code.
+  scripts\e2e-sandbox-guest.ps1 runs scripts\e2e-test.ps1 and writes the results. This script
+  waits for them, closes the sandbox, prints the verdict, and exits with the test's exit code.
 
   Windows Sandbox must be on (Windows 11 Pro or Enterprise). In an elevated PowerShell:
       Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All
@@ -91,8 +91,18 @@ foreach ($dll in $crt) {
 }
 
 function Format-Xml([string]$s) { [Security.SecurityElement]::Escape($s) }
+<# The folder's real location. Inside a packaged (MSIX) app, such as a terminal in the Claude
+   desktop app, %LOCALAPPDATA% can be redirected to the package's LocalCache. The sandbox service
+   does not see that redirection and fails with 0x80070002. #>
+function Resolve-HostFolder([string]$dir) {
+    $item = Get-Item -LiteralPath $dir -Force
+    $target = @($item.Target) | Where-Object { $_ } | Select-Object -First 1
+    if ($target -and (Test-Path -LiteralPath $target)) { return (Get-Item -LiteralPath $target -Force).FullName }
+    $item.FullName
+}
 function Get-Mapping([string]$hostDir, [string]$guestDir, [bool]$readOnly) {
-    "    <MappedFolder><HostFolder>$(Format-Xml $hostDir)</HostFolder><SandboxFolder>$guestDir</SandboxFolder><ReadOnly>$($readOnly.ToString().ToLower())</ReadOnly></MappedFolder>"
+    $real = Resolve-HostFolder $hostDir
+    "    <MappedFolder><HostFolder>$(Format-Xml $real)</HostFolder><SandboxFolder>$guestDir</SandboxFolder><ReadOnly>$($readOnly.ToString().ToLower())</ReadOnly></MappedFolder>"
 }
 $caseArg = if ($Cases) { " -Cases " + ($Cases -join ",") } else { "" }
 $wsb = @"
@@ -143,9 +153,10 @@ if (-not (Test-Path $Done)) {
     Write-Error "No result after $TimeoutMinutes minutes; the sandbox was closed. See $Results."
     exit 2
 }
-# The guest shuts itself down; wait for it, so that the next run can start.
-for ($i = 0; $i -lt 30 -and (Get-Process WindowsSandbox* -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 2 }
+# Close the sandbox from here: a shutdown inside the guest makes the sandbox window show
+# "The connection to the sandbox was lost". Wait until it is gone, so that the next run can start.
 Get-Process WindowsSandbox* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+for ($i = 0; $i -lt 30 -and (Get-Process WindowsSandbox*, vmmemSandbox -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 2 }
 
 $exit = (Get-Content $Done -Raw | ConvertFrom-Json).ExitCode
 $verdictFile = Join-Path $Results "verdict.json"

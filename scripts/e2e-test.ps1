@@ -90,7 +90,21 @@ if (-not ("E2E.Native" -as [type])) {
 [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
 '@
 }
+if (-not ("E2E.Names" -as [type])) {
+    Add-Type -Namespace E2E -Name Names -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+'@
+}
 [E2E.Native]::SetProcessDPIAware() | Out-Null
+
+<# "class: title" of a window, for the report. #>
+function Get-WindowName([IntPtr]$h) {
+    if ($h -eq [IntPtr]::Zero) { return "(none)" }
+    $t = New-Object System.Text.StringBuilder 256; [E2E.Names]::GetWindowText($h, $t, 256) | Out-Null
+    $c = New-Object System.Text.StringBuilder 256; [E2E.Names]::GetClassName($h, $c, 256) | Out-Null
+    "$($c.ToString()): $($t.ToString())"
+}
 
 $VK_CONTROL = 0x11; $VK_SHIFT = 0x10; $VK_SPACE = 0x20; $VK_ESCAPE = 0x1B; $VK_ALT = 0x12; $VK_F24 = 0x87
 $Sentinel = "SENTINEL-123"
@@ -253,7 +267,7 @@ function Save-Screenshot([string]$path) {
 #>
 function Invoke-TalkKey($np, [int]$HoldMs, [hashtable]$Actions = @{}) {
     if (-not (Set-Foreground $np)) { throw "The test window is not the foreground window: no keys injected." }
-    $result = [ordered]@{ ForegroundLost = $false; ForegroundChecks = @(); PadStates = @(); Aborted = $false }
+    $result = [ordered]@{ ForegroundLost = $false; LostTo = $null; ForegroundChecks = @(); PadStates = @(); Aborted = $false }
     $sw = [Diagnostics.Stopwatch]::StartNew()
     foreach ($m in $script:Mods) { Key $m $false }; Key $VK_SPACE $false
     $pending = [System.Collections.Generic.SortedDictionary[int, scriptblock]]::new()
@@ -262,7 +276,7 @@ function Invoke-TalkKey($np, [int]$HoldMs, [hashtable]$Actions = @{}) {
         while ($sw.ElapsedMilliseconds -lt $HoldMs) {
             $fgOk = [E2E.Native]::GetForegroundWindow() -eq $np.Hwnd
             if (-not $fgOk) {
-                $result.ForegroundLost = $true; $result.Aborted = $true
+                $result.ForegroundLost = $true; $result.Aborted = $true; $result.LostTo = Get-WindowName ([E2E.Native]::GetForegroundWindow())
                 Key $VK_ESCAPE $false; Key $VK_ESCAPE $true
                 break
             }
@@ -282,14 +296,30 @@ function Invoke-TalkKey($np, [int]$HoldMs, [hashtable]$Actions = @{}) {
     [pscustomobject]$result
 }
 
+<# Waits for text in the test window. Also records each other window that had the focus meanwhile:
+   the paste goes to the foreground window at paste time. #>
 function Wait-ForPaste($np, [int]$TimeoutMs = 15000) {
     $sw = [Diagnostics.Stopwatch]::StartNew()
+    $elsewhere = @()
     while ($sw.ElapsedMilliseconds -lt $TimeoutMs) {
+        $fg = [E2E.Native]::GetForegroundWindow()
+        if ($fg -ne $np.Hwnd) {
+            $name = "$($sw.ElapsedMilliseconds) ms: $(Get-WindowName $fg)"
+            if (-not ($elsewhere | Where-Object { $_ -like "* ms: $(Get-WindowName $fg)" })) { $elsewhere += $name }
+        }
         $t = Get-TargetText $np
-        if ($t.Length -gt 0) { Start-Sleep -Milliseconds 500; return [pscustomobject]@{ Text = (Get-TargetText $np); AfterReleaseMs = $sw.ElapsedMilliseconds } }
+        if ($t.Length -gt 0) {
+            Start-Sleep -Milliseconds 500
+            return [pscustomobject]@{ Text = (Get-TargetText $np); AfterReleaseMs = $sw.ElapsedMilliseconds; FocusElsewhere = $elsewhere }
+        }
         Start-Sleep -Milliseconds 50
     }
-    [pscustomobject]@{ Text = ""; AfterReleaseMs = $null }
+    [pscustomobject]@{ Text = ""; AfterReleaseMs = $null; FocusElsewhere = $elsewhere }
+}
+
+function Format-NothingPasted($r) {
+    if ($r.FocusElsewhere) { "nothing pasted; the focus went to $($r.FocusElsewhere -join ', ')" }
+    else { "nothing pasted; the test window kept the focus" }
 }
 
 function Get-Words([string]$s) {
@@ -334,9 +364,9 @@ function Test-Dictation([string]$wavPath, [string]$label, [int]$shots = 0, [int]
         Start-Sleep -Seconds 2
         $clip = Get-Clipboard -Raw
         [pscustomobject]@{
-            Case = $label; HeldMs = $hold.HeldMs; ForegroundLost = $hold.ForegroundLost
+            Case = $label; HeldMs = $hold.HeldMs; ForegroundLost = $hold.ForegroundLost; LostTo = $hold.LostTo
             ForegroundChecks = $hold.ForegroundChecks; PadStates = $hold.PadStates
-            Pasted = $paste.Text; PasteSeenAfterReleaseMs = $paste.AfterReleaseMs
+            Pasted = $paste.Text; PasteSeenAfterReleaseMs = $paste.AfterReleaseMs; FocusElsewhere = $paste.FocusElsewhere
             Expected = $expected; WER = (Get-WordErrorRate $expected $paste.Text); ClipboardAfter = $clip
             ClipboardRestored = ($clip -eq $Sentinel); Memory = Get-AppMemory; Log = Get-LogSince $from; PadAfter = Get-PadState
         }
@@ -387,7 +417,7 @@ function Test-ImageClipboard([string]$wavPath) {
             Case = "image"; HeldMs = $hold.HeldMs; ForegroundLost = $hold.ForegroundLost; ContainsImageBefore = $before; ContainsImageAfter = $after
             PixelAfter = $pixel; ImageSizeAfter = $(if ($img) { "$($img.Width)x$($img.Height)" })
             FormatsBefore = $formatsBefore -join ", "; FormatsAfter = ([System.Windows.Forms.Clipboard]::GetDataObject().GetFormats() -join ", ")
-            TextOnClipboard = [System.Windows.Forms.Clipboard]::ContainsText(); Pasted = $paste.Text; Log = Get-LogSince $from
+            TextOnClipboard = [System.Windows.Forms.Clipboard]::ContainsText(); Pasted = $paste.Text; FocusElsewhere = $paste.FocusElsewhere; Log = Get-LogSince $from
         }
     } finally { Close-TestTarget $np }
 }
@@ -423,7 +453,7 @@ function Test-AltHeld([string]$wavPath, [string]$label, [int]$AltAfterMs, [int]$
         $expected = (Get-Content ([IO.Path]::ChangeExtension($wavPath, ".txt")) -Raw).Trim()
         [pscustomobject]@{
             Case = $label; HeldMs = $hold.HeldMs; ForegroundLost = $lost; AltHeldAfterReleaseMs = $AltAfterMs
-            EscapeAtMs = $EscapeAtMs; TextWhileAltHeld = $textWhileHeld; Pasted = $paste.Text
+            EscapeAtMs = $EscapeAtMs; TextWhileAltHeld = $textWhileHeld; Pasted = $paste.Text; FocusElsewhere = $paste.FocusElsewhere
             WER = (Get-WordErrorRate $expected $paste.Text); Clipboard = (Get-Clipboard -Raw); Log = Get-LogSince $from
         }
     } finally { Close-TestTarget $np }
@@ -443,10 +473,10 @@ function Get-Verdict($results) {
         $r = $results[$name]
         if ($null -eq $r) { continue }
         if ($r.PSObject.Properties.Name -contains "Error") { Add-Check $name $false "error: $($r.Error)"; continue }
-        if ($r.PSObject.Properties.Name -contains "ForegroundLost" -and $r.ForegroundLost) { Add-Check $name $false "the focus moved away from the test window"; continue }
+        if ($r.PSObject.Properties.Name -contains "ForegroundLost" -and $r.ForegroundLost) { Add-Check $name $false "the focus moved away from the test window$(if ($r.LostTo) { " to $($r.LostTo)" })"; continue }
         switch ($name) {
             { $_ -in "dictation", "warm" } {
-                if (-not $r.Pasted) { Add-Check $name $false "nothing pasted"; break }
+                if (-not $r.Pasted) { Add-Check $name $false (Format-NothingPasted $r); break }
                 if ($r.WER.WER -gt $MaxWer) { Add-Check $name $false "WER $($r.WER.WER) > $MaxWer"; break }
                 if (-not $r.ClipboardRestored) { Add-Check $name $false "clipboard not restored: '$($r.ClipboardAfter)'"; break }
                 Add-Check $name $true "WER $($r.WER.WER), pasted $($r.PasteSeenAfterReleaseMs) ms after release"
@@ -457,12 +487,12 @@ function Get-Verdict($results) {
                 Add-Check $name $true "nothing pasted, clipboard kept"
             }
             "image" {
-                if (-not $r.Pasted) { Add-Check $name $false "nothing pasted"; break }
+                if (-not $r.Pasted) { Add-Check $name $false (Format-NothingPasted $r); break }
                 if (-not $r.ContainsImageAfter -or $r.PixelAfter -ne "ffff0000") { Add-Check $name $false "image not restored (pixel $($r.PixelAfter))"; break }
                 Add-Check $name $true "pasted, image restored"
             }
             "alt-released" {
-                if (-not $r.Pasted) { Add-Check $name $false "nothing pasted after Alt went up"; break }
+                if (-not $r.Pasted) { Add-Check $name $false "Alt went up: $(Format-NothingPasted $r)"; break }
                 if ($r.WER.WER -gt $MaxWer) { Add-Check $name $false "WER $($r.WER.WER) > $MaxWer"; break }
                 if ($r.Clipboard -ne $Sentinel) { Add-Check $name $false "clipboard not restored: '$($r.Clipboard)'"; break }
                 Add-Check $name $true "waited for Alt, then pasted"
