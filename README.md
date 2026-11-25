@@ -220,7 +220,17 @@ LiveTyper uses the same Nemotron and Parakeet models on Windows and Linux. On KD
 
 4. Run `target/release/livetyper` from a terminal. Hold the Talk Key while a text field is focused. If Voxtype is also running, give LiveTyper its own chord, for example `talk_key = "Ctrl+Shift+F9"`, then restart LiveTyper. Use Escape to cancel a recording and Ctrl+C in the launch terminal to exit.
 
-Linux settings are in `${XDG_CONFIG_HOME:-~/.config}/livetyper/settings.toml`. Models and the log are in `${XDG_DATA_HOME:-~/.local/share}/livetyper/`. The Scratch Pad is anchored at the bottom of the screen.
+On Arch Linux or CachyOS you can build a package instead of step 3. It installs `livetyper`, `livetyper-download-models`, the app menu entry and the icon, and it pulls in ydotool:
+
+```sh
+cd packaging/arch
+makepkg -si
+livetyper-download-models
+```
+
+The package builds the committed state of the checkout. Start LiveTyper from the app menu; with `start_with_windows = true` (the default) it also starts at login.
+
+Linux settings are in `${XDG_CONFIG_HOME:-~/.config}/livetyper/settings.toml`. Models and the log are in `${XDG_DATA_HOME:-~/.local/share}/livetyper/`. The Scratch Pad shows at the bottom center of the screen, or where `scratch_pad_x` and `scratch_pad_y` put it. A Follow-up Dictation into the same window gets a space before it: a small KWin script tells LiveTyper which window has the focus (only its id).
 
 The preview sends basic text through ydotool to the currently focused app after the modifiers are released. Keep focus in the intended text field through insertion. For text the keyboard driver cannot enter or when the driver reports an error, LiveTyper copies the draft through Plasma’s clipboard and prompts you to paste it. Clipboard history can retain that text. Automatic keyboard insertion requires KDE to report the layout as English (US). For other layout names, including translated names, LiveTyper uses the clipboard. The Linux preview runs from the terminal and uses the desktop's shortcut handling alongside its Talk Key.
 
