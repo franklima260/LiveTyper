@@ -33,8 +33,11 @@ foreach ($m in $models) {
     $partial = "$target.partial"
     $url = "https://huggingface.co/$($m.Repo)/resolve/main/$($m.File)"
     Write-Host "Downloading $($m.File)..."
-    # --continue-at - resumes a partial download.
+    # --continue-at - resumes a partial download. curl writes its progress to stderr, which
+    # Windows PowerShell 5.1 turns into an error under 'Stop' when the output is captured.
+    $ErrorActionPreference = 'Continue'
     & curl.exe --location --fail --retry 3 --continue-at - --output $partial $url
+    $ErrorActionPreference = 'Stop'
     if ($LASTEXITCODE -ne 0) { throw "Download failed: $url" }
 
     $hash = (Get-FileHash $partial -Algorithm SHA256).Hash

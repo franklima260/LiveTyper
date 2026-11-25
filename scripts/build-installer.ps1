@@ -12,7 +12,10 @@ Set-Location $root
 $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
 $buildArgs = @('build', '--release', '--locked', '--target-dir', (Join-Path $root 'target'))
 if ($CpuOnly) { $buildArgs += '--no-default-features' }
+# Windows PowerShell 5.1 turns cargo's progress on stderr into an error under 'Stop'.
+$ErrorActionPreference = 'Continue'
 cargo @buildArgs
+$ErrorActionPreference = 'Stop'
 if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
 
 $version = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"(.+)"' | Select-Object -First 1).Matches.Groups[1].Value
@@ -28,6 +31,8 @@ $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
           "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw 'Inno Setup 6 (ISCC.exe) not found' }
 
+$ErrorActionPreference = 'Continue'
 & $iscc /Qp "/DAppVersion=$version" "/DVcRedist=$($vcRedist.FullName)" installer\LiveTyper.iss
+$ErrorActionPreference = 'Stop'
 if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
 Get-Item "dist\LiveTyper-Setup-$version.exe"
