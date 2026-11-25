@@ -15,6 +15,9 @@ license=('unknown')
 depends=('gtk4' 'gtk4-layer-shell' 'alsa-lib' 'glib2' 'cairo' 'ttf-dejavu' 'ydotool' 'curl')
 makedepends=('cargo' 'cmake' 'pkgconf' 'git')
 optdepends=('vulkan-icd-loader: for the Vulkan build')
+# The speech engine is C++ in a static library. With makepkg's LTO (on by default in CachyOS) its
+# objects are GCC bitcode that the Rust link step cannot read.
+options=('!lto')
 _backend=${_backend:-cpu}
 _root=$(realpath "$startdir/../..")
 
