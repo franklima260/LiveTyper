@@ -27,6 +27,10 @@ futures-util = { version = "0.3", default-features = false }
 gtk4 = "0.11"
 gtk4-layer-shell = "0.8"
 
+[build-dependencies]
+# The app icon in the Windows exe (finds rc.exe in the Windows SDK).
+embed-resource = "3"
+
 [dev-dependencies]
 hound = "3"
 toml_edit = "0.25.17"

@@ -30,6 +30,7 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\livetyper.exe
+SetupIconFile=..\assets\livetyper.ico
 UninstallDisplayName=LiveTyper
 AppMutex=Local\LiveTyper.SingleInstance
 RestartApplications=no

@@ -142,6 +142,13 @@ fn create(store: Option<SharedStore>) -> windows::core::Result<()> {
                 hInstance: instance.into(),
                 lpszClassName: class_name,
                 hbrBackground: HBRUSH((COLOR_BTNFACE.0 + 1) as usize as *mut _),
+                // The app icon, resource 1 (assets\livetyper.rc).
+                hIcon: windows::Win32::UI::WindowsAndMessaging::LoadIconW(
+                    Some(instance.into()),
+                    // MAKEINTRESOURCE(1): an id, not an address.
+                    PCWSTR(std::ptr::without_provenance(1)),
+                )
+                .unwrap_or_default(),
                 hCursor: windows::Win32::UI::WindowsAndMessaging::LoadCursorW(
                     None,
                     windows::Win32::UI::WindowsAndMessaging::IDC_ARROW,

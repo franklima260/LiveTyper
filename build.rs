@@ -7,6 +7,13 @@ fn main() {
         return;
     }
 
+    // The app icon (assets\livetyper.ico, made by scripts\make-app-icon.ps1), resource id 1.
+    println!("cargo:rerun-if-changed=assets/livetyper.rc");
+    println!("cargo:rerun-if-changed=assets/livetyper.ico");
+    embed_resource::compile("assets/livetyper.rc", embed_resource::NONE)
+        .manifest_required()
+        .expect("the app icon resource compiles");
+
     // Common Controls 6 for the Text Trace window (current check boxes, buttons and list), in a
     // manifest that the linker embeds. Only the app, not the test binaries.
     println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");

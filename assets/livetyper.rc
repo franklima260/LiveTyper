@@ -1,0 +1,2 @@
+// The app icon of the Windows exe. Made by scripts\make-app-icon.ps1.
+1 ICON "livetyper.ico"
