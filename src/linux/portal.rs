@@ -197,7 +197,7 @@ pub struct Shortcuts {
     held: Rc<RefCell<HeldKey>>,
     check_control: bool,
     /// The Talk Key that GNOME bound, for example "Ctrl+Space". GNOME Settings can keep a binding
-    /// that differs from the 	alk_key setting.
+    /// that differs from the `talk_key` setting.
     bound: Option<String>,
     control_unavailable_for: Rc<Cell<Option<u64>>>,
     control_query: Rc<Cell<bool>>,
@@ -383,7 +383,7 @@ fn paste_keys(terminal: bool) -> Vec<(i32, u32)> {
 }
 
 /// Window classes of terminals, which paste with Ctrl+Shift+V (the Linux counterpart of
-/// src/terminals.rs). Compared without case.
+/// `src/terminals.rs`). Compared without case.
 const TERMINAL_CLASSES: &[&str] = &[
     "org.gnome.Terminal",
     "gnome-terminal-server",

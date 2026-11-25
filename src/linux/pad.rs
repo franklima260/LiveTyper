@@ -34,7 +34,7 @@ pub struct ScratchPad {
 struct ShellPad {
     bus: gio::DBusConnection,
     width: u32,
-    /// scratch_pad_x and scratch_pad_y: the center of the bottom edge, in layout pixels.
+    /// `scratch_pad_x` and `scratch_pad_y`: the center of the bottom edge, in layout pixels.
     position: Option<(i32, i32)>,
     /// The LiveTyper GNOME Shell extension answers: messages can use its overlay.
     extension: Rc<Cell<bool>>,
@@ -193,7 +193,7 @@ impl ScratchPad {
         }
     }
 
-    /// on_close returns true to let the close end LiveTyper. Otherwise the window only hides.
+    /// `on_close` returns true to let the close end LiveTyper. Otherwise the window only hides.
     pub fn connect_close(&self, on_close: impl Fn() -> bool + 'static) {
         self.window.connect_close_request(move |window| {
             if on_close() {
@@ -368,7 +368,7 @@ impl ScratchPad {
 }
 
 /// Places the layer-shell Scratch Pad so that the center of its bottom edge is at point, on the
-/// monitor that contains it, as scratch_pad_x and scratch_pad_y do on Windows.
+/// monitor that contains it, as `scratch_pad_x` and `scratch_pad_y` do on Windows.
 fn place_at(window: &gtk4::ApplicationWindow, point: (i32, i32), width: i32) {
     let Some(display) = gtk4::gdk::Display::default() else {
         return;
@@ -459,7 +459,7 @@ pub async fn paste_target(bus: &gio::DBusConnection) -> Option<(u32, bool)> {
     .get()
 }
 
-/// The window class of the focused window (for example "org.gnome.Ptyxis"), or None if the
+/// The window class of the focused window (for example "org.gnome.Ptyxis"), or `None` if the
 /// extension does not have this method (an older version) or cannot tell.
 pub async fn paste_target_class(bus: &gio::DBusConnection) -> Option<String> {
     let (class,) = bus

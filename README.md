@@ -178,7 +178,7 @@ Quit LiveTyper before you run setup or uninstall it. To update, run setup again.
 Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), and make sure that the app builds (see [Build from source](#build-from-source)). Then run:
 
 ```
-powershell -ExecutionPolicy Bypass -File scriptsuild-installer.ps1
+powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
 ```
 
 The script builds the release exe and writes `dist\LiveTyper-Setup-<version>.exe`. The version comes from `Cargo.toml`. The setup includes `vc_redist.x64.exe` from the Visual Studio Build Tools. The setup script is `installer\LiveTyper.iss`. The default package requires the Vulkan loader on the target PC. Add `-CpuOnly` to the build command to make a package that can run without the loader.
