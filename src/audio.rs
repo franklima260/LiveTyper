@@ -303,19 +303,16 @@ impl Capture {
     }
 
     /// Closes the microphone and refuses new Dictations until `pause(false)`.
-    #[cfg_attr(windows, allow(dead_code))]
     pub fn pause(&self, paused: bool) {
         let _ = self.commands.send(Command::Pause(paused));
     }
 
     /// True while the microphone stream is open.
-    #[cfg_attr(windows, allow(dead_code))]
     pub fn is_open(&self) -> bool {
         self.shared.open.load(Ordering::SeqCst)
     }
 
     /// True if the last try to open the microphone failed.
-    #[cfg_attr(windows, allow(dead_code))]
     pub fn is_failing(&self) -> bool {
         self.shared.failing.load(Ordering::SeqCst)
     }
@@ -723,10 +720,8 @@ where
             }));
             out.clear();
             resampler.process(&mono, &mut out);
-            #[cfg(target_os = "linux")]
+            // The meter shows the audio the engine gets, on every platform.
             let level = normalized_peak(&out);
-            #[cfg(not(target_os = "linux"))]
-            let level = normalized_peak(&mono);
             shared.push(&out, level);
         },
         move |e: cpal::Error| {
@@ -918,7 +913,6 @@ mod tests {
         assert_eq!(audio.take_level(), Some(0.0));
     }
 
-    #[cfg(target_os = "linux")]
     #[test]
     fn meter_stays_lit_between_capture_batches_and_clears_on_silence() {
         let shared = Shared::default();

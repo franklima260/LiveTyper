@@ -18,20 +18,32 @@ use windows::core::{HSTRING, Result, w};
 pub const WM_TRAY: u32 = WM_APP + 1;
 const TRAY_ID: u32 = 1;
 
+/// The menu has the same items, in the same order, as the Linux tray menu (`src/linux/tray.rs`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MenuCommand {
+    TextTrace,
+    TogglePause,
     PasteLast,
     OpenSettings,
     OpenLog,
     Quit,
 }
 
-const COMMANDS: [MenuCommand; 4] = [
+const COMMANDS: [MenuCommand; 6] = [
+    MenuCommand::TextTrace,
+    MenuCommand::TogglePause,
     MenuCommand::PasteLast,
     MenuCommand::OpenSettings,
     MenuCommand::OpenLog,
     MenuCommand::Quit,
 ];
+
+/// What the menu shows.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct MenuState {
+    pub can_paste_last: bool,
+    pub paused: bool,
+}
 
 fn icon_data(hwnd: HWND) -> NOTIFYICONDATAW {
     NOTIFYICONDATAW {
@@ -80,11 +92,28 @@ pub fn show_warning(hwnd: HWND, text: &str) {
 }
 
 /// Shows the menu at the mouse and returns the chosen command.
-pub fn show_menu(hwnd: HWND, can_paste_last: bool) -> Option<MenuCommand> {
+pub fn show_menu(hwnd: HWND, state: MenuState) -> Option<MenuCommand> {
     unsafe {
         let menu = CreatePopupMenu().ok()?;
         let id = |c: MenuCommand| COMMANDS.iter().position(|&x| x == c).unwrap() + 1;
-        let paste_flags = if can_paste_last {
+        let _ = AppendMenuW(
+            menu,
+            MF_STRING,
+            id(MenuCommand::TextTrace),
+            w!("Text Trace\u{2026}"),
+        );
+        let _ = AppendMenuW(
+            menu,
+            MF_STRING,
+            id(MenuCommand::TogglePause),
+            if state.paused {
+                w!("Resume dictation")
+            } else {
+                w!("Pause dictation")
+            },
+        );
+        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        let paste_flags = if state.can_paste_last {
             MF_STRING
         } else {
             MF_STRING | MF_GRAYED

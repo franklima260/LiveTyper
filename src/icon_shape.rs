@@ -22,7 +22,6 @@ pub fn coverage(x: f32, y: f32) -> f32 {
 }
 
 /// The alpha of each pixel of a `size`×`size` icon, row by row, with 4×4 supersampling.
-#[cfg_attr(windows, allow(dead_code))]
 pub fn alpha(size: usize) -> Vec<f32> {
     let grid = 32.0 / size as f32;
     let mut out = Vec::with_capacity(size * size);

@@ -27,14 +27,17 @@ mod pad_style;
 #[cfg(windows)]
 mod paste;
 mod paths;
+#[cfg(windows)]
+mod read_back;
 mod resample;
 #[cfg(windows)]
 mod scratch_pad;
 mod settings;
 #[cfg(windows)]
 mod terminals;
-#[cfg_attr(windows, allow(dead_code))]
 mod trace;
+#[cfg(windows)]
+mod trace_window;
 #[cfg(windows)]
 mod tray;
 
@@ -65,7 +68,12 @@ fn main() {
             }
         });
     }
+    // `--text-trace` opens the Text Trace window, in the LiveTyper that already runs if there is one.
+    let open_trace = std::env::args().any(|a| a == "--text-trace");
     let Some(_instance) = single_instance() else {
+        if open_trace {
+            app::open_text_trace_in_running_app();
+        }
         return;
     };
     // Sharp text on high-DPI screens; the Scratch Pad scales itself.
@@ -78,7 +86,7 @@ fn main() {
         log::error!("autostart: {error}");
     }
 
-    if let Err(e) = app::run(settings, warning) {
+    if let Err(e) = app::run(settings, warning, open_trace) {
         log::error!("app: {e}");
     }
     log::info!("LiveTyper stopped");

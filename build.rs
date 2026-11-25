@@ -3,11 +3,20 @@ fn main() {
 
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() != Ok("msvc")
         || std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows")
-        || std::env::var_os("CARGO_FEATURE_VULKAN").is_none()
     {
         return;
     }
 
+    // Common Controls 6 for the Text Trace window (current check boxes, buttons and list), in a
+    // manifest that the linker embeds. Only the app, not the test binaries.
+    println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");
+    println!(
+        "cargo:rustc-link-arg-bins=/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'"
+    );
+
+    if std::env::var_os("CARGO_FEATURE_VULKAN").is_none() {
+        return;
+    }
     // transcribe-cpp links vulkan-1 by name. Its CMake SDK search path
     // does not reach the final Rust link step.
     println!("cargo:rerun-if-env-changed=VULKAN_SDK");

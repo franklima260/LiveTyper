@@ -27,7 +27,6 @@ pub struct PeakMeter {
 }
 
 impl PeakMeter {
-    #[cfg(target_os = "linux")]
     pub fn for_microphone() -> Self {
         Self {
             smooth_microphone: true,
@@ -35,7 +34,6 @@ impl PeakMeter {
         }
     }
 
-    #[cfg(target_os = "linux")]
     pub fn clear(&mut self) -> bool {
         let changed = self.lit_count() != 0 || self.held_segment().is_some();
         *self = Self::for_microphone();
@@ -127,7 +125,6 @@ mod tests {
 
     use super::*;
 
-    #[cfg(target_os = "linux")]
     #[test]
     fn microphone_meter_shows_soft_peaks_and_clears_between_takes() {
         let mut meter = PeakMeter::for_microphone();

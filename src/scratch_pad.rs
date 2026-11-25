@@ -296,7 +296,7 @@ impl ScratchPad {
                 width_dip: width_dip.max(240) as f32,
                 status: Status::Listening,
                 view: DraftView::default(),
-                meter: PeakMeter::default(),
+                meter: PeakMeter::for_microphone(),
                 visible: false,
                 size: (0, 0),
             })
@@ -316,7 +316,7 @@ impl ScratchPad {
         }
         self.status = status;
         self.view = DraftView::default();
-        self.meter = PeakMeter::default();
+        self.meter = PeakMeter::for_microphone();
         self.visible = true;
         self.failed_draws = 0;
         self.layout();
@@ -342,6 +342,13 @@ impl ScratchPad {
         if self.view != view {
             self.view = view;
             self.layout();
+        }
+    }
+
+    /// Clears the meter when the microphone stops, as on Linux.
+    pub fn clear_meter(&mut self) {
+        if self.meter.clear() {
+            self.invalidate();
         }
     }
 

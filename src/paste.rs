@@ -88,7 +88,7 @@ pub const MODIFIER_WAIT: Duration = Duration::from_secs(3);
 pub fn start(
     text: String,
     cancel: Cancel,
-    keys_sent: impl FnOnce() + Send + 'static,
+    keys_sent: impl FnOnce(bool) + Send + 'static,
     done: impl FnOnce(PasteResult) + Send + 'static,
 ) {
     thread::Builder::new()
@@ -151,7 +151,7 @@ struct SavedFormat {
     bytes: Vec<u8>,
 }
 
-fn paste(text: &str, cancel: &Cancel, keys_sent: impl FnOnce()) -> Result<PasteResult> {
+fn paste(text: &str, cancel: &Cancel, keys_sent: impl FnOnce(bool)) -> Result<PasteResult> {
     let target = unsafe { GetForegroundWindow() };
     let class = class_name(target);
     let terminal = terminals::is_terminal(&class, &exe_path(target));
@@ -179,7 +179,7 @@ fn transact(
     hwnd: HWND,
     terminal: bool,
     cancel: &Cancel,
-    keys_sent: impl FnOnce(),
+    keys_sent: impl FnOnce(bool),
 ) -> Result<PasteResult> {
     let saved = match save_clipboard(hwnd) {
         Ok(saved) => saved,
@@ -202,7 +202,7 @@ fn transact(
         };
     }
     match send_paste_keys(hwnd, terminal, cancel) {
-        Keys::Sent => keys_sent(),
+        Keys::Sent => keys_sent(terminal),
         Keys::Cancelled => {
             // Pump first: a clipboard manager may have asked for the text while we waited.
             pump_messages(hwnd);
