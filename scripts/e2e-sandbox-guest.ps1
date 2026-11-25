@@ -10,10 +10,12 @@
 param([string]$Cases = "")
 
 $Results = "C:\results"
+# Only the sandbox that scripts\e2e-sandbox.ps1 starts has these mapped folders.
+$InSandbox = (Test-Path "C:\app\livetyper.exe") -and (Test-Path $Results) -and (Test-Path "C:\models")
+if (-not $InSandbox) { throw "This script runs only inside the Windows Sandbox that scripts\e2e-sandbox.ps1 starts." }
 $code = 2
 Start-Transcript (Join-Path $Results "guest-transcript.txt") | Out-Null
 try {
-    if ($env:USERNAME -ne "WDAGUtilityAccount") { throw "This script runs only inside Windows Sandbox." }
     $settingsDir = Join-Path $env:APPDATA "LiveTyper"
     New-Item -ItemType Directory -Force $settingsDir | Out-Null
     Set-Content (Join-Path $settingsDir "settings.toml") "models_dir = 'C:\models'" -Encoding ascii
@@ -30,5 +32,5 @@ try {
     Copy-Item (Join-Path $env:LOCALAPPDATA "LiveTyper\livetyper.log") $Results -ErrorAction SilentlyContinue
     Stop-Transcript | Out-Null
     [pscustomobject]@{ ExitCode = $code } | ConvertTo-Json | Set-Content (Join-Path $Results "done.json") -Encoding utf8
-    if ($env:USERNAME -eq "WDAGUtilityAccount") { shutdown.exe /s /t 3 }
+    shutdown.exe /s /t 3
 }
