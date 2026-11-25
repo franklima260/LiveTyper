@@ -1,0 +1,58 @@
+[
+  {
+    "file": "target/performance/selected/memory-full.json",
+    "binary_sha256": "0257805337bb5f7e74b5c03141c27203192bb18e6dcbd017a781520ddcdbc0c5",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "audio-storage",
+        "wall_s": 0.9212027880003006,
+        "cpu_s": 0.02,
+        "one_core_percent": 2.1710746277065622,
+        "rss_start_kib": 2592,
+        "rss_end_kib": 116440,
+        "rss_peak_kib": 228944,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "memory_performa",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 3.2566119415598433
+          }
+        ]
+      }
+    ],
+    "clips": []
+  },
+  {
+    "file": "target/performance/selected/memory-windowed.json",
+    "binary_sha256": "0257805337bb5f7e74b5c03141c27203192bb18e6dcbd017a781520ddcdbc0c5",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "audio-storage",
+        "wall_s": 0.9338497809985711,
+        "cpu_s": 0.03,
+        "one_core_percent": 3.2125081153759893,
+        "rss_start_kib": 2604,
+        "rss_end_kib": 4108,
+        "rss_peak_kib": 4108,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "memory_performa",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 3.2125081153759893
+          }
+        ]
+      }
+    ],
+    "clips": []
+  }
+]

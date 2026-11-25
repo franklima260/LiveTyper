@@ -2,6 +2,9 @@
 
 use std::collections::{HashMap, HashSet};
 use std::io;
+use std::net::Shutdown;
+use std::os::fd::{AsFd, BorrowedFd};
+use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -10,6 +13,7 @@ use std::time::{Duration, Instant};
 
 use evdev::{Device, EventSummary, KeyCode};
 use global_hotkey::hotkey::{HotKey, Modifiers};
+use nix::poll::{PollFd, PollFlags, poll};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KeyEvent {
@@ -134,6 +138,7 @@ struct Signals {
 pub struct Hotkeys {
     signals: Arc<Signals>,
     listener: Option<JoinHandle<()>>,
+    wake: UnixStream,
 }
 
 impl Hotkeys {
@@ -153,13 +158,16 @@ impl Hotkeys {
             .modifiers_held
             .store(modifiers(&keyboards) != 0, Ordering::Release);
         let thread_signals = signals.clone();
+        let (wake, listener_wake) = UnixStream::pair()
+            .map_err(|e| format!("Cannot create the Talk Key shutdown signal: {e}"))?;
         let listener = thread::Builder::new()
             .name("keys".into())
-            .spawn(move || listen(keyboards, chord, &thread_signals, on_event))
+            .spawn(move || listen(keyboards, chord, &thread_signals, on_event, &listener_wake))
             .map_err(|e| format!("Cannot start the Talk Key listener: {e}"))?;
         Ok(Self {
             signals,
             listener: Some(listener),
+            wake,
         })
     }
 
@@ -175,6 +183,7 @@ impl Hotkeys {
 impl Drop for Hotkeys {
     fn drop(&mut self) {
         self.signals.stop.store(true, Ordering::Release);
+        let _ = self.wake.shutdown(Shutdown::Both);
         if let Some(listener) = self.listener.take() {
             let _ = listener.join();
         }
@@ -247,6 +256,7 @@ fn listen(
     chord: Chord,
     signals: &Signals,
     on_event: impl Fn(KeyEvent),
+    wake: &UnixStream,
 ) {
     let mut active = None;
     let mut last_scan = Instant::now();
@@ -327,6 +337,60 @@ fn listen(
                 on_event(KeyEvent::TalkDown);
             }
         }
-        thread::sleep(Duration::from_millis(10));
+        // Device readiness wakes immediately for a key or a disconnect. The only
+        // timer is the existing one-second scan for newly attached keyboards.
+        let remaining = Duration::from_secs(1).saturating_sub(last_scan.elapsed());
+        let timeout = (remaining.as_millis() + 1).min(1000) as u16;
+        if let Err(error) =
+            wait_for_input(keyboards.values().map(|k| k.device.as_fd()), wake, timeout)
+            && error != nix::errno::Errno::EINTR
+        {
+            log::warn!("Talk Key wait: {error}");
+            thread::sleep(Duration::from_millis(100));
+        }
+    }
+}
+
+fn wait_for_input<'a>(
+    devices: impl Iterator<Item = BorrowedFd<'a>>,
+    wake: &'a UnixStream,
+    timeout: u16,
+) -> Result<i32, nix::errno::Errno> {
+    let mut fds: Vec<_> = devices
+        .map(|fd| PollFd::new(fd, PollFlags::POLLIN))
+        .collect();
+    fds.push(PollFd::new(wake.as_fd(), PollFlags::POLLIN));
+    poll(&mut fds, timeout)
+}
+
+#[cfg(test)]
+mod readiness_tests {
+    use super::*;
+    use std::io::Write;
+
+    #[test]
+    fn device_input_interrupts_the_wait() {
+        let (input, mut writer) = UnixStream::pair().unwrap();
+        let (wake, _shutdown) = UnixStream::pair().unwrap();
+        let started = Instant::now();
+        let waiter = thread::spawn(move || {
+            wait_for_input(std::iter::once(input.as_fd()), &wake, 1000).unwrap()
+        });
+        thread::sleep(Duration::from_millis(20));
+        writer.write_all(&[1]).unwrap();
+        assert_eq!(waiter.join().unwrap(), 1);
+        assert!(started.elapsed() < Duration::from_millis(900));
+    }
+
+    #[test]
+    fn shutdown_interrupts_the_wait_without_a_key() {
+        let (wake, shutdown) = UnixStream::pair().unwrap();
+        let started = Instant::now();
+        let waiter =
+            thread::spawn(move || wait_for_input(std::iter::empty(), &wake, 1000).unwrap());
+        thread::sleep(Duration::from_millis(20));
+        shutdown.shutdown(Shutdown::Both).unwrap();
+        assert_eq!(waiter.join().unwrap(), 1);
+        assert!(started.elapsed() < Duration::from_millis(900));
     }
 }

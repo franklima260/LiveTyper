@@ -1,0 +1,46 @@
+{
+  "normalization_changed_after_results": false,
+  "unresolved": [],
+  "reviews": [
+    {
+      "flag": "tts-30s: checked_word_p95_ms tail increased beyond 10% and 100 ms",
+      "disposition": "One candidate run reached 3052 ms versus the fresh baseline maximum 2731 ms. Earlier repeated warmed baseline values were 3484–3654 ms. Fresh median changed only 2638 to 2669 ms. This is within observed baseline variation, with unchanged final words.",
+      "evidence": [
+        "comparison.json",
+        "historical-latency.json"
+      ]
+    },
+    {
+      "flag": "tts-60s: changed output text; inspect paired word/number errors",
+      "disposition": "Baseline variants include a duplicated to and harbor/harbour spelling. Candidate variants omit the duplicate and use harbour, already present in the baseline. Remaining differences are commas; no new meaningful word or number error. WER conservatively counts the spelling difference.",
+      "evidence": [
+        "comparison.json",
+        "experiments.md",
+        "../../tests/fixtures/recast-boundary.toml"
+      ]
+    },
+    {
+      "flag": "tts-recast-number: checked_word_p95_ms tail increased beyond 10% and 100 ms",
+      "disposition": "One candidate p95 was 3554 ms versus a fresh baseline maximum 3106 ms. Earlier warmed baseline reached 3647.6 ms. Fresh per-clip median p95 changed only 2699 to 2710 ms. Final numbers and words were identical in all runs.",
+      "evidence": [
+        "comparison.json",
+        "historical-latency.json"
+      ]
+    },
+    {
+      "flag": "tts-recast-number: checked_revisions_before_release increased",
+      "disposition": "The conservative counter flags the checked time changing from 1145 to 11.45. The same transition occurs in baseline run 3 and candidate runs 1 and 3. In the meeting-time context it changes formatting, not the time value. The normalization and conservative flag remain unchanged; all final text is identical.",
+      "evidence": [
+        "baseline-engine-confirmation.json",
+        "candidate-engine.json"
+      ]
+    },
+    {
+      "flag": "noisy: changed output text; inspect paired word/number errors",
+      "disposition": "The changed text replaces the comma after before we go with a sentence-ending period. The normalized words are identical. The existing packed → have substitution remains in both builds.",
+      "evidence": [
+        "comparison.json"
+      ]
+    }
+  ]
+}

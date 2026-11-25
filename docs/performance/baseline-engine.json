@@ -1,0 +1,2552 @@
+[
+  {
+    "file": "target/performance/baseline/engine-2.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "tts-05s",
+        "wall_s": 5.546170761999974,
+        "cpu_s": 3.23,
+        "one_core_percent": 58.23837993107964,
+        "rss_start_kib": 17532,
+        "rss_end_kib": 223124,
+        "rss_peak_kib": 223124,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.62955572,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.79412626747484
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.93,
+            "voluntary_per_s": 207.35026910446314
+          }
+        ]
+      },
+      {
+        "name": "warm-short",
+        "wall_s": 5.5540400860001,
+        "cpu_s": 2.87,
+        "one_core_percent": 51.6740958934438,
+        "rss_start_kib": 223700,
+        "rss_end_kib": 224028,
+        "rss_peak_kib": 224076,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.593848152,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 198.05402607243266
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.51,
+            "voluntary_per_s": 190.31191414414667
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.71,
+            "voluntary_per_s": 20.52559906568848
+          }
+        ]
+      },
+      {
+        "name": "tts-15s",
+        "wall_s": 13.061741356000084,
+        "cpu_s": 8.47,
+        "one_core_percent": 64.84587138229617,
+        "rss_start_kib": 225296,
+        "rss_end_kib": 232888,
+        "rss_peak_kib": 232936,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1520024,
+        "gpu_reported_total_peak_kib": 1570432,
+        "gpu_engine_s": 3.920522944,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 197.5999929606923
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.22,
+            "voluntary_per_s": 179.99131478132026
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 2.12,
+            "voluntary_per_s": 16.154048242815215
+          }
+        ]
+      },
+      {
+        "name": "tts-30s",
+        "wall_s": 25.062602391999917,
+        "cpu_s": 17.22,
+        "one_core_percent": 68.70794872242274,
+        "rss_start_kib": 235204,
+        "rss_end_kib": 240036,
+        "rss_peak_kib": 240036,
+        "gpu_reported_total_start_kib": 1520024,
+        "gpu_reported_total_end_kib": 1520448,
+        "gpu_reported_total_peak_kib": 1588572,
+        "gpu_engine_s": 7.658351688,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.30592708036033
+          },
+          {
+            "name": "engine",
+            "cpu_s": 2.37,
+            "voluntary_per_s": 183.30099676585954
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.94,
+            "voluntary_per_s": 12.408926859856837
+          }
+        ]
+      },
+      {
+        "name": "tts-60s",
+        "wall_s": 47.104119228999934,
+        "cpu_s": 34.19,
+        "one_core_percent": 72.5838855701408,
+        "rss_start_kib": 248244,
+        "rss_end_kib": 252876,
+        "rss_peak_kib": 252928,
+        "gpu_reported_total_start_kib": 1520448,
+        "gpu_reported_total_end_kib": 1520852,
+        "gpu_reported_total_peak_kib": 1590104,
+        "gpu_engine_s": 13.904921836,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.13,
+            "voluntary_per_s": 197.3500439485314
+          },
+          {
+            "name": "engine",
+            "cpu_s": 4.65,
+            "voluntary_per_s": 183.52959659370202
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 7.3,
+            "voluntary_per_s": 7.472807171889313
+          }
+        ]
+      },
+      {
+        "name": "tts-recast-number",
+        "wall_s": 20.048687987999983,
+        "cpu_s": 12.31,
+        "one_core_percent": 61.40052659489775,
+        "rss_start_kib": 252876,
+        "rss_end_kib": 252876,
+        "rss_peak_kib": 252928,
+        "gpu_reported_total_start_kib": 1520852,
+        "gpu_reported_total_end_kib": 1520660,
+        "gpu_reported_total_peak_kib": 1581460,
+        "gpu_engine_s": 6.139031652,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.6687952035579
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.78,
+            "voluntary_per_s": 185.84757278033226
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 2.94,
+            "voluntary_per_s": 8.03045067569337
+          }
+        ]
+      },
+      {
+        "name": "quiet",
+        "wall_s": 13.025807701999952,
+        "cpu_s": 8.15,
+        "one_core_percent": 62.568097015194446,
+        "rss_start_kib": 252876,
+        "rss_end_kib": 252876,
+        "rss_peak_kib": 252928,
+        "gpu_reported_total_start_kib": 1520660,
+        "gpu_reported_total_end_kib": 1520276,
+        "gpu_reported_total_peak_kib": 1571088,
+        "gpu_engine_s": 3.884378004,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 197.223854272435
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.21,
+            "voluntary_per_s": 178.79889318820597
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.94,
+            "voluntary_per_s": 10.440811281063121
+          }
+        ]
+      },
+      {
+        "name": "noisy",
+        "wall_s": 25.597387663000063,
+        "cpu_s": 18.43,
+        "one_core_percent": 71.99953465032598,
+        "rss_start_kib": 252876,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253704,
+        "gpu_reported_total_start_kib": 1520276,
+        "gpu_reported_total_end_kib": 1520468,
+        "gpu_reported_total_peak_kib": 1584892,
+        "gpu_engine_s": 7.519319184,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.07,
+            "voluntary_per_s": 197.52015582856657
+          },
+          {
+            "name": "engine",
+            "cpu_s": 2.39,
+            "voluntary_per_s": 182.87022338479431
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 4.07,
+            "voluntary_per_s": 6.914768113460499
+          }
+        ]
+      },
+      {
+        "name": "pauses",
+        "wall_s": 10.95991297699993,
+        "cpu_s": 6.21,
+        "one_core_percent": 56.661033833316715,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253704,
+        "gpu_reported_total_start_kib": 1520468,
+        "gpu_reported_total_end_kib": 1520660,
+        "gpu_reported_total_peak_kib": 1564792,
+        "gpu_engine_s": 3.329821196,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.17309841191212
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.01,
+            "voluntary_per_s": 182.75692555254972
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.48,
+            "voluntary_per_s": 9.762851240201108
+          }
+        ]
+      },
+      {
+        "name": "silence",
+        "wall_s": 2.3101553369999692,
+        "cpu_s": 0.52,
+        "one_core_percent": 22.509308862116875,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253688,
+        "gpu_reported_total_start_kib": 1520660,
+        "gpu_reported_total_end_kib": 1520852,
+        "gpu_reported_total_peak_kib": 1529844,
+        "gpu_engine_s": 0.548274324,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 196.09070989497968
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.2,
+            "voluntary_per_s": 184.83605546392124
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.12,
+            "voluntary_per_s": 38.09267653589009
+          }
+        ]
+      },
+      {
+        "name": "ami-827",
+        "wall_s": 5.41683577799995,
+        "cpu_s": 2.38,
+        "one_core_percent": 43.93708979818406,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253704,
+        "gpu_reported_total_start_kib": 1520852,
+        "gpu_reported_total_end_kib": 1520084,
+        "gpu_reported_total_peak_kib": 1542572,
+        "gpu_engine_s": 1.558414988,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 197.53229447082748
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.44,
+            "voluntary_per_s": 196.42463674482286
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.63,
+            "voluntary_per_s": 20.122448689084298
+          }
+        ]
+      },
+      {
+        "name": "ami-2852",
+        "wall_s": 0.6914629569999988,
+        "cpu_s": 0.54,
+        "one_core_percent": 78.09528978137305,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253704,
+        "gpu_reported_total_start_kib": 1520084,
+        "gpu_reported_total_end_kib": 1521044,
+        "gpu_reported_total_peak_kib": 1522916,
+        "gpu_engine_s": 0.155535172,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 196.68443352345804
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.09,
+            "voluntary_per_s": 161.9754158428478
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.1,
+            "voluntary_per_s": 114.25051653200872
+          }
+        ]
+      },
+      {
+        "name": "ami-4533",
+        "wall_s": 1.479800812999997,
+        "cpu_s": 0.39,
+        "one_core_percent": 26.354898346714233,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253688,
+        "gpu_reported_total_start_kib": 1521044,
+        "gpu_reported_total_end_kib": 1520276,
+        "gpu_reported_total_peak_kib": 1526312,
+        "gpu_engine_s": 0.336135592,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 197.32385428821937
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.18,
+            "voluntary_per_s": 204.08152053096663
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 51.358263444879015
+          }
+        ]
+      },
+      {
+        "name": "ami-6016",
+        "wall_s": 1.4693331910000325,
+        "cpu_s": 0.32,
+        "one_core_percent": 21.778586501691088,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 253652,
+        "rss_peak_kib": 253688,
+        "gpu_reported_total_start_kib": 1520276,
+        "gpu_reported_total_end_kib": 1520276,
+        "gpu_reported_total_peak_kib": 1526412,
+        "gpu_engine_s": 0.335476492,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 198.04902099975334
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.15,
+            "voluntary_per_s": 206.89657176606534
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 53.76588542604987
+          }
+        ]
+      },
+      {
+        "name": "unload",
+        "wall_s": 2.896509401000003,
+        "cpu_s": 0.01,
+        "one_core_percent": 0.34524313977878196,
+        "rss_start_kib": 253652,
+        "rss_end_kib": 150472,
+        "rss_peak_kib": 253652,
+        "gpu_reported_total_start_kib": 795988,
+        "gpu_reported_total_end_kib": 36572,
+        "gpu_reported_total_peak_kib": 795988,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.34524313977878196
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "name": "tts-05s",
+        "audio_ms": 4990,
+        "load_ms": 485,
+        "first_live_ms": 733,
+        "release_to_final_ms": 538,
+        "recasts": 7,
+        "recast_total_ms": 1788,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1219,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "warm-short",
+        "audio_ms": 4990,
+        "load_ms": -1,
+        "first_live_ms": 1216,
+        "release_to_final_ms": 549,
+        "recasts": 7,
+        "recast_total_ms": 1762,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 13,
+        "first_visible_ms": 1216,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-15s",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1213,
+        "release_to_final_ms": 1255,
+        "recasts": 12,
+        "recast_total_ms": 4658,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 29,
+        "first_visible_ms": 1213,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-30s",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1221,
+        "release_to_final_ms": 855,
+        "recasts": 18,
+        "recast_total_ms": 8519,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 59,
+        "first_visible_ms": 1221,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-60s",
+        "audio_ms": 46172,
+        "load_ms": -1,
+        "first_live_ms": 1215,
+        "release_to_final_ms": 919,
+        "recasts": 27,
+        "recast_total_ms": 15875,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbour. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference_words": 191,
+        "word_errors": 2,
+        "wer": 0.010471204188481676,
+        "draft_events": 106,
+        "first_visible_ms": 1215,
+        "checked_revisions_including_final": 4,
+        "checked_revisions_before_release": 4
+      },
+      {
+        "name": "tts-recast-number",
+        "audio_ms": 19229,
+        "load_ms": -1,
+        "first_live_ms": 1224,
+        "release_to_final_ms": 803,
+        "recasts": 16,
+        "recast_total_ms": 6597,
+        "selection": "recast",
+        "text": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at nine thirty and ends at eleven forty five. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference_words": 56,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 49,
+        "first_visible_ms": 1224,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "quiet",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1228,
+        "release_to_final_ms": 1221,
+        "recasts": 12,
+        "recast_total_ms": 4644,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 30,
+        "first_visible_ms": 1228,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "noisy",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1210,
+        "release_to_final_ms": 1392,
+        "recasts": 18,
+        "recast_total_ms": 8847,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have a map, an extra shirt, and a small bag of maples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 2,
+        "wer": 0.020833333333333332,
+        "draft_events": 57,
+        "first_visible_ms": 1211,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "pauses",
+        "audio_ms": 10283,
+        "load_ms": -1,
+        "first_live_ms": 1227,
+        "release_to_final_ms": 657,
+        "recasts": 11,
+        "recast_total_ms": 3678,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. Leave the final copy on the table.",
+        "reference_words": 23,
+        "word_errors": 1,
+        "wer": 0.043478260869565216,
+        "draft_events": 20,
+        "first_visible_ms": 1227,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "silence",
+        "audio_ms": 1999,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 305,
+        "recasts": 2,
+        "recast_total_ms": 460,
+        "selection": "empty",
+        "text": "",
+        "reference": "",
+        "reference_words": 0,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 0,
+        "first_visible_ms": null,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-827",
+        "audio_ms": 5009,
+        "load_ms": -1,
+        "first_live_ms": 631,
+        "release_to_final_ms": 391,
+        "recasts": 7,
+        "recast_total_ms": 1528,
+        "selection": "recast",
+        "text": "I mean if you already started on on your stuff. We can",
+        "reference": "I MEAN IF YOU ALREADY STARTED ON ON DOING YOUR STUFF I GUESS WE CAN",
+        "reference_words": 15,
+        "word_errors": 3,
+        "wer": 0.2,
+        "draft_events": 12,
+        "first_visible_ms": 631,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1
+      },
+      {
+        "name": "ami-2852",
+        "audio_ms": 389,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 290,
+        "recasts": 1,
+        "recast_total_ms": 277,
+        "selection": "recast",
+        "text": "Yeah.",
+        "reference": "I CAN'T",
+        "reference_words": 2,
+        "word_errors": 2,
+        "wer": 1.0,
+        "draft_events": 1,
+        "first_visible_ms": 691,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-4533",
+        "audio_ms": 1149,
+        "load_ms": -1,
+        "first_live_ms": 1221,
+        "release_to_final_ms": 317,
+        "recasts": 1,
+        "recast_total_ms": 249,
+        "selection": "recast",
+        "text": "If not, it can't.",
+        "reference": "IF NOT IT CAN'T",
+        "reference_words": 4,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 2,
+        "first_visible_ms": 1221,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-6016",
+        "audio_ms": 1169,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 289,
+        "recasts": 1,
+        "recast_total_ms": 245,
+        "selection": "recast",
+        "text": "You can't",
+        "reference": "YOU CAN'T",
+        "reference_words": 2,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 1,
+        "first_visible_ms": 1470,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      }
+    ]
+  },
+  {
+    "file": "target/performance/baseline/engine-3.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "tts-05s",
+        "wall_s": 5.5343816529999685,
+        "cpu_s": 3.19,
+        "one_core_percent": 57.63968226280216,
+        "rss_start_kib": 17780,
+        "rss_end_kib": 223396,
+        "rss_peak_kib": 223396,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.648457408,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.4927044302281
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.92,
+            "voluntary_per_s": 209.41815593287683
+          }
+        ]
+      },
+      {
+        "name": "warm-short",
+        "wall_s": 5.604996235000044,
+        "cpu_s": 3.1,
+        "one_core_percent": 55.30779807918953,
+        "rss_start_kib": 223936,
+        "rss_end_kib": 224264,
+        "rss_peak_kib": 224312,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.625671996,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.02,
+            "voluntary_per_s": 198.0375995738722
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.5,
+            "voluntary_per_s": 188.93857472858616
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.73,
+            "voluntary_per_s": 19.625347705518866
+          }
+        ]
+      },
+      {
+        "name": "tts-15s",
+        "wall_s": 12.491678858,
+        "cpu_s": 7.81,
+        "one_core_percent": 62.52162010231531,
+        "rss_start_kib": 225532,
+        "rss_end_kib": 231596,
+        "rss_peak_kib": 231644,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1520024,
+        "gpu_reported_total_peak_kib": 1570836,
+        "gpu_engine_s": 3.821110384,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.41141507337971
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.17,
+            "voluntary_per_s": 185.40342145577753
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.93,
+            "voluntary_per_s": 16.330871319938954
+          }
+        ]
+      },
+      {
+        "name": "tts-30s",
+        "wall_s": 24.989199912999993,
+        "cpu_s": 17.3,
+        "one_core_percent": 69.22990756098645,
+        "rss_start_kib": 233912,
+        "rss_end_kib": 237408,
+        "rss_peak_kib": 237408,
+        "gpu_reported_total_start_kib": 1520024,
+        "gpu_reported_total_end_kib": 1520472,
+        "gpu_reported_total_peak_kib": 1590380,
+        "gpu_engine_s": 7.34018324,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.07,
+            "voluntary_per_s": 197.3652624802226
+          },
+          {
+            "name": "engine",
+            "cpu_s": 2.35,
+            "voluntary_per_s": 185.1199724723256
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.8,
+            "voluntary_per_s": 9.163958862119015
+          }
+        ]
+      },
+      {
+        "name": "tts-60s",
+        "wall_s": 46.949039358000164,
+        "cpu_s": 33.4,
+        "one_core_percent": 71.1409657294907,
+        "rss_start_kib": 245664,
+        "rss_end_kib": 249416,
+        "rss_peak_kib": 249468,
+        "gpu_reported_total_start_kib": 1520472,
+        "gpu_reported_total_end_kib": 1520856,
+        "gpu_reported_total_peak_kib": 1589372,
+        "gpu_engine_s": 13.762909108,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.13,
+            "voluntary_per_s": 197.51202850585847
+          },
+          {
+            "name": "engine",
+            "cpu_s": 4.59,
+            "voluntary_per_s": 185.3499053227629
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 7.02,
+            "voluntary_per_s": 7.795686663770539
+          }
+        ]
+      },
+      {
+        "name": "tts-recast-number",
+        "wall_s": 19.89461858599998,
+        "cpu_s": 12.28,
+        "one_core_percent": 61.725234625214405,
+        "rss_start_kib": 249416,
+        "rss_end_kib": 250352,
+        "rss_peak_kib": 250404,
+        "gpu_reported_total_start_kib": 1520856,
+        "gpu_reported_total_end_kib": 1520676,
+        "gpu_reported_total_peak_kib": 1591240,
+        "gpu_engine_s": 5.930362204,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 197.69165128743344
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.78,
+            "voluntary_per_s": 184.5725256871232
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 2.85,
+            "voluntary_per_s": 14.727600769696924
+          }
+        ]
+      },
+      {
+        "name": "quiet",
+        "wall_s": 12.669391860999895,
+        "cpu_s": 8.54,
+        "one_core_percent": 67.40655031981942,
+        "rss_start_kib": 250352,
+        "rss_end_kib": 252624,
+        "rss_peak_kib": 252676,
+        "gpu_reported_total_start_kib": 1520676,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1571104,
+        "gpu_engine_s": 3.871844496,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.79954929914223
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.17,
+            "voluntary_per_s": 183.6710100634892
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.95,
+            "voluntary_per_s": 10.971323763998711
+          }
+        ]
+      },
+      {
+        "name": "noisy",
+        "wall_s": 25.40365143500003,
+        "cpu_s": 17.95,
+        "one_core_percent": 70.6591335734881,
+        "rss_start_kib": 252624,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254580,
+        "gpu_reported_total_start_kib": 1520292,
+        "gpu_reported_total_end_kib": 1520484,
+        "gpu_reported_total_peak_kib": 1589956,
+        "gpu_engine_s": 7.522195408,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.07,
+            "voluntary_per_s": 197.57002306704
+          },
+          {
+            "name": "engine",
+            "cpu_s": 2.42,
+            "voluntary_per_s": 182.8477300550709
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.89,
+            "voluntary_per_s": 6.61322252944067
+          }
+        ]
+      },
+      {
+        "name": "pauses",
+        "wall_s": 10.865115612999944,
+        "cpu_s": 5.39,
+        "one_core_percent": 49.608307835684215,
+        "rss_start_kib": 254528,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254580,
+        "gpu_reported_total_start_kib": 1520484,
+        "gpu_reported_total_end_kib": 1520676,
+        "gpu_reported_total_peak_kib": 1564808,
+        "gpu_engine_s": 3.297663044,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 197.14470386648532
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.89,
+            "voluntary_per_s": 186.6524087027228
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.38,
+            "voluntary_per_s": 18.49957305189708
+          }
+        ]
+      },
+      {
+        "name": "silence",
+        "wall_s": 2.317483958000139,
+        "cpu_s": 0.58,
+        "one_core_percent": 25.027141957026014,
+        "rss_start_kib": 254528,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254564,
+        "gpu_reported_total_start_kib": 1520676,
+        "gpu_reported_total_end_kib": 1520868,
+        "gpu_reported_total_peak_kib": 1529860,
+        "gpu_engine_s": 0.570015576,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 195.90211118085884
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.24,
+            "voluntary_per_s": 183.82004264988075
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.14,
+            "voluntary_per_s": 37.97221538307396
+          }
+        ]
+      },
+      {
+        "name": "ami-827",
+        "wall_s": 5.415539354999964,
+        "cpu_s": 2.37,
+        "one_core_percent": 43.762954059448724,
+        "rss_start_kib": 254528,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254580,
+        "gpu_reported_total_start_kib": 1520868,
+        "gpu_reported_total_end_kib": 1520100,
+        "gpu_reported_total_peak_kib": 1542588,
+        "gpu_engine_s": 1.558562824,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.57958161860816
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.44,
+            "voluntary_per_s": 194.99442821425254
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.61,
+            "voluntary_per_s": 19.942611976457645
+          }
+        ]
+      },
+      {
+        "name": "ami-2852",
+        "wall_s": 0.6229838790000031,
+        "cpu_s": 0.2,
+        "one_core_percent": 32.10355945663227,
+        "rss_start_kib": 254528,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254564,
+        "gpu_reported_total_start_kib": 1520100,
+        "gpu_reported_total_end_kib": 1521060,
+        "gpu_reported_total_peak_kib": 1521972,
+        "gpu_engine_s": 0.14483924,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 199.04206863112006
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.08,
+            "voluntary_per_s": 178.1747549843091
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.07,
+            "voluntary_per_s": 121.99352593520261
+          }
+        ]
+      },
+      {
+        "name": "ami-4533",
+        "wall_s": 1.5184250590000374,
+        "cpu_s": 0.5,
+        "one_core_percent": 32.9288559245246,
+        "rss_start_kib": 254528,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254580,
+        "gpu_reported_total_start_kib": 1521060,
+        "gpu_reported_total_end_kib": 1520292,
+        "gpu_reported_total_peak_kib": 1526328,
+        "gpu_engine_s": 0.332473804,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.57313554714761
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.15,
+            "voluntary_per_s": 200.20744402110958
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.08,
+            "voluntary_per_s": 50.71043812376789
+          }
+        ]
+      },
+      {
+        "name": "ami-6016",
+        "wall_s": 1.4862385630001427,
+        "cpu_s": 0.35,
+        "one_core_percent": 23.549382226597924,
+        "rss_start_kib": 254528,
+        "rss_end_kib": 254528,
+        "rss_peak_kib": 254564,
+        "gpu_reported_total_start_kib": 1520292,
+        "gpu_reported_total_end_kib": 795988,
+        "gpu_reported_total_peak_kib": 1526428,
+        "gpu_engine_s": 0.351829088,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 197.14197121123405
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.16,
+            "voluntary_per_s": 201.85184765655364
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.08,
+            "voluntary_per_s": 51.808640898515435
+          }
+        ]
+      },
+      {
+        "name": "unload",
+        "wall_s": 2.9947355449999122,
+        "cpu_s": 0.01,
+        "one_core_percent": 0.33391930104467016,
+        "rss_start_kib": 183708,
+        "rss_end_kib": 151812,
+        "rss_peak_kib": 254528,
+        "gpu_reported_total_start_kib": 750844,
+        "gpu_reported_total_end_kib": 36572,
+        "gpu_reported_total_peak_kib": 795988,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.0017579031340105
+          }
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "name": "tts-05s",
+        "audio_ms": 4990,
+        "load_ms": 492,
+        "first_live_ms": 727,
+        "release_to_final_ms": 527,
+        "recasts": 7,
+        "recast_total_ms": 1754,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1219,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "warm-short",
+        "audio_ms": 4990,
+        "load_ms": -1,
+        "first_live_ms": 1218,
+        "release_to_final_ms": 601,
+        "recasts": 7,
+        "recast_total_ms": 1756,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1218,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-15s",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1220,
+        "release_to_final_ms": 687,
+        "recasts": 11,
+        "recast_total_ms": 4094,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 29,
+        "first_visible_ms": 1220,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-30s",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1217,
+        "release_to_final_ms": 783,
+        "recasts": 18,
+        "recast_total_ms": 8303,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 59,
+        "first_visible_ms": 1218,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-60s",
+        "audio_ms": 46172,
+        "load_ms": -1,
+        "first_live_ms": 1216,
+        "release_to_final_ms": 762,
+        "recasts": 27,
+        "recast_total_ms": 15516,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbour. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference_words": 191,
+        "word_errors": 2,
+        "wer": 0.010471204188481676,
+        "draft_events": 106,
+        "first_visible_ms": 1216,
+        "checked_revisions_including_final": 3,
+        "checked_revisions_before_release": 3
+      },
+      {
+        "name": "tts-recast-number",
+        "audio_ms": 19229,
+        "load_ms": -1,
+        "first_live_ms": 1219,
+        "release_to_final_ms": 651,
+        "recasts": 15,
+        "recast_total_ms": 6550,
+        "selection": "recast",
+        "text": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at nine thirty and ends at eleven forty five. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference_words": 56,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 47,
+        "first_visible_ms": 1219,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "quiet",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1213,
+        "release_to_final_ms": 864,
+        "recasts": 12,
+        "recast_total_ms": 4470,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 30,
+        "first_visible_ms": 1213,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "noisy",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1219,
+        "release_to_final_ms": 1200,
+        "recasts": 18,
+        "recast_total_ms": 8735,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have to map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 2,
+        "wer": 0.020833333333333332,
+        "draft_events": 58,
+        "first_visible_ms": 1219,
+        "checked_revisions_including_final": 2,
+        "checked_revisions_before_release": 1
+      },
+      {
+        "name": "pauses",
+        "audio_ms": 10283,
+        "load_ms": -1,
+        "first_live_ms": 1222,
+        "release_to_final_ms": 561,
+        "recasts": 11,
+        "recast_total_ms": 3406,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. Leave the final copy on the table.",
+        "reference_words": 23,
+        "word_errors": 1,
+        "wer": 0.043478260869565216,
+        "draft_events": 20,
+        "first_visible_ms": 1222,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "silence",
+        "audio_ms": 1999,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 315,
+        "recasts": 2,
+        "recast_total_ms": 479,
+        "selection": "empty",
+        "text": "",
+        "reference": "",
+        "reference_words": 0,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 0,
+        "first_visible_ms": null,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-827",
+        "audio_ms": 5009,
+        "load_ms": -1,
+        "first_live_ms": 636,
+        "release_to_final_ms": 392,
+        "recasts": 7,
+        "recast_total_ms": 1508,
+        "selection": "recast",
+        "text": "I mean if you already started on on your stuff. We can",
+        "reference": "I MEAN IF YOU ALREADY STARTED ON ON DOING YOUR STUFF I GUESS WE CAN",
+        "reference_words": 15,
+        "word_errors": 3,
+        "wer": 0.2,
+        "draft_events": 13,
+        "first_visible_ms": 636,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 1
+      },
+      {
+        "name": "ami-2852",
+        "audio_ms": 389,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 222,
+        "recasts": 1,
+        "recast_total_ms": 204,
+        "selection": "recast",
+        "text": "Yeah.",
+        "reference": "I CAN'T",
+        "reference_words": 2,
+        "word_errors": 2,
+        "wer": 1.0,
+        "draft_events": 1,
+        "first_visible_ms": 623,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-4533",
+        "audio_ms": 1149,
+        "load_ms": -1,
+        "first_live_ms": 1226,
+        "release_to_final_ms": 355,
+        "recasts": 1,
+        "recast_total_ms": 287,
+        "selection": "recast",
+        "text": "If not, it can't.",
+        "reference": "IF NOT IT CAN'T",
+        "reference_words": 4,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 2,
+        "first_visible_ms": 1226,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-6016",
+        "audio_ms": 1169,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 304,
+        "recasts": 1,
+        "recast_total_ms": 254,
+        "selection": "recast",
+        "text": "You can't",
+        "reference": "YOU CAN'T",
+        "reference_words": 2,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 1,
+        "first_visible_ms": 1484,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      }
+    ]
+  },
+  {
+    "file": "target/performance/baseline/engine-4.json",
+    "binary_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+    "exit_code": 0,
+    "stages": [
+      {
+        "name": "tts-05s",
+        "wall_s": 5.660107356999788,
+        "cpu_s": 3.4,
+        "one_core_percent": 60.06953199916359,
+        "rss_start_kib": 17616,
+        "rss_end_kib": 222688,
+        "rss_peak_kib": 222688,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.684725796,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.69943031489427
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.01,
+            "voluntary_per_s": 201.232932197198
+          }
+        ]
+      },
+      {
+        "name": "warm-short",
+        "wall_s": 5.5565193649999856,
+        "cpu_s": 2.85,
+        "one_core_percent": 51.2911017273132,
+        "rss_start_kib": 223184,
+        "rss_end_kib": 223812,
+        "rss_peak_kib": 223860,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1519448,
+        "gpu_reported_total_peak_kib": 1541836,
+        "gpu_engine_s": 1.63068724,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.7856870116393
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.5,
+            "voluntary_per_s": 190.94687344799755
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.71,
+            "voluntary_per_s": 20.156503134944135
+          }
+        ]
+      },
+      {
+        "name": "tts-15s",
+        "wall_s": 12.46420457399995,
+        "cpu_s": 7.82,
+        "one_core_percent": 62.73966343839015,
+        "rss_start_kib": 225080,
+        "rss_end_kib": 232072,
+        "rss_peak_kib": 232120,
+        "gpu_reported_total_start_kib": 1519448,
+        "gpu_reported_total_end_kib": 1520024,
+        "gpu_reported_total_peak_kib": 1570836,
+        "gpu_engine_s": 3.514982016,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.04,
+            "voluntary_per_s": 197.60587090633626
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.13,
+            "voluntary_per_s": 185.97255735318205
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.86,
+            "voluntary_per_s": 16.04594972848853
+          }
+        ]
+      },
+      {
+        "name": "tts-30s",
+        "wall_s": 24.977676582999948,
+        "cpu_s": 16.91,
+        "one_core_percent": 67.70045221703732,
+        "rss_start_kib": 234392,
+        "rss_end_kib": 239352,
+        "rss_peak_kib": 239352,
+        "gpu_reported_total_start_kib": 1520024,
+        "gpu_reported_total_end_kib": 1520460,
+        "gpu_reported_total_peak_kib": 1589196,
+        "gpu_engine_s": 7.573580924,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.07,
+            "voluntary_per_s": 197.2561372402974
+          },
+          {
+            "name": "engine",
+            "cpu_s": 2.29,
+            "voluntary_per_s": 185.64576991744653
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.9,
+            "voluntary_per_s": 9.528508354615543
+          }
+        ]
+      },
+      {
+        "name": "tts-60s",
+        "wall_s": 47.66119281900001,
+        "cpu_s": 33.4,
+        "one_core_percent": 70.07797754210881,
+        "rss_start_kib": 247608,
+        "rss_end_kib": 252336,
+        "rss_peak_kib": 252388,
+        "gpu_reported_total_start_kib": 1520460,
+        "gpu_reported_total_end_kib": 1520864,
+        "gpu_reported_total_peak_kib": 1590960,
+        "gpu_engine_s": 13.915310136,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.13,
+            "voluntary_per_s": 197.22544577719245
+          },
+          {
+            "name": "engine",
+            "cpu_s": 4.69,
+            "voluntary_per_s": 181.32152153260608
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 7.18,
+            "voluntary_per_s": 6.3783548421560115
+          }
+        ]
+      },
+      {
+        "name": "tts-recast-number",
+        "wall_s": 20.4328955389999,
+        "cpu_s": 13.51,
+        "one_core_percent": 66.11887176838792,
+        "rss_start_kib": 252336,
+        "rss_end_kib": 252796,
+        "rss_peak_kib": 252848,
+        "gpu_reported_total_start_kib": 1520864,
+        "gpu_reported_total_end_kib": 1520672,
+        "gpu_reported_total_peak_kib": 1578332,
+        "gpu_engine_s": 6.128433948,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 197.91614909797244
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.82,
+            "voluntary_per_s": 184.75110357192034
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.07,
+            "voluntary_per_s": 4.111017933785777
+          }
+        ]
+      },
+      {
+        "name": "quiet",
+        "wall_s": 12.385489548999885,
+        "cpu_s": 7.29,
+        "one_core_percent": 58.85919947822054,
+        "rss_start_kib": 252796,
+        "rss_end_kib": 252796,
+        "rss_peak_kib": 252848,
+        "gpu_reported_total_start_kib": 1520672,
+        "gpu_reported_total_end_kib": 1520288,
+        "gpu_reported_total_peak_kib": 1571100,
+        "gpu_engine_s": 3.556639476,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.89286408932585
+          },
+          {
+            "name": "engine",
+            "cpu_s": 1.19,
+            "voluntary_per_s": 186.2663555504181
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.63,
+            "voluntary_per_s": 16.22866816889208
+          }
+        ]
+      },
+      {
+        "name": "noisy",
+        "wall_s": 25.48602938099998,
+        "cpu_s": 17.51,
+        "one_core_percent": 68.7043075178036,
+        "rss_start_kib": 252796,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253164,
+        "gpu_reported_total_start_kib": 1520288,
+        "gpu_reported_total_end_kib": 1520480,
+        "gpu_reported_total_peak_kib": 1589444,
+        "gpu_engine_s": 7.642110268,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.08,
+            "voluntary_per_s": 197.8338769301917
+          },
+          {
+            "name": "engine",
+            "cpu_s": 2.34,
+            "voluntary_per_s": 182.29595244301282
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 3.89,
+            "voluntary_per_s": 9.29921238247827
+          }
+        ]
+      },
+      {
+        "name": "pauses",
+        "wall_s": 11.470183149999912,
+        "cpu_s": 5.89,
+        "one_core_percent": 51.350531399318115,
+        "rss_start_kib": 253112,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253164,
+        "gpu_reported_total_start_kib": 1520480,
+        "gpu_reported_total_end_kib": 1520672,
+        "gpu_reported_total_peak_kib": 1564804,
+        "gpu_engine_s": 3.590839044,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.03,
+            "voluntary_per_s": 197.0325992571459
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.95,
+            "voluntary_per_s": 180.8166419731507
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 1.6,
+            "voluntary_per_s": 11.682463849759978
+          }
+        ]
+      },
+      {
+        "name": "silence",
+        "wall_s": 2.2865397929999745,
+        "cpu_s": 0.48,
+        "one_core_percent": 20.992418389982745,
+        "rss_start_kib": 253112,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253148,
+        "gpu_reported_total_start_kib": 1520672,
+        "gpu_reported_total_end_kib": 1520864,
+        "gpu_reported_total_peak_kib": 1527836,
+        "gpu_engine_s": 0.540569536,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 196.3665803562969
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.17,
+            "voluntary_per_s": 186.74505526088817
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.12,
+            "voluntary_per_s": 37.174074232261106
+          }
+        ]
+      },
+      {
+        "name": "ami-827",
+        "wall_s": 5.390838104000068,
+        "cpu_s": 2.69,
+        "one_core_percent": 49.899476632473664,
+        "rss_start_kib": 253112,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253156,
+        "gpu_reported_total_start_kib": 1520864,
+        "gpu_reported_total_end_kib": 1520096,
+        "gpu_reported_total_peak_kib": 1542584,
+        "gpu_engine_s": 1.391762112,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.74290739857594
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.45,
+            "voluntary_per_s": 197.1864076591803
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.56,
+            "voluntary_per_s": 19.291990965714724
+          }
+        ]
+      },
+      {
+        "name": "ami-2852",
+        "wall_s": 0.6207879670000693,
+        "cpu_s": 0.17,
+        "one_core_percent": 27.38455141479587,
+        "rss_start_kib": 253112,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253148,
+        "gpu_reported_total_start_kib": 1520096,
+        "gpu_reported_total_end_kib": 1521056,
+        "gpu_reported_total_peak_kib": 1521968,
+        "gpu_engine_s": 0.147571476,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 198.13528376587598
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 173.97244428223257
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 128.8684772460982
+          }
+        ]
+      },
+      {
+        "name": "ami-4533",
+        "wall_s": 1.4567256930001804,
+        "cpu_s": 0.36,
+        "one_core_percent": 24.712957403707673,
+        "rss_start_kib": 253112,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253148,
+        "gpu_reported_total_start_kib": 1521056,
+        "gpu_reported_total_end_kib": 1520288,
+        "gpu_reported_total_peak_kib": 1526324,
+        "gpu_engine_s": 0.330954052,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 198.39013026865328
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.15,
+            "voluntary_per_s": 207.3142537755477
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.07,
+            "voluntary_per_s": 53.54474104136663
+          }
+        ]
+      },
+      {
+        "name": "ami-6016",
+        "wall_s": 1.4579040849998819,
+        "cpu_s": 0.31,
+        "one_core_percent": 21.26340156321224,
+        "rss_start_kib": 253112,
+        "rss_end_kib": 253112,
+        "rss_peak_kib": 253148,
+        "gpu_reported_total_start_kib": 1520288,
+        "gpu_reported_total_end_kib": 1520288,
+        "gpu_reported_total_peak_kib": 1526424,
+        "gpu_engine_s": 0.331064864,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 197.5438596840363
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.15,
+            "voluntary_per_s": 211.94809945266394
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "recast",
+            "cpu_s": 0.06,
+            "voluntary_per_s": 52.81554581830137
+          }
+        ]
+      },
+      {
+        "name": "unload",
+        "wall_s": 2.9524103869998726,
+        "cpu_s": 0.0,
+        "one_core_percent": 0.0,
+        "rss_start_kib": 228876,
+        "rss_end_kib": 149932,
+        "rss_peak_kib": 228876,
+        "gpu_reported_total_start_kib": 795988,
+        "gpu_reported_total_end_kib": 36572,
+        "gpu_reported_total_peak_kib": 795988,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "performance",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 0.33870630058857165
+          },
+          {
+            "name": "perform:disk$0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "perfor:traceq0",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "name": "tts-05s",
+        "audio_ms": 4990,
+        "load_ms": 527,
+        "first_live_ms": 707,
+        "release_to_final_ms": 655,
+        "recasts": 7,
+        "recast_total_ms": 1832,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 14,
+        "first_visible_ms": 1234,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "warm-short",
+        "audio_ms": 4990,
+        "load_ms": -1,
+        "first_live_ms": 1223,
+        "release_to_final_ms": 553,
+        "recasts": 7,
+        "recast_total_ms": 1764,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+        "reference_words": 16,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 13,
+        "first_visible_ms": 1223,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-15s",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1211,
+        "release_to_final_ms": 657,
+        "recasts": 11,
+        "recast_total_ms": 4141,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 29,
+        "first_visible_ms": 1211,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-30s",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1220,
+        "release_to_final_ms": 775,
+        "recasts": 18,
+        "recast_total_ms": 8410,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 59,
+        "first_visible_ms": 1220,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "tts-60s",
+        "audio_ms": 46172,
+        "load_ms": -1,
+        "first_live_ms": 1209,
+        "release_to_final_ms": 1474,
+        "recasts": 27,
+        "recast_total_ms": 16040,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbour. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner. The next day we plan to visit the market on the square. A friend told me the baker sells fresh bread and the shop on the corner has good cheese. If we get there early we can watch the boats come into the harbor. In the afternoon we will take the bus back to the station. I want to leave enough time to pick up our bags and find the right platform. Once we get home I will send you the pictures and write down the names of the places we saw along the way.",
+        "reference_words": 191,
+        "word_errors": 1,
+        "wer": 0.005235602094240838,
+        "draft_events": 106,
+        "first_visible_ms": 1209,
+        "checked_revisions_including_final": 2,
+        "checked_revisions_before_release": 2
+      },
+      {
+        "name": "tts-recast-number",
+        "audio_ms": 19229,
+        "load_ms": -1,
+        "first_live_ms": 1215,
+        "release_to_final_ms": 1191,
+        "recasts": 16,
+        "recast_total_ms": 7078,
+        "selection": "recast",
+        "text": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at 9.30 and ends at 11.45. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference": "First we will review the orders from the warehouse and confirm the delivery address with the customer. Please bring the printed report and put it beside the laptop. The meeting starts at nine thirty and ends at eleven forty five. Then we can drive to the station and pick up the boxes before we head home.",
+        "reference_words": 56,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 49,
+        "first_visible_ms": 1215,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "quiet",
+        "audio_ms": 11788,
+        "load_ms": -1,
+        "first_live_ms": 1223,
+        "release_to_final_ms": 582,
+        "recasts": 11,
+        "recast_total_ms": 4005,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water.",
+        "reference_words": 45,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 29,
+        "first_visible_ms": 1223,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "noisy",
+        "audio_ms": 24198,
+        "load_ms": -1,
+        "first_live_ms": 1229,
+        "release_to_final_ms": 1284,
+        "recasts": 18,
+        "recast_total_ms": 8634,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I have to map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. We can pick up some coffee before we go. When we reach the lake, we will follow the path through the trees and stop for lunch by the water. My sister said the weather should be clear. She asked us to take a few pictures near the old stone bridge. I packed a map, an extra shirt, and a small bag of apples. After lunch we can walk back to the village and look for a place to have dinner.",
+        "reference_words": 96,
+        "word_errors": 2,
+        "wer": 0.020833333333333332,
+        "draft_events": 58,
+        "first_visible_ms": 1230,
+        "checked_revisions_including_final": 1,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "pauses",
+        "audio_ms": 10283,
+        "load_ms": -1,
+        "first_live_ms": 1219,
+        "release_to_final_ms": 1165,
+        "recasts": 12,
+        "recast_total_ms": 3957,
+        "selection": "recast",
+        "text": "The train leaves the station at 9. Please bring your coat and wait by the door. Leave the file copy on the table.",
+        "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. Leave the final copy on the table.",
+        "reference_words": 23,
+        "word_errors": 1,
+        "wer": 0.043478260869565216,
+        "draft_events": 20,
+        "first_visible_ms": 1219,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "silence",
+        "audio_ms": 1999,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 285,
+        "recasts": 2,
+        "recast_total_ms": 430,
+        "selection": "empty",
+        "text": "",
+        "reference": "",
+        "reference_words": 0,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 0,
+        "first_visible_ms": null,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-827",
+        "audio_ms": 5009,
+        "load_ms": -1,
+        "first_live_ms": 626,
+        "release_to_final_ms": 367,
+        "recasts": 6,
+        "recast_total_ms": 1507,
+        "selection": "recast",
+        "text": "I mean if you already started on on your stuff. We can",
+        "reference": "I MEAN IF YOU ALREADY STARTED ON ON DOING YOUR STUFF I GUESS WE CAN",
+        "reference_words": 15,
+        "word_errors": 3,
+        "wer": 0.2,
+        "draft_events": 12,
+        "first_visible_ms": 626,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-2852",
+        "audio_ms": 389,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 220,
+        "recasts": 1,
+        "recast_total_ms": 204,
+        "selection": "recast",
+        "text": "Yeah.",
+        "reference": "I CAN'T",
+        "reference_words": 2,
+        "word_errors": 2,
+        "wer": 1.0,
+        "draft_events": 1,
+        "first_visible_ms": 622,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-4533",
+        "audio_ms": 1149,
+        "load_ms": -1,
+        "first_live_ms": 1221,
+        "release_to_final_ms": 297,
+        "recasts": 1,
+        "recast_total_ms": 230,
+        "selection": "recast",
+        "text": "If not, it can't.",
+        "reference": "IF NOT IT CAN'T",
+        "reference_words": 4,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 2,
+        "first_visible_ms": 1221,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      },
+      {
+        "name": "ami-6016",
+        "audio_ms": 1169,
+        "load_ms": -1,
+        "first_live_ms": -1,
+        "release_to_final_ms": 277,
+        "recasts": 1,
+        "recast_total_ms": 229,
+        "selection": "recast",
+        "text": "You can't",
+        "reference": "YOU CAN'T",
+        "reference_words": 2,
+        "word_errors": 0,
+        "wer": 0.0,
+        "draft_events": 1,
+        "first_visible_ms": 1458,
+        "checked_revisions_including_final": 0,
+        "checked_revisions_before_release": 0
+      }
+    ]
+  }
+]

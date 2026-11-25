@@ -1,0 +1,313 @@
+{
+  "baseline": {
+    "sessions": [
+      {
+        "provenance": {
+          "binary_sha256": "cec4a6b531016bea019c8ce611e2a2d126d114387ad52d8791275ca1b56688f3",
+          "fixture_sha256": "3c94b7d007d70466aa2b8d613d97c6a677691e8bd20934ed4e868e8bd90f9e07"
+        },
+        "results": [
+          {
+            "name": "cold",
+            "released": 8883.003656562,
+            "release_to_first_ms": 344.86192500116886,
+            "release_to_last_ms": 512.4968700001773,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "warm-1",
+            "released": 8889.132033223,
+            "release_to_first_ms": 340.4034839986707,
+            "release_to_last_ms": 507.25403199976427,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "warm-2",
+            "released": 8895.21112323,
+            "release_to_first_ms": 353.5641640009999,
+            "release_to_last_ms": 521.0808240008191,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "warm-3",
+            "released": 8901.343857697,
+            "release_to_first_ms": 508.49863099938375,
+            "release_to_last_ms": 675.4406769996422,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "short-tap",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "cancel",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "rapid-follow-up",
+            "released": 8917.175468549,
+            "release_to_first_ms": 366.319172000658,
+            "release_to_last_ms": 533.4663070007082,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. The train leaves the station at nine. Please bring your coat and wait by the door."
+          }
+        ]
+      },
+      {
+        "provenance": {
+          "binary_sha256": "cec4a6b531016bea019c8ce611e2a2d126d114387ad52d8791275ca1b56688f3",
+          "fixture_sha256": "3c94b7d007d70466aa2b8d613d97c6a677691e8bd20934ed4e868e8bd90f9e07"
+        },
+        "results": [
+          {
+            "name": "cold",
+            "released": 10118.146359334,
+            "release_to_first_ms": 358.7591510004131,
+            "release_to_last_ms": 526.5140080009587,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 2.71,
+              "wall_s": 6.099419836000379,
+              "gpu_engine_s": 1.8085964,
+              "rss_start_kib": 59484,
+              "rss_end_kib": 267100
+            }
+          },
+          {
+            "name": "warm-1",
+            "released": 10124.278883261,
+            "release_to_first_ms": 320.1344280005287,
+            "release_to_last_ms": 487.4309650003852,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 1.99,
+              "wall_s": 6.051728077000007,
+              "gpu_engine_s": 1.791971116,
+              "rss_start_kib": 267100,
+              "rss_end_kib": 267576
+            }
+          },
+          {
+            "name": "warm-2",
+            "released": 10130.363147858,
+            "release_to_first_ms": 361.16687300091144,
+            "release_to_last_ms": 528.0639250013337,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 2.01,
+              "wall_s": 6.1032135500008735,
+              "gpu_engine_s": 1.792710244,
+              "rss_start_kib": 267576,
+              "rss_end_kib": 267564
+            }
+          },
+          {
+            "name": "warm-3",
+            "released": 10136.499070934,
+            "release_to_first_ms": 349.557071000163,
+            "release_to_last_ms": 517.195337000885,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 2.22,
+              "wall_s": 6.108909061998929,
+              "gpu_engine_s": 1.769064284,
+              "rss_start_kib": 267564,
+              "rss_end_kib": 267564
+            }
+          },
+          {
+            "name": "short-tap",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "cancel",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "rapid-follow-up",
+            "released": 10152.185496457,
+            "release_to_first_ms": 358.1893130012759,
+            "release_to_last_ms": 525.6213160009793,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 4.21,
+              "wall_s": 11.281322509999882,
+              "gpu_engine_s": 3.739161972,
+              "rss_start_kib": 267564,
+              "rss_end_kib": 267564
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "sessions": [
+      {
+        "provenance": {
+          "binary_sha256": "aadb0a7c378d9c5947306ffab3583456d3c99b8b678dc633abd3dbd870f17d1e",
+          "fixture_sha256": "3c94b7d007d70466aa2b8d613d97c6a677691e8bd20934ed4e868e8bd90f9e07"
+        },
+        "results": [
+          {
+            "name": "cold",
+            "released": 8923.672141655,
+            "release_to_first_ms": 319.8844229991664,
+            "release_to_last_ms": 486.49607399966044,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "warm-1",
+            "released": 8929.750833806,
+            "release_to_first_ms": 319.7422089997417,
+            "release_to_last_ms": 487.3857889997453,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "warm-2",
+            "released": 8935.830494276,
+            "release_to_first_ms": 319.1431979994377,
+            "release_to_last_ms": 486.7666609989101,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "warm-3",
+            "released": 8941.91216095,
+            "release_to_first_ms": 308.61734000063734,
+            "release_to_last_ms": 475.1453749995562,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door."
+          },
+          {
+            "name": "short-tap",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "cancel",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "rapid-follow-up",
+            "released": 8957.542997297,
+            "release_to_first_ms": 312.3465170010604,
+            "release_to_last_ms": 480.3723719996924,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. The train leaves the station at nine. Please bring your coat and wait by the door."
+          }
+        ]
+      },
+      {
+        "provenance": {
+          "binary_sha256": "aadb0a7c378d9c5947306ffab3583456d3c99b8b678dc633abd3dbd870f17d1e",
+          "fixture_sha256": "3c94b7d007d70466aa2b8d613d97c6a677691e8bd20934ed4e868e8bd90f9e07"
+        },
+        "results": [
+          {
+            "name": "cold",
+            "released": 10158.678650889,
+            "release_to_first_ms": 329.82271400032914,
+            "release_to_last_ms": 496.93880300037563,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 2.49,
+              "wall_s": 6.048945471000479,
+              "gpu_engine_s": 1.783247492,
+              "rss_start_kib": 60056,
+              "rss_end_kib": 279352
+            }
+          },
+          {
+            "name": "warm-1",
+            "released": 10164.760545316,
+            "release_to_first_ms": 326.88648300063505,
+            "release_to_last_ms": 493.76187100097013,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 1.79,
+              "wall_s": 6.052602104000471,
+              "gpu_engine_s": 1.769112436,
+              "rss_start_kib": 279352,
+              "rss_end_kib": 279832
+            }
+          },
+          {
+            "name": "warm-2",
+            "released": 10170.845933601,
+            "release_to_first_ms": 320.5049539992615,
+            "release_to_last_ms": 488.43927099915163,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 1.72,
+              "wall_s": 6.053852713001106,
+              "gpu_engine_s": 1.771925584,
+              "rss_start_kib": 279832,
+              "rss_end_kib": 279820
+            }
+          },
+          {
+            "name": "warm-3",
+            "released": 10176.932535872,
+            "release_to_first_ms": 312.76052900102513,
+            "release_to_last_ms": 480.21856200102775,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 1.69,
+              "wall_s": 6.056579579999379,
+              "gpu_engine_s": 1.771801928,
+              "rss_start_kib": 279820,
+              "rss_end_kib": 279824
+            }
+          },
+          {
+            "name": "short-tap",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "cancel",
+            "text": "",
+            "passed": true
+          },
+          {
+            "name": "rapid-follow-up",
+            "released": 10192.566120545,
+            "release_to_first_ms": 329.0357509995374,
+            "release_to_last_ms": 496.2168069996551,
+            "text": "The train leaves the station at 9. Please bring your coat and wait by the door.The train leaves the station at 9. Please bring your coat and wait by the door.",
+            "reference": "The train leaves the station at nine. Please bring your coat and wait by the door. The train leaves the station at nine. Please bring your coat and wait by the door.",
+            "process_cost": {
+              "cpu_s": 3.26,
+              "wall_s": 11.230024972001047,
+              "gpu_engine_s": 3.56369078,
+              "rss_start_kib": 279832,
+              "rss_end_kib": 279828
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "method": "Two real GTK application sessions per build, owned field and physical F8. The 16 kHz test-audio hook bypasses microphone/resampling. Process CPU is collected in the second session; it includes GUI/inference/finishing/insertion dispatch but not external ydotool client CPU. Endpoint RSS is not peak RSS."
+}

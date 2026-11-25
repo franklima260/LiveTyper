@@ -7,6 +7,9 @@ const COLORS: [[f32; 3]; 3] = [[0.29, 0.82, 0.49], [0.96, 0.71, 0.28], [0.94, 0.
 
 const FLOOR_DBFS: f32 = -60.0;
 const PEAK_DECAY_PER_SECOND: f32 = 6.0 / -FLOOR_DBFS;
+const METER_ATTACK_SECONDS: f32 = 0.020;
+const METER_RELEASE_SECONDS: f32 = 0.140;
+const MICROPHONE_MARKER_DECAY_PER_SECOND: f32 = 24.0 / -FLOOR_DBFS;
 
 #[derive(Clone, Copy)]
 pub struct Segment {
@@ -20,9 +23,25 @@ pub struct PeakMeter {
     level: f32,
     held: f32,
     last_update: Option<Instant>,
+    smooth_microphone: bool,
 }
 
 impl PeakMeter {
+    #[cfg(target_os = "linux")]
+    pub fn for_microphone() -> Self {
+        Self {
+            smooth_microphone: true,
+            ..Self::default()
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    pub fn clear(&mut self) -> bool {
+        let changed = self.lit_count() != 0 || self.held_segment().is_some();
+        *self = Self::for_microphone();
+        changed
+    }
+
     /// Updates the meter with the normalized peak from the latest block of microphone audio.
     /// Returns true when a lit segment or the peak marker changed.
     pub fn update(&mut self, level: f32) -> bool {
@@ -34,10 +53,32 @@ impl PeakMeter {
         let elapsed = self
             .last_update
             .replace(now)
-            .map_or(0.0, |last| now.duration_since(last).as_secs_f32());
+            .map(|last| now.duration_since(last).as_secs_f32());
 
-        self.level = level.clamp(0.0, 1.0);
-        self.held = self.level.max(self.held - elapsed * PEAK_DECAY_PER_SECOND);
+        let level = level.clamp(0.0, 1.0);
+        self.level = match elapsed {
+            Some(elapsed) if self.smooth_microphone => {
+                let seconds = if level > self.level {
+                    METER_ATTACK_SECONDS
+                } else {
+                    METER_RELEASE_SECONDS
+                };
+                let weight = 1.0 - (-elapsed / seconds).exp();
+                self.level + (level - self.level) * weight
+            }
+            _ => level,
+        };
+        let marker_decay = if self.smooth_microphone {
+            MICROPHONE_MARKER_DECAY_PER_SECOND
+        } else {
+            PEAK_DECAY_PER_SECOND
+        };
+        self.held = self
+            .level
+            .max(self.held - elapsed.unwrap_or_default() * marker_decay);
+        if self.smooth_microphone && self.lit_count() == 0 {
+            self.held = 0.0;
+        }
 
         previous != (self.lit_count(), self.held_segment())
     }
@@ -85,6 +126,29 @@ mod tests {
     use std::time::Duration;
 
     use super::*;
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn microphone_meter_shows_soft_peaks_and_clears_between_takes() {
+        let mut meter = PeakMeter::for_microphone();
+        let mut now = Instant::now();
+        let mut feed = |dbfs: f32, batches| {
+            let level = normalized_peak(&[10_f32.powf(dbfs / 20.0)]);
+            for _ in 0..batches {
+                now += Duration::from_millis(43);
+                meter.update_at(level, now);
+            }
+            (
+                meter.segments().filter(|s| s.lit).count(),
+                meter.segments().any(|s| s.held),
+            )
+        };
+        assert_eq!(feed(-40.0, 12).0, 3);
+        assert!(feed(-18.0, 3).0 >= 4);
+        assert_eq!(feed(-90.0, 14), (0, false));
+        assert!(feed(-44.0, 2).0 >= 1);
+        assert_eq!(feed(-90.0, 14), (0, false));
+    }
 
     #[test]
     fn short_peak_uses_amplitude_and_decays_after_input_goes_quiet() {

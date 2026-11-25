@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "4ac46d322056b71fb6901865625c9e731e6a8c5d0aa109122d909f7c894d83d9",
+  "archive_bytes": 9110628,
+  "dataset": "edinburghcstr/ami",
+  "configuration": "sdm/test",
+  "recovered_cache_revision": "46f28f2503e2ec48f8867a84eef356c70476beab",
+  "license": "CC BY 4.0; official AMI Project attribution in tests/fixtures/PERFORMANCE-CORPUS.md",
+  "rows": {
+    "827": {
+      "meeting_id": "EN2002a",
+      "audio_id": "AMI_EN2002a_sdm_FEO070_0114347_0114848",
+      "begin_time": 1143.469970703125,
+      "end_time": 1148.47998046875,
+      "microphone_id": "SDM1",
+      "speaker_id": "FEO070"
+    },
+    "2852": {
+      "meeting_id": "EN2002c",
+      "audio_id": "AMI_EN2002c_sdm_FEO072_0251067_0251106",
+      "begin_time": 2510.669921875,
+      "end_time": 2511.06005859375,
+      "microphone_id": "SDM1",
+      "speaker_id": "FEO072"
+    },
+    "4533": {
+      "meeting_id": "EN2002d",
+      "audio_id": "AMI_EN2002d_sdm_FEO072_0197295_0197410",
+      "begin_time": 1972.949951171875,
+      "end_time": 1974.0999755859375,
+      "microphone_id": "SDM1",
+      "speaker_id": "FEO072"
+    },
+    "6016": {
+      "meeting_id": "ES2004b",
+      "audio_id": "AMI_ES2004b_sdm_MEO015_0080544_0080661",
+      "begin_time": 805.4400024414062,
+      "end_time": 806.6099853515625,
+      "microphone_id": "SDM1",
+      "speaker_id": "MEO015"
+    }
+  },
+  "python": "3.14.10"
+}

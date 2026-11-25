@@ -1,0 +1,311 @@
+[
+  {
+    "file": "target/performance/selected/app-closed-1.json",
+    "binary_sha256": "74a630b57f430db7dfdbe8f738688855bd8bc8c58b974f316a19c9d803e89fd8",
+    "exit_code": -15,
+    "stages": [
+      {
+        "name": "app-idle-after-settling",
+        "wall_s": 17.957480049999504,
+        "cpu_s": 0.01,
+        "one_core_percent": 0.055687100707653446,
+        "rss_start_kib": 56920,
+        "rss_end_kib": 56920,
+        "rss_peak_kib": 56920,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.004735625475524
+          },
+          {
+            "name": "pool-spawner",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gmain",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gdbus",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "[pango] fontcon",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "keys",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.002367812737762
+          },
+          {
+            "name": "capture",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "async-io",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-global-exec",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-hdl-loader",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [],
+    "startup_first_two_seconds": {
+      "wall_s": 1.926780546998998,
+      "cpu_s": 0.11,
+      "one_core_percent": 5.709005115882416,
+      "rss_start_kib": 2580,
+      "rss_end_kib": 56920,
+      "rss_peak_kib": 56920,
+      "gpu_reported_total_start_kib": 0,
+      "gpu_reported_total_end_kib": 0,
+      "gpu_reported_total_peak_kib": 0,
+      "gpu_engine_s": 0.0,
+      "threads": [
+        {
+          "name": "livetyper",
+          "cpu_s": 0.1,
+          "voluntary_per_s": 30.62102743973296
+        }
+      ]
+    },
+    "main_log_to_microphone_ready_ms": null
+  },
+  {
+    "file": "target/performance/selected/app-closed-2.json",
+    "binary_sha256": "74a630b57f430db7dfdbe8f738688855bd8bc8c58b974f316a19c9d803e89fd8",
+    "exit_code": -15,
+    "stages": [
+      {
+        "name": "app-idle-after-settling",
+        "wall_s": 17.964605528999527,
+        "cpu_s": 0.02,
+        "one_core_percent": 0.11133002596530615,
+        "rss_start_kib": 56696,
+        "rss_end_kib": 56696,
+        "rss_peak_kib": 56696,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.003940467375511
+          },
+          {
+            "name": "pool-spawner",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gmain",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gdbus",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "[pango] fontcon",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "keys",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.0019702336877554
+          },
+          {
+            "name": "capture",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "async-io",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-global-exec",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-hdl-loader",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [],
+    "startup_first_two_seconds": {
+      "wall_s": 1.9262276500012376,
+      "cpu_s": 0.09,
+      "one_core_percent": 4.672344932850599,
+      "rss_start_kib": 2628,
+      "rss_end_kib": 56696,
+      "rss_peak_kib": 56696,
+      "gpu_reported_total_start_kib": 0,
+      "gpu_reported_total_end_kib": 0,
+      "gpu_reported_total_peak_kib": 0,
+      "gpu_engine_s": 0.0,
+      "threads": [
+        {
+          "name": "livetyper",
+          "cpu_s": 0.09,
+          "voluntary_per_s": 33.22556396693759
+        }
+      ]
+    },
+    "main_log_to_microphone_ready_ms": null
+  },
+  {
+    "file": "target/performance/selected/app-closed-3.json",
+    "binary_sha256": "74a630b57f430db7dfdbe8f738688855bd8bc8c58b974f316a19c9d803e89fd8",
+    "exit_code": -15,
+    "stages": [
+      {
+        "name": "app-idle-after-settling",
+        "wall_s": 17.955453676000616,
+        "cpu_s": 0.0,
+        "one_core_percent": 0.0,
+        "rss_start_kib": 56984,
+        "rss_end_kib": 56984,
+        "rss_peak_kib": 56984,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0049618711733164
+          },
+          {
+            "name": "pool-spawner",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gmain",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gdbus",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "[pango] fontcon",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "keys",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.0024809355866582
+          },
+          {
+            "name": "capture",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "async-io",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-global-exec",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-hdl-loader",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [],
+    "startup_first_two_seconds": {
+      "wall_s": 1.9265953679987433,
+      "cpu_s": 0.1,
+      "one_core_percent": 5.190503499646389,
+      "rss_start_kib": 2432,
+      "rss_end_kib": 56984,
+      "rss_peak_kib": 56984,
+      "gpu_reported_total_start_kib": 0,
+      "gpu_reported_total_end_kib": 0,
+      "gpu_reported_total_peak_kib": 0,
+      "gpu_engine_s": 0.0,
+      "threads": [
+        {
+          "name": "livetyper",
+          "cpu_s": 0.08,
+          "voluntary_per_s": 31.662071347842975
+        }
+      ]
+    },
+    "main_log_to_microphone_ready_ms": null
+  }
+]

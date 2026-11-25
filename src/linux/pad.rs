@@ -117,7 +117,7 @@ impl ScratchPad {
         text.append(&scroll);
         panel.append(&text);
 
-        let peak = Rc::new(RefCell::new(PeakMeter::default()));
+        let peak = Rc::new(RefCell::new(PeakMeter::for_microphone()));
         let draw_peak = peak.clone();
         let meter = gtk4::DrawingArea::builder()
             .content_width(METER_WIDTH as i32)
@@ -209,7 +209,7 @@ impl ScratchPad {
     }
 
     fn reset(&self, status: Status<'_>) {
-        *self.peak.borrow_mut() = PeakMeter::default();
+        *self.peak.borrow_mut() = PeakMeter::for_microphone();
         self.meter.queue_draw();
         self.draft.set_visible(false);
         self.status(status);
@@ -256,6 +256,12 @@ impl ScratchPad {
                 .as_ref()
                 .is_some_and(|shell| shell.visible.get() && self.meter.get_visible());
         if visible && self.peak.borrow_mut().update(level) {
+            self.meter.queue_draw();
+        }
+    }
+
+    pub fn clear_meter(&self) {
+        if self.peak.borrow_mut().clear() {
             self.meter.queue_draw();
         }
     }
@@ -357,4 +363,111 @@ pub async fn talk_control_held(bus: &gio::DBusConnection) -> Option<bool> {
         .ok()?
         .get::<(bool,)>()?;
     Some(held)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::Arc;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    #[ignore = "requires GTK on Plasma and a prepared recorded-speech fixture in LIVETYPER_TEST_AUDIO"]
+    fn scratch_pad_responds_to_recorded_speech_and_pauses() {
+        use crate::audio::{AudioBuffer, Capture, KeepOpen, SAMPLE_RATE};
+
+        assert!(std::env::var_os("LIVETYPER_TEST_AUDIO").is_some());
+        gtk4::init().unwrap();
+        assert!(gtk4_layer_shell::is_supported());
+        let app = gtk4::Application::builder()
+            .flags(gio::ApplicationFlags::NON_UNIQUE)
+            .build();
+        app.register(gio::Cancellable::NONE).unwrap();
+        let pad = ScratchPad::new(&app, 480, true, |_| {});
+        pad.show_overlay(Status::Listening);
+        let buffer = Arc::new(AudioBuffer::default());
+        let capture = Capture::new(String::new(), KeepOpen::Always, |error| panic!("{error}"));
+        capture.start(buffer.clone());
+        let context = glib::MainContext::default();
+        let started = Instant::now();
+        let mut states = Vec::new();
+        while buffer.len() < 14 * SAMPLE_RATE {
+            assert!(
+                started.elapsed() < Duration::from_secs(18),
+                "fixture stalled"
+            );
+            while context.pending() {
+                context.iteration(false);
+            }
+            if let Some(level) = buffer.take_level() {
+                pad.update_meter(level);
+                let peak = pad.peak.borrow();
+                states.push((
+                    buffer.len() * 1000 / SAMPLE_RATE,
+                    peak.segments().filter(|segment| segment.lit).count(),
+                    peak.segments().any(|segment| segment.held),
+                ));
+            }
+            std::thread::sleep(Duration::from_millis(33));
+        }
+        capture.stop();
+        pad.clear_meter();
+        assert!(
+            pad.peak
+                .borrow()
+                .segments()
+                .all(|segment| !segment.lit && !segment.held)
+        );
+        pad.hide();
+        // The test fixture contains five seconds of real speech, 1.5 seconds
+        // of digital silence, five seconds of softer speech, then digital zero.
+        for (label, start, end, baseline) in [
+            ("first speech", 1000, 6000, 3),
+            ("soft speech", 7500, 12500, 0),
+        ] {
+            let frames: Vec<_> = states
+                .iter()
+                .filter(|(at, _, _)| (start..end).contains(at))
+                .collect();
+            let visible = frames.iter().filter(|frame| frame.1 > baseline).count();
+            let peak = frames.iter().map(|frame| frame.1).max().unwrap();
+            let first = frames
+                .iter()
+                .find(|frame| frame.1 > baseline)
+                .map(|frame| frame.0 - start);
+            println!(
+                "{label}: {visible}/{} updates above {baseline} bars, peak {peak}, first rise {first:?} ms",
+                frames.len()
+            );
+            assert!(visible >= 10, "{label} must visibly drive the bar");
+            assert!(
+                first.is_some_and(|ms| ms <= 1000),
+                "{label} must light within the first second"
+            );
+        }
+        let background: Vec<_> = states
+            .iter()
+            .filter(|(at, _, _)| (400..1000).contains(at))
+            .collect();
+        assert!(background.len() >= 12 && background.iter().all(|frame| frame.1 == 3));
+        println!(
+            "quiet background: {} updates at three bars",
+            background.len()
+        );
+        for (label, start, end) in [
+            ("between takes", 6900, 7500),
+            ("final silence", 13400, 14000),
+        ] {
+            let frames: Vec<_> = states
+                .iter()
+                .filter(|(at, _, _)| (start..end).contains(at))
+                .collect();
+            assert!(frames.len() >= 12);
+            assert!(
+                frames.iter().all(|frame| frame.1 == 0 && !frame.2),
+                "{label} must clear bar and marker"
+            );
+            println!("{label}: all {} updates clear", frames.len());
+        }
+    }
 }

@@ -1,0 +1,37 @@
+{
+  "src/engine.rs": {
+    "checkout_sha256": "0d1d8c112390ca1279355b1decbafbf4209c75c7744fbd85b5e18c4a2d10782c"
+  },
+  "src/audio.rs": {
+    "checkout_sha256": "ffe1ee5db620d5741cbb1fcdf7861bc09a34f7a5cfeef97636e7db5de7ea60b2"
+  },
+  "src/resample.rs": {
+    "checkout_sha256": "8d6aad2c49e8f07c7757ac07c215957bc4c27fdb2d01741d903c9abf352ba8c9"
+  },
+  "src/linux.rs": {
+    "checkout_sha256": "e6a9b5bb68e228ec4a46f0fd0911ca9be4587d8088238ce2ff3c4416965adf07"
+  },
+  "src/linux_hotkey.rs": {
+    "checkout_sha256": "d10dfad9e167242902543dd81077a503f11a39eca487e4ffb6950e2181b2c4e7"
+  },
+  "Cargo.toml": {
+    "checkout_sha256": "a0be8c515fe7d77b69d7d39eab4cd527c43c53c114aec8779d2a533bec605cd0"
+  },
+  "Cargo.lock": {
+    "checkout_sha256": "4aef5c5f985272cfdf5e1fa6bbbcea6f1ec49f037872c36d8d3473c9e0534512"
+  },
+  "baseline_commit": "6da4043fab6e2f428b0b1998eb7e2093a9034519",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+  "energy": "RAPL energy_uj permission denied; no energy claim",
+  "build_addendum": "cargo rustc --release --locked --example performance -- -l cblas; bin built with same flags; system C BLAS explicitly linked because native manifest links libblas without CBLAS symbols.",
+  "benchmark_sha256": "730c8ce32cbe0f089750d40462a46a8786d9cdb9b888f14487642d3f57e68ea8",
+  "kernel": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz\nCPU family:                              6\nModel:                                   140\nThread(s) per core:                      2\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                1\nMicrocode version:                       0xbe\nCPU(s) scaling MHz:                      57%\nCPU max MHz:                             4800.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                5990.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               192 KiB (4 instances)\nL1i cache:                               128 KiB (4 instances)\nL2 cache:                                5 MiB (4 instances)\nL3 cache:                                12 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-7\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "ffmpeg": "ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "models": {
+    "nemotron-speech-streaming-en-0.6b-Q8_0.gguf": "90d8c89714cd31efc88be62a40c6b2bea57e0cc2063af1ffe2c28f1a228ca110",
+    "parakeet-tdt-0.6b-v3-Q8_0.gguf": "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7"
+  },
+  "corpus_manifest_sha256": "07181137b20acc36a7205809c3a765ad7902114e09244948b9b89f7851550603",
+  "measurement_note": "Engine run 1 retained as cold/discovery run; repeats 2,3,4 form warmed reference because first long-clip CPU cost differs substantially while GPU activity is similar. Filesystem and GPU driver caches are not reset."
+}

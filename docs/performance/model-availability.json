@@ -1,0 +1,34 @@
+{
+  "nemotron-speech-streaming-en-0.6b": {
+    "url": "https://huggingface.co/api/models/handy-computer/nemotron-speech-streaming-en-0.6b-gguf",
+    "revision": "7df420cc3fb915a3b334560dac712af44fc41ef5",
+    "files": [
+      ".gitattributes",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "nemotron-speech-streaming-en-0.6b-F16.gguf",
+      "nemotron-speech-streaming-en-0.6b-F32.gguf",
+      "nemotron-speech-streaming-en-0.6b-Q4_K_M.gguf",
+      "nemotron-speech-streaming-en-0.6b-Q5_K_M.gguf",
+      "nemotron-speech-streaming-en-0.6b-Q6_K.gguf",
+      "nemotron-speech-streaming-en-0.6b-Q8_0.gguf"
+    ]
+  },
+  "parakeet-tdt-0.6b-v3": {
+    "url": "https://huggingface.co/api/models/handy-computer/parakeet-tdt-0.6b-v3-gguf",
+    "revision": "d8d8c32cb2017c57e5307767343e97870f8a7f53",
+    "files": [
+      ".gitattributes",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "parakeet-tdt-0.6b-v3-F16.gguf",
+      "parakeet-tdt-0.6b-v3-F32.gguf",
+      "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+      "parakeet-tdt-0.6b-v3-Q5_K_M.gguf",
+      "parakeet-tdt-0.6b-v3-Q6_K.gguf",
+      "parakeet-tdt-0.6b-v3-Q8_0.gguf"
+    ]
+  }
+}

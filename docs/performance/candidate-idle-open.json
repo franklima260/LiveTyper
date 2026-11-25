@@ -1,0 +1,356 @@
+[
+  {
+    "file": "target/performance/selected/app-open-1.json",
+    "binary_sha256": "74a630b57f430db7dfdbe8f738688855bd8bc8c58b974f316a19c9d803e89fd8",
+    "exit_code": -15,
+    "stages": [
+      {
+        "name": "app-idle-after-settling",
+        "wall_s": 17.91971543300133,
+        "cpu_s": 0.09,
+        "one_core_percent": 0.5022401183573154,
+        "rss_start_kib": 61192,
+        "rss_end_kib": 61584,
+        "rss_peak_kib": 61584,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0089604734292617
+          },
+          {
+            "name": "pool-spawner",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gmain",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gdbus",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "[pango] fontcon",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "keys",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.0044802367146308
+          },
+          {
+            "name": "capture",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0089604734292617
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "alsa-pipewire",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "data-loop.0",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 23.437872190008054
+          },
+          {
+            "name": "async-io",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-global-exec",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-hdl-loader",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "cpal_alsa_in",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 23.437872190008054
+          }
+        ]
+      }
+    ],
+    "clips": [],
+    "startup_first_two_seconds": {
+      "wall_s": 1.9350785279984848,
+      "cpu_s": 0.11,
+      "one_core_percent": 5.684523827246257,
+      "rss_start_kib": 8,
+      "rss_end_kib": 61184,
+      "rss_peak_kib": 61184,
+      "gpu_reported_total_start_kib": 0,
+      "gpu_reported_total_end_kib": 0,
+      "gpu_reported_total_peak_kib": 0,
+      "gpu_engine_s": 0.0,
+      "threads": [
+        {
+          "name": "livetyper",
+          "cpu_s": 0.09,
+          "voluntary_per_s": 42.89231615103994
+        }
+      ]
+    },
+    "main_log_to_microphone_ready_ms": 200.99997520446777
+  },
+  {
+    "file": "target/performance/selected/app-open-2.json",
+    "binary_sha256": "74a630b57f430db7dfdbe8f738688855bd8bc8c58b974f316a19c9d803e89fd8",
+    "exit_code": -15,
+    "stages": [
+      {
+        "name": "app-idle-after-settling",
+        "wall_s": 17.92627057699974,
+        "cpu_s": 0.09,
+        "one_core_percent": 0.5020564629626548,
+        "rss_start_kib": 61456,
+        "rss_end_kib": 61852,
+        "rss_peak_kib": 61852,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0082258518506193
+          },
+          {
+            "name": "pool-spawner",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gmain",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gdbus",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "[pango] fontcon",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "keys",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.0041129259253097
+          },
+          {
+            "name": "capture",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0082258518506193
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "alsa-pipewire",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "data-loop.0",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 23.429301604923893
+          },
+          {
+            "name": "async-io",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-global-exec",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "cpal_alsa_in",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 23.429301604923893
+          },
+          {
+            "name": "gly-hdl-loader",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [],
+    "startup_first_two_seconds": {
+      "wall_s": 1.9328275390016643,
+      "cpu_s": 0.11,
+      "one_core_percent": 5.691144076766245,
+      "rss_start_kib": 2372,
+      "rss_end_kib": 61448,
+      "rss_peak_kib": 61448,
+      "gpu_reported_total_start_kib": 0,
+      "gpu_reported_total_end_kib": 0,
+      "gpu_reported_total_peak_kib": 0,
+      "gpu_engine_s": 0.0,
+      "threads": [
+        {
+          "name": "livetyper",
+          "cpu_s": 0.09,
+          "voluntary_per_s": 42.4248922086211
+        }
+      ]
+    },
+    "main_log_to_microphone_ready_ms": 272.0000743865967
+  },
+  {
+    "file": "target/performance/selected/app-open-3.json",
+    "binary_sha256": "74a630b57f430db7dfdbe8f738688855bd8bc8c58b974f316a19c9d803e89fd8",
+    "exit_code": -15,
+    "stages": [
+      {
+        "name": "app-idle-after-settling",
+        "wall_s": 17.92177878700022,
+        "cpu_s": 0.09,
+        "one_core_percent": 0.5021822949030181,
+        "rss_start_kib": 61832,
+        "rss_end_kib": 62220,
+        "rss_peak_kib": 62220,
+        "gpu_reported_total_start_kib": 0,
+        "gpu_reported_total_end_kib": 0,
+        "gpu_reported_total_peak_kib": 0,
+        "gpu_engine_s": 0.0,
+        "threads": [
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0087291796120725
+          },
+          {
+            "name": "pool-spawner",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gmain",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gdbus",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "[pango] fontcon",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "keys",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 1.0043645898060363
+          },
+          {
+            "name": "capture",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 2.0087291796120725
+          },
+          {
+            "name": "engine",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "alsa-pipewire",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "data-loop.0",
+            "cpu_s": 0.01,
+            "voluntary_per_s": 23.435173762140845
+          },
+          {
+            "name": "async-io",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "gly-global-exec",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "livetyper",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          },
+          {
+            "name": "cpal_alsa_in",
+            "cpu_s": 0.05,
+            "voluntary_per_s": 23.435173762140845
+          },
+          {
+            "name": "gly-hdl-loader",
+            "cpu_s": 0.0,
+            "voluntary_per_s": 0.0
+          }
+        ]
+      }
+    ],
+    "clips": [],
+    "startup_first_two_seconds": {
+      "wall_s": 1.9315052029996878,
+      "cpu_s": 0.1,
+      "one_core_percent": 5.17730937740664,
+      "rss_start_kib": 2280,
+      "rss_end_kib": 61828,
+      "rss_peak_kib": 61828,
+      "gpu_reported_total_start_kib": 0,
+      "gpu_reported_total_end_kib": 0,
+      "gpu_reported_total_peak_kib": 0,
+      "gpu_engine_s": 0.0,
+      "threads": [
+        {
+          "name": "livetyper",
+          "cpu_s": 0.08,
+          "voluntary_per_s": 32.099318139921174
+        }
+      ]
+    },
+    "main_log_to_microphone_ready_ms": 197.9999542236328
+  }
+]

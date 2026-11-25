@@ -11,12 +11,13 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use transcribe_cpp::{
-    CancelToken, Model, ParakeetStreamOptions, RunOptions, Session, SessionOptions,
+    CancelToken, DeviceType, Model, ParakeetStreamOptions, RunOptions, Session, SessionOptions,
     StreamExtension, StreamOptions, TimestampKind,
 };
 
 use crate::audio::{AudioBuffer, SAMPLE_RATE};
-use crate::draft::{Draft, DraftView, TimedWord, has_words};
+use crate::draft::{Draft, DraftView, SETTLE_HOLD_MS, TimedWord, has_words};
+use crate::trace::{EngineTrace, Step};
 
 pub const LIVE_MODEL: &str = "nemotron-speech-streaming-en-0.6b-Q8_0.gguf";
 pub const RECAST_MODEL: &str = "parakeet-tdt-0.6b-v3-Q8_0.gguf";
@@ -40,12 +41,15 @@ pub struct EngineConfig {
     pub recast_window_ms: i64,
     pub live_threads: u32,
     pub recast_threads: u32,
+    /// Record each step for the memory-only Text Trace.
+    pub text_trace: bool,
 }
 
 /// Timings of one Dictation, for the log.
 #[derive(Debug, Clone, Default)]
 pub struct Stats {
     pub audio_ms: i64,
+    pub retained_audio_ms: i64,
     pub load_ms: Option<u128>,
     pub first_text_ms: Option<u128>,
     /// Where the speech starts in the audio (the first loud 100 ms), if there is speech.
@@ -59,6 +63,9 @@ pub struct Stats {
     /// Time from requesting preview cancellation until the final worker starts.
     pub preview_cancel_ms: Option<u128>,
     pub final_selection: FinalSelection,
+    /// The Text Trace of this Dictation, only when `text_trace` is on. It holds dictated text and
+    /// must never go into the log.
+    pub trace: Option<Box<EngineTrace>>,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -186,14 +193,34 @@ fn right_context(lookahead_ms: u32) -> i32 {
 }
 
 /// Threads for (live, recast). The Recast is the heavier job, so it gets most of the cores.
-fn thread_counts(config: &EngineConfig) -> (i32, i32) {
+fn thread_counts(config: &EngineConfig, live_gpu: bool, recast_gpu: bool) -> (i32, i32) {
     let cores = thread::available_parallelism().map_or(4, |n| n.get());
+    thread_counts_for(config, cores, live_gpu, recast_gpu)
+}
+
+fn thread_counts_for(
+    config: &EngineConfig,
+    cores: usize,
+    live_gpu: bool,
+    recast_gpu: bool,
+) -> (i32, i32) {
+    let cpu_live = (cores / 4).clamp(1, 4);
     let live = match config.live_threads {
-        0 => (cores / 4).clamp(1, 4),
+        0 if live_gpu => 1,
+        0 => cpu_live,
         n => n as usize,
     };
     let recast = match config.recast_threads {
-        0 => cores.saturating_sub(live).clamp(1, 8),
+        // Small host-side GPU operations lose efficiency with a large CPU pool.
+        // Three threads retained the measured release latency better than one.
+        0 if recast_gpu => cores.saturating_sub(live).clamp(1, 3),
+        0 => cores
+            .saturating_sub(if live_gpu && config.live_threads == 0 {
+                cpu_live
+            } else {
+                live
+            })
+            .clamp(1, 8),
         n => n as usize,
     };
     (live as i32, recast as i32)
@@ -219,6 +246,7 @@ struct RecastResult {
     id: u64,
     preview_cancel_ms: Option<u128>,
     boundary_ms: i64,
+    start_ms: i64,
     end_ms: i64,
     last: bool,
     /// `None` if the decode failed. This is not the same as silence.
@@ -275,11 +303,24 @@ impl Models {
             ));
         }
         transcribe_cpp::init_backends_default().map_err(|e| e.to_string())?;
-        let (live_threads, recast_threads) = thread_counts(config);
-        let session = |path: &Path, n_threads: i32| -> Result<Session, String> {
+        let load = |path: &Path| -> Result<Model, String> {
             let model = Model::load(path)
                 .map_err(|e| format!("The model {} cannot load: {e}", path.display()))?;
             log::info!("model {} backend {}", path.display(), model.backend());
+            Ok(model)
+        };
+        let live_model = load(&live_path)?;
+        let recast_model = load(&recast_path)?;
+        let gpu = |model: &Model| {
+            cfg!(target_os = "linux")
+                && model.device().is_ok_and(|device| {
+                    matches!(device.device_type, DeviceType::Gpu | DeviceType::Igpu)
+                })
+        };
+        let live_gpu = gpu(&live_model);
+        let recast_gpu = gpu(&recast_model);
+        let (live_threads, recast_threads) = thread_counts(config, live_gpu, recast_gpu);
+        let session = |model: &Model, path: &Path, n_threads: i32| -> Result<Session, String> {
             model
                 .session_with(&SessionOptions {
                     n_threads,
@@ -287,8 +328,8 @@ impl Models {
                 })
                 .map_err(|e| format!("The model {} cannot start: {e}", path.display()))
         };
-        let live = session(&live_path, live_threads)?;
-        let recast = session(&recast_path, recast_threads)?;
+        let live = session(&live_model, &live_path, live_threads)?;
+        let recast = session(&recast_model, &recast_path, recast_threads)?;
         log::info!("models loaded (threads: live {live_threads}, recast {recast_threads})");
 
         let (jobs, job_receiver) = mpsc::channel();
@@ -357,6 +398,7 @@ fn recast_worker(mut session: Session, jobs: &Receiver<RecastJob>, results: &Sen
             id: job.id,
             preview_cancel_ms,
             boundary_ms: job.boundary_ms,
+            start_ms: job.start_ms,
             end_ms: job.end_ms,
             last: job.last,
             words,
@@ -417,10 +459,12 @@ fn run(config: &EngineConfig, commands: &Receiver<Command>, emit: &dyn Fn(Engine
                     last_view: DraftView::default(),
                     stats: Stats {
                         load_ms,
+                        trace: config.text_trace.then(|| Box::new(EngineTrace::default())),
                         ..Default::default()
                     },
                     started: Instant::now(),
                     next_job_id: 0,
+                    discarded_db: Vec::new(),
                 };
                 session.run(models);
             }
@@ -450,6 +494,8 @@ struct Dictation<'a> {
     stats: Stats,
     started: Instant,
     next_job_id: u64,
+    /// One RMS value per discarded 100 ms, preserving the full-audio onset statistic.
+    discarded_db: Vec<f32>,
 }
 
 impl Dictation<'_> {
@@ -484,6 +530,7 @@ impl Dictation<'_> {
         let mut stopping = false;
         let mut finishing = false;
         let mut live_finished = false;
+        let mut settled_preview_end = None;
 
         loop {
             match self.poll() {
@@ -509,9 +556,14 @@ impl Dictation<'_> {
                                 self.draft = draft;
                             }
                         } else {
+                            if result.words.is_some()
+                                && result.boundary_ms == self.draft.fixed_until_ms()
+                            {
+                                settled_preview_end = Some(samples(result.end_ms));
+                            }
                             // A running Parakeet preview can hold the worker until decode
-                            // returns. Leave the worker idle for twice the decode time,
-                            // with a cap so checked text continues to refresh under load.
+                            // returns. Keep the existing rest budget: a longer rest
+                            // reduced GPU work but delayed checking words in the tail.
                             let decode =
                                 Duration::from_millis(result.took_ms.min(u64::MAX as u128) as u64);
                             next_preview = next_preview.max(
@@ -526,13 +578,24 @@ impl Dictation<'_> {
                         fallback_preview_id = None;
                         // The final job already has its planned cut. A successful preview that
                         // finished despite cancellation can still improve the deadline draft.
-                        if let Some(words) = result.words
-                            && let Some(before_preview) = self.draft.apply_fallback_preview(
+                        let words = result.words.clone();
+                        let applied = words.clone().and_then(|words| {
+                            self.draft.apply_fallback_preview(
                                 result.boundary_ms,
                                 result.end_ms,
                                 words,
                             )
-                        {
+                        });
+                        self.trace_recast(
+                            &result,
+                            words,
+                            if applied.is_some() {
+                                "fallback preview applied"
+                            } else {
+                                "fallback preview not used"
+                            },
+                        );
+                        if let Some(before_preview) = applied {
                             final_draft = Some(before_preview);
                             self.stats.recasts += 1;
                             self.stats.recast_total_ms += result.took_ms;
@@ -564,6 +627,12 @@ impl Dictation<'_> {
                 && active.is_none()
                 && Instant::now() >= next_preview
                 && available >= MIN_PREVIEW_SAMPLES
+                && preview_needed(
+                    self.audio.last_nonzero_sample(),
+                    available,
+                    settled_preview_end,
+                    !self.last_view.unchecked.is_empty(),
+                )
             {
                 active = self.send_job(jobs, available, false, None);
                 next_preview = Instant::now() + self.config.recast_interval;
@@ -577,7 +646,11 @@ impl Dictation<'_> {
                     match s.feed(&chunk) {
                         Ok(update) if update.committed_changed || update.tentative_changed => {
                             let at_ms = ms(end) - self.config.lookahead_ms as i64;
-                            self.draft.set_live_text(&s.text().display(), at_ms.max(0));
+                            let text = s.text().display();
+                            self.draft.set_live_text(&text, at_ms.max(0));
+                            if let Some(trace) = self.stats.trace.as_mut() {
+                                trace.live(at_ms.max(0), &text);
+                            }
                             if self.stats.first_text_ms.is_none() {
                                 self.stats.first_text_ms = Some(self.started.elapsed().as_millis());
                                 self.stats.first_text_audio_ms = Some(ms(end));
@@ -592,6 +665,21 @@ impl Dictation<'_> {
                     }
                 }
                 fed = end;
+                if !stopping
+                    && !closed
+                    && active.is_none()
+                    && !preview_needed(
+                        self.audio.last_nonzero_sample(),
+                        available,
+                        settled_preview_end,
+                        !self.last_view.unchecked.is_empty(),
+                    )
+                {
+                    self.draft.extend_silence_until(ms(available));
+                    self.draft
+                        .next_window_start(ms(available), self.config.recast_window_ms);
+                }
+                self.release_fixed_audio(fed);
                 continue;
             }
 
@@ -600,7 +688,11 @@ impl Dictation<'_> {
                 if let Some(mut s) = stream.take() {
                     match s.finalize() {
                         Ok(_) => {
-                            self.draft.set_live_text(&s.text().display(), ms(fed));
+                            let text = s.text().display();
+                            self.draft.set_live_text(&text, ms(fed));
+                            if let Some(trace) = self.stats.trace.as_mut() {
+                                trace.live(ms(fed), &text);
+                            }
                             self.publish();
                         }
                         Err(e) => log::error!("live stream finalize: {e}"),
@@ -634,14 +726,44 @@ impl Dictation<'_> {
             (String::new(), FinalSelection::Empty)
         };
         self.stats.audio_ms = ms(self.audio.len());
-        self.stats.speech_onset_ms = speech_onset_ms(&self.audio.copy_range(0, self.audio.len()));
         self.stats.final_words = text.split_whitespace().count();
         self.stats.final_selection = selection;
+        self.audio.with_samples(|samples| {
+            self.stats.retained_audio_ms = ms(samples.len());
+            self.discarded_db
+                .extend(samples.chunks(CHUNK).map(chunk_db));
+            self.stats.speech_onset_ms = speech_onset_from_db(&self.discarded_db);
+            if let Some(trace) = self.stats.trace.as_mut() {
+                trace.selection = selection.as_str();
+                trace.final_text.clone_from(&text);
+                trace.audio = Some(crate::trace::to_i16(samples));
+            }
+        });
+        let trace = self.stats.trace.take();
         (self.emit)(EngineEvent::Final {
             generation: self.generation,
             text,
-            stats: self.stats.clone(),
+            stats: Stats {
+                trace,
+                ..self.stats.clone()
+            },
         });
+    }
+
+    fn release_fixed_audio(&mut self, fed: usize) {
+        // A Text Trace explicitly retains the complete recording. Otherwise only
+        // the still-needed live input and the fixed boundary's left context remain.
+        if self.config.text_trace {
+            return;
+        }
+        let keep_from = samples(self.draft.fixed_until_ms() - RECAST_CONTEXT_MS).min(fed);
+        // Align to the original 100 ms bins so the onset statistic stays identical.
+        let keep_from = keep_from / CHUNK * CHUNK;
+        if keep_from > self.discarded_db.len() * CHUNK {
+            self.audio.discard_before(keep_from, |old| {
+                self.discarded_db.extend(old.chunks(CHUNK).map(chunk_db));
+            });
+        }
     }
 
     /// Reads all new commands without a wait. A Start of another Dictation means that the app
@@ -716,13 +838,48 @@ impl Dictation<'_> {
         Some(ActiveRecast { id, cancel })
     }
 
-    fn apply_preview(&mut self, result: RecastResult) {
+    fn apply_preview(&mut self, mut result: RecastResult) {
         self.stats.recasts += 1;
         self.stats.recast_total_ms += result.took_ms;
-        if let Some(words) = result.words {
-            self.draft
-                .apply_recast(result.boundary_ms, result.end_ms, words);
+        let traced = self.stats.trace.is_some().then(|| result.words.clone());
+        let applied = match result.words.take() {
+            Some(words) => self
+                .draft
+                .apply_recast(result.boundary_ms, result.end_ms, words),
+            None => false,
+        };
+        if let Some(words) = traced {
+            let outcome = if applied {
+                "applied"
+            } else {
+                "ignored (old boundary or failed)"
+            };
+            self.trace_recast(&result, words, outcome);
+        }
+        if applied {
             self.publish();
+        }
+    }
+
+    /// Records one Recast and the Draft after it in the Text Trace.
+    fn trace_recast(
+        &mut self,
+        result: &RecastResult,
+        words: Option<Vec<TimedWord>>,
+        outcome: &'static str,
+    ) {
+        let after = self.draft.snapshot();
+        if let Some(trace) = self.stats.trace.as_mut() {
+            trace.steps.push(Step::Recast {
+                last: result.last,
+                boundary_ms: result.boundary_ms,
+                start_ms: result.start_ms,
+                end_ms: result.end_ms,
+                took_ms: result.took_ms,
+                words,
+                outcome,
+                after,
+            });
         }
     }
 
@@ -731,21 +888,34 @@ impl Dictation<'_> {
         self.stats.recast_total_ms += result.took_ms;
         self.stats.final_recast_ms = Some(result.took_ms);
         self.stats.preview_cancel_ms = result.preview_cancel_ms;
-        let Some(words) = result.words else {
-            self.stats.final_selection = FinalSelection::DraftDecodeFailed;
-            return false;
+        let traced = self.stats.trace.is_some().then(|| result.words.clone());
+        let accepted = match result.words.clone() {
+            None => {
+                self.stats.final_selection = FinalSelection::DraftDecodeFailed;
+                false
+            }
+            Some(words) => {
+                let accepted = self.draft.accept_final_recast(
+                    result.boundary_ms,
+                    result.end_ms,
+                    self.config.recast_window_ms,
+                    words,
+                );
+                if !accepted {
+                    self.stats.final_selection = FinalSelection::DraftUnusable;
+                }
+                accepted
+            }
         };
-        if self.draft.accept_final_recast(
-            result.boundary_ms,
-            result.end_ms,
-            self.config.recast_window_ms,
-            words,
-        ) {
-            true
-        } else {
-            self.stats.final_selection = FinalSelection::DraftUnusable;
-            false
+        if let Some(words) = traced {
+            let outcome = match (&words, accepted) {
+                (None, _) => "decode failed",
+                (Some(_), true) => "accepted as final text",
+                (Some(_), false) => "not usable; the Draft is used instead",
+            };
+            self.trace_recast(&result, words, outcome);
         }
+        accepted
     }
 
     fn publish(&mut self) {
@@ -762,15 +932,18 @@ impl Dictation<'_> {
 
 /// The start of the first 100 ms of the audio that is 15 dB or more above the noise (the quietest
 /// tenth of the audio). For the log only.
-fn speech_onset_ms(samples: &[f32]) -> Option<i64> {
-    let db: Vec<f32> = samples
-        .chunks(CHUNK)
-        .map(|c| {
-            let rms = (c.iter().map(|s| s * s).sum::<f32>() / c.len() as f32).sqrt();
-            20.0 * rms.max(1e-9).log10()
-        })
-        .collect();
-    let mut sorted = db.clone();
+#[cfg(test)]
+pub(crate) fn speech_onset_ms(samples: &[f32]) -> Option<i64> {
+    speech_onset_from_db(&samples.chunks(CHUNK).map(chunk_db).collect::<Vec<_>>())
+}
+
+fn chunk_db(samples: &[f32]) -> f32 {
+    let rms = (samples.iter().map(|s| s * s).sum::<f32>() / samples.len() as f32).sqrt();
+    20.0 * rms.max(1e-9).log10()
+}
+
+fn speech_onset_from_db(db: &[f32]) -> Option<i64> {
+    let mut sorted = db.to_vec();
     sorted.sort_by(f32::total_cmp);
     let noise = *sorted.get(sorted.len() / 10)?;
     db.iter()
@@ -786,9 +959,144 @@ fn samples(ms: i64) -> usize {
     ms.max(0) as usize * SAMPLE_RATE / 1000
 }
 
+fn preview_needed(
+    last_nonzero: usize,
+    end: usize,
+    settled_end: Option<usize>,
+    unchecked: bool,
+) -> bool {
+    // Reusing a checked result is safe only when the added input is exactly zero.
+    // Keep the settle hold plus 500 ms of context, and retry failures/unchecked text.
+    let settled_at = last_nonzero.saturating_add(samples(SETTLE_HOLD_MS + 500));
+    unchecked || end < settled_at || !settled_end.is_some_and(|end| end >= settled_at)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn silent_preview_reuse_requires_settled_success_and_no_unchecked_words() {
+        assert!(!preview_needed(
+            0,
+            3 * SAMPLE_RATE,
+            Some(2 * SAMPLE_RATE),
+            false
+        ));
+        assert!(preview_needed(0, 3 * SAMPLE_RATE, None, false));
+        assert!(preview_needed(0, 3 * SAMPLE_RATE, Some(SAMPLE_RATE), false));
+        assert!(preview_needed(
+            0,
+            3 * SAMPLE_RATE,
+            Some(2 * SAMPLE_RATE),
+            true
+        ));
+        assert!(preview_needed(
+            3 * SAMPLE_RATE - 1,
+            3 * SAMPLE_RATE,
+            Some(2 * SAMPLE_RATE),
+            false
+        ));
+    }
+
+    #[test]
+    fn releasing_audio_preserves_the_full_recording_onset_statistic() {
+        let mut full = vec![0.001; 5 * CHUNK];
+        full.extend(vec![0.1; 3 * CHUNK]);
+        full.extend(vec![0.001; 22 * CHUNK + 37]);
+        let buffer = AudioBuffer::default();
+        buffer.push(&full);
+        let mut db = Vec::new();
+        for end in [2 * CHUNK, 6 * CHUNK, 12 * CHUNK] {
+            buffer.discard_before(end, |old| db.extend(old.chunks(CHUNK).map(chunk_db)));
+        }
+        buffer.with_samples(|tail| db.extend(tail.chunks(CHUNK).map(chunk_db)));
+        assert_eq!(speech_onset_ms(&full), Some(500));
+        assert_eq!(speech_onset_from_db(&db), speech_onset_ms(&full));
+        assert_eq!(buffer.len(), full.len());
+    }
+
+    #[test]
+    fn fixed_audio_release_preserves_recast_context_and_unfed_live_input() {
+        let config = EngineConfig {
+            models_dir: PathBuf::new(),
+            lookahead_ms: 480,
+            recast_interval: Duration::from_millis(500),
+            recast_window_ms: 15_000,
+            live_threads: 1,
+            recast_threads: 3,
+            text_trace: false,
+        };
+        let (_sender, commands) = mpsc::channel();
+        let mut pending = VecDeque::new();
+        let audio = AudioBuffer::default();
+        let full: Vec<_> = (0..20 * SAMPLE_RATE)
+            .map(|i| (i % 1000) as f32 / 1000.0)
+            .collect();
+        audio.push(&full);
+        let mut draft = Draft::default();
+        draft.apply_recast(
+            0,
+            15_000,
+            vec![
+                TimedWord {
+                    text: "alpha".into(),
+                    t0_ms: 0,
+                    t1_ms: 1000,
+                },
+                TimedWord {
+                    text: "beta".into(),
+                    t0_ms: 3000,
+                    t1_ms: 4000,
+                },
+                TimedWord {
+                    text: "gamma".into(),
+                    t0_ms: 7000,
+                    t1_ms: 8000,
+                },
+                TimedWord {
+                    text: "delta".into(),
+                    t0_ms: 10_000,
+                    t1_ms: 11_000,
+                },
+                TimedWord {
+                    text: "epsilon".into(),
+                    t0_ms: 13_000,
+                    t1_ms: 14_000,
+                },
+            ],
+        );
+        assert!(draft.next_window_start(20_000, 15_000) > 2000);
+        let context_start = samples(draft.fixed_until_ms() - 2000);
+        let emit = |_| {};
+        let mut session = Dictation {
+            config: &config,
+            generation: 1,
+            audio: &audio,
+            commands: &commands,
+            pending: &mut pending,
+            emit: &emit,
+            draft,
+            last_view: DraftView::default(),
+            stats: Stats::default(),
+            started: Instant::now(),
+            next_job_id: 0,
+            discarded_db: Vec::new(),
+        };
+        for fed_ms in [5000, 9000, 15_000] {
+            let fed = samples(fed_ms);
+            session.release_fixed_audio(fed);
+            assert_eq!(audio.copy_range(fed, fed + CHUNK), full[fed..fed + CHUNK]);
+            assert_eq!(
+                audio.copy_range(context_start, full.len()),
+                full[context_start..]
+            );
+            assert_eq!(audio.len(), full.len());
+        }
+        let retained = audio.with_samples(|s| s.len());
+        assert!(retained >= full.len() - context_start);
+        assert!(retained < full.len() - context_start + CHUNK);
+    }
 
     #[test]
     fn late_preview_cannot_match_the_final_or_the_next_dictation() {
@@ -805,6 +1113,7 @@ mod tests {
             id: 1,
             preview_cancel_ms: None,
             boundary_ms: 0,
+            start_ms: 0,
             end_ms: 1000,
             last: false,
             words: None,
@@ -859,14 +1168,32 @@ mod tests {
             recast_window_ms: 15_000,
             live_threads: 2,
             recast_threads: 6,
+            text_trace: false,
         };
-        assert_eq!(thread_counts(&config), (2, 6));
+        assert_eq!(thread_counts(&config, false, false), (2, 6));
+        assert_eq!(thread_counts_for(&config, 8, true, true), (2, 6));
         let auto = EngineConfig {
             live_threads: 0,
             recast_threads: 0,
             ..config
         };
-        let (live, recast) = thread_counts(&auto);
+        let (live, recast) = thread_counts(&auto, false, false);
         assert!((1..=4).contains(&live) && (1..=8).contains(&recast));
+        assert_eq!(thread_counts_for(&auto, 8, true, true), (1, 3));
+        assert_eq!(thread_counts_for(&auto, 4, true, true), (1, 3));
+        assert_eq!(thread_counts_for(&auto, 2, true, true), (1, 1));
+        assert_eq!(thread_counts_for(&auto, 8, false, false), (2, 6));
+        assert_eq!(
+            thread_counts_for(
+                &EngineConfig {
+                    live_threads: 4,
+                    ..auto
+                },
+                8,
+                true,
+                false
+            ),
+            (4, 4)
+        );
     }
 }
