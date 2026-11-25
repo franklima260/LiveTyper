@@ -353,6 +353,7 @@ fn run(
         }
         return;
     }
+    log_microphones();
     let open = || -> Result<Stream, String> {
         open_microphone(microphone, shared.clone()).map(|stream| Box::new(stream) as Stream)
     };
@@ -607,15 +608,48 @@ impl<'a> Microphone<'a> {
     }
 }
 
+/// The names that the `microphone` setting accepts, on every platform.
+fn microphone_names() -> Vec<String> {
+    cpal::default_host()
+        .input_devices()
+        .map(|devices| {
+            devices
+                .filter_map(|d| d.description().ok().map(|desc| desc.name().to_owned()))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// Logs the microphone names, so the user can copy one into the `microphone` setting.
+fn log_microphones() {
+    let names = microphone_names();
+    if names.is_empty() {
+        log::info!("microphones: none found");
+    } else {
+        let quoted: Vec<String> = names.iter().map(|n| format!("\"{n}\"")).collect();
+        log::info!(
+            "microphones (names for the microphone setting): {}",
+            quoted.join(", ")
+        );
+    }
+}
+
 fn open_microphone(name: &str, shared: Arc<Shared>) -> Result<cpal::Stream, String> {
     let host = cpal::default_host();
     let device = if name.is_empty() {
         host.default_input_device().ok_or("No microphone found.")?
     } else {
-        host.input_devices()
+        match host
+            .input_devices()
             .map_err(|e| e.to_string())?
             .find(|d| d.description().is_ok_and(|desc| desc.name() == name))
-            .ok_or_else(|| format!("Microphone \"{name}\" not found."))?
+        {
+            Some(device) => device,
+            None => {
+                log_microphones();
+                return Err(format!("Microphone \"{name}\" not found."));
+            }
+        }
     };
     let supported = device
         .default_input_config()

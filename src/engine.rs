@@ -292,13 +292,19 @@ impl Drop for Models {
     }
 }
 
+/// How to get the models, as the README says for each platform.
+#[cfg(windows)]
+const DOWNLOAD_HINT: &str = "Run scripts\\download-models.ps1.";
+#[cfg(not(windows))]
+const DOWNLOAD_HINT: &str = "Run livetyper-download-models (Ubuntu package) or download-models.sh (release archive or scripts folder).";
+
 impl Models {
     fn load(config: &EngineConfig) -> Result<Models, String> {
         let live_path = config.models_dir.join(LIVE_MODEL);
         let recast_path = config.models_dir.join(RECAST_MODEL);
         if !live_path.is_file() || !recast_path.is_file() {
             return Err(format!(
-                "Models not found in {}. Run scripts\\download-models.ps1.",
+                "Models not found in {}. {DOWNLOAD_HINT}",
                 config.models_dir.display()
             ));
         }

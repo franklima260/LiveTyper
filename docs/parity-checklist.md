@@ -10,7 +10,7 @@ merge of `text-trace-and-linux-tray` (2026-11-25). Status: **done**, **open**, o
 | # | Gap | Missing on | Status |
 |---|---|---|---|
 | 1 | Startup errors (no keyboard access, portal registry, shortcut not bound or declined) end the process silently; no tray, no message | KDE, GNOME | open |
-| 2 | "Models not found" names `scripts\download-models.ps1` on Linux too | KDE, GNOME | open |
+| 2 | "Models not found" names `scripts\download-models.ps1` on Linux too | KDE, GNOME | done: per-platform hint in `src/engine.rs` |
 | 3 | No follow-up spacing (ydotool and Klipper paths never call `follow_up_text`) | KDE | open |
 | 4 | Terminals get Ctrl+V, which they do not paste; Windows sends Ctrl+Shift+V | GNOME | open |
 | 5 | Tray: different image (drawn microphone), no muted state for paused, microphone closed or failing, or a failed Dictation; tooltip has no hint or reason | Windows | done: same PNGs, tints, states and tooltips as Linux (`src/icon.rs`, `tray_state` in `src/app.rs`) |
@@ -33,19 +33,23 @@ merge of `text-trace-and-linux-tray` (2026-11-25). Status: **done**, **open**, o
 
 | # | Gap | Missing on | Status |
 |---|---|---|---|
-| 16 | Settings template is Windows-worded (paths, "sign in to Windows") | KDE, GNOME | open |
+| 16 | Settings template is Windows-worded (paths, "sign in to Windows") | KDE, GNOME | done: worded for both; settings Linux ignores say "Windows only for now" until items 9 and 10 land |
 | 17 | Log timestamps are Unix seconds, not local date and time | KDE, GNOME | open |
-| 18 | Message durations: Windows 3, 5 or 8 s, Linux 6 s; Linux only logs a microphone error during a follow-up | all | open |
+| 18 | Message durations: Windows 3, 5 or 8 s, Linux 6 s; Linux only logs a microphone error during a follow-up | all | durations done (6 s on both); the Linux follow-up microphone message is open |
 | 19 | Open settings has no fallback editor for `.toml` | KDE, GNOME | open |
 | 20 | No app icon (exe resource, desktop file `Icon=`) | all | open |
 | 21 | Tray hint shows the configured Talk Key, not the one GNOME bound | GNOME | open |
 | 22 | After an Explorer restart the tray icon came back as idle | Windows | done (re-added with the current state) |
-| 23 | No way to find microphone names | all | open |
+| 23 | No way to find microphone names | all | done: the log lists them at start and when a name is not found |
 | 24 | No package (PKGBUILD with desktop file and ydotool dependency) | KDE | open |
 | 25 | `ydotool` has no timeout; a hung ydotoold hangs the Dictation | KDE | open |
 | 26 | Paste focus guard | Windows, KDE | product decision (see `docs/windows-parity-plan.md`, item 6) |
 
-## Not a parity gap`n`n- Linux asks the microphone for 40 ms capture batches to save CPU (`capture_config` in `src/audio.rs`). Windows keeps the device default: WASAPI shared mode does not reliably accept a fixed buffer size, and the user sees no difference.`n`n## OS limits
+## Not a parity gap
+
+- Linux asks the microphone for 40 ms capture batches to save CPU (`capture_config` in `src/audio.rs`). Windows keeps the device default: WASAPI shared mode does not reliably accept a fixed buffer size, and the user sees no difference.
+
+## OS limits
 
 - KDE cannot swallow the Talk Key or Escape: evdev can only observe keys without grabbing the keyboard from KWin. The fix would be a compositor binding (GlobalShortcuts portal on Plasma 6), a redesign rather than a port.
 - KDE types only US-layout ASCII through ydotool; other text falls back to Klipper.

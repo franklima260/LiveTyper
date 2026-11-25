@@ -116,29 +116,31 @@ const TEMPLATE: &str = r#"# LiveTyper settings. Restart LiveTyper after a change
 # A key that is not in this file takes its default value.
 
 # Hold this key combination to dictate. Examples: "Ctrl+Space", "Ctrl+Alt+D", "F9".
-# On Windows the Talk Key is intercepted. On Linux choose a chord that does not conflict.
+# Windows and GNOME keep the Talk Key from the app in front. On KDE that app also gets it, so
+# choose a chord that it does not use. On GNOME, GNOME Settings can keep a binding of its own.
 talk_key = "Ctrl+Space"
 
-# Scratch Pad position: the center of its bottom edge, in screen pixels.
+# Scratch Pad position: the center of its bottom edge, in screen pixels (Windows only for now).
 # Without these two keys, the Scratch Pad shows at the bottom center of the main screen.
 # scratch_pad_x = 960
 # scratch_pad_y = 1000
 scratch_pad_width = 640
 
-# Microphone name. Empty uses the default input device.
+# Microphone name. Empty uses the default input device. The log lists the names at each start.
 microphone = ""
 
 # When the microphone is open. While it is open, LiveTyper keeps the last 3 seconds of audio in
 # memory only (never on disk), so that a Dictation also gets the start of a word that you began a
 # moment before you pushed the Talk Key.
-#   "always"    = all the time while LiveTyper runs. Windows shows the microphone icon all the time.
+#   "always"    = all the time while LiveTyper runs. The system shows that the microphone is in use.
 #   "after_use" = from a Dictation until microphone_open_after_use_min minutes after the last one.
 #                 Use this with a Bluetooth headset: while its microphone is open, its sound is worse.
 #   "dictation" = only while you hold the Talk Key. The start of a word before the push is lost.
 microphone_open = "always"
 microphone_open_after_use_min = 5
 
-# Folder with the model files. Empty = %LOCALAPPDATA%\LiveTyper\models.
+# Folder with the model files. Empty = %LOCALAPPDATA%\LiveTyper\models on Windows,
+# ~/.local/share/livetyper/models on Linux.
 models_dir = ""
 
 # Unload the models after this many minutes without a Dictation.
@@ -163,10 +165,10 @@ min_hold_ms = 300
 live_threads = 0
 recast_threads = 0
 
-# Start LiveTyper when you sign in to Windows.
+# Start LiveTyper when you sign in (Windows only for now).
 start_with_windows = true
-# How: "registry" (a Run value in the registry) or "startup_folder" (a shortcut in the Startup
-# folder). If one way does not work on a PC, try the other.
+# How, on Windows: "registry" (a Run value in the registry) or "startup_folder" (a shortcut in the
+# Startup folder). If one way does not work on a PC, try the other.
 startup_method = "registry"
 
 # Text Trace, for debugging spacing and formatting. Off by default. When on, LiveTyper keeps a
@@ -364,7 +366,7 @@ mod tests {
         assert!(!s.start_with_windows);
         assert_eq!(s.startup_method, StartupMethod::StartupFolder);
         assert_eq!(text.lines().count(), TEMPLATE.lines().count());
-        assert!(text.contains("# Start LiveTyper when you sign in to Windows."));
+        assert!(text.contains("# Start LiveTyper when you sign in (Windows only for now)."));
         // A key that is not in the text is added; a commented key is not changed.
         let text = with_values(
             "# talk_key = \"F9\"

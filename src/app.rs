@@ -79,6 +79,8 @@ const IDLE_CHECK_MS: u32 = 60_000;
 /// It includes the wait for the user to release Alt or Win before the paste keys.
 const PASTE_GUARD_MS: u32 = paste::MODIFIER_WAIT.as_millis() as u32 + 5_000;
 const NOT_PASTED_MESSAGE: &str = "Not pasted. Push Ctrl+V.";
+/// How long a message shows in the Scratch Pad, as on Linux.
+const MESSAGE_TIME: Duration = Duration::from_secs(6);
 /// A Dictation that starts this soon after the last paste into the same window is a follow-up:
 /// its text gets a space before it, so that it does not touch the last text.
 const FOLLOW_UP_WINDOW: Duration = Duration::from_secs(30);
@@ -472,7 +474,7 @@ impl App {
             UiEvent::Key(KeyEvent::TalkDown) if self.paused => {
                 self.show_message(
                     "Dictation is paused. Resume it from the tray menu.".into(),
-                    Duration::from_secs(3),
+                    MESSAGE_TIME,
                 );
             }
             UiEvent::Key(KeyEvent::TalkUp) if self.paused => {}
@@ -559,7 +561,7 @@ impl App {
                         log::error!("the last Dictation failed; the next one continues: {message}");
                     } else {
                         self.problem = Some(message.trim_end_matches('.').to_owned());
-                        self.show_message(message, Duration::from_secs(8));
+                        self.show_message(message, MESSAGE_TIME);
                     }
                 }
             }
@@ -567,11 +569,11 @@ impl App {
                 if self.dictation.next() != Next::None {
                     // The microphone records for the next Dictation: only that one stops.
                     self.step(Event::Escape);
-                    self.show_message(message, Duration::from_secs(5));
+                    self.show_message(message, MESSAGE_TIME);
                 } else if matches!(self.dictation.state(), State::Recording | State::Finishing) {
                     self.step(Event::Failed);
                     self.problem = Some(message.trim_end_matches('.').to_owned());
-                    self.show_message(message, Duration::from_secs(5));
+                    self.show_message(message, MESSAGE_TIME);
                 }
             }
             UiEvent::PasteKeysSent {
@@ -619,7 +621,7 @@ impl App {
                     }
                 }
                 if result == PasteResult::NotPasted && self.dictation.state() == State::Idle {
-                    self.show_message(NOT_PASTED_MESSAGE.into(), Duration::from_secs(3));
+                    self.show_message(NOT_PASTED_MESSAGE.into(), MESSAGE_TIME);
                 }
             }
         }
@@ -1127,7 +1129,7 @@ impl App {
                 "Dictation resumed."
             }
             .into(),
-            Duration::from_secs(3),
+            MESSAGE_TIME,
         );
         self.update_tray();
     }
