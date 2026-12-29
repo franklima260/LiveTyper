@@ -5,7 +5,7 @@
 # shaderc and spirv-headers).
 
 pkgname=livetyper
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Local speech-to-text dictation: hold a key, speak, and the text appears'
 arch=('x86_64')

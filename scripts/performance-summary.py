@@ -162,7 +162,7 @@ def summarize(path, corpus, timing=None):
         log = Path(path).with_suffix('.app.log')
         if log.exists():
             lines = log.read_text().splitlines()
-            start = next((float(line.split()[0]) for line in lines if 'LiveTyper 0.1.0 started' in line), None)
+            start = next((float(line.split()[0]) for line in lines if 'LiveTyper ' in line and line.endswith(' started')), None)
             mic = next((float(line.split()[0]) for line in lines if 'microphone open in' in line), None)
             summary['main_log_to_microphone_ready_ms'] = (mic - start) * 1000 if start and mic else None
     return summary

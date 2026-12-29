@@ -7,7 +7,9 @@ Choose a download for your desktop:
 
 The Linux downloads use CPU speech recognition. The Windows Vulkan build needs a compatible Vulkan driver. All builds need an x86-64 CPU with AVX2. Speech models are downloaded separately (about 1.4 GB) and checked against SHA-256 hashes.
 
-This version includes GNOME portal hold-to-talk, automatic paste with remembered permission, the Scratch Pad, Escape cancellation, follow-up spacing, high-DPI rendering, and the Ctrl+Space release-order fix confirmed in issue #7.
+This version fixes the first Dictation after start pasting nothing on Windows with Vulkan (issue #9): LiveTyper now compiles the GPU shaders while the models load. On Windows it also waits for the final Recast after a cold load instead of pasting a rough Draft, waits for Alt or Win to be released before pasting, lets Escape cancel a paste that is still waiting, and no longer leaves the dictated text on the clipboard after a paste.
+
+Windows and Linux now share a tray icon with Pause/Resume, a muted icon with the reason when LiveTyper cannot dictate, and a Text Trace: an opt-in, memory-only record of recent Dictations that helps find the cause of double spaces or odd formatting, with a selective export to a private folder. Text Trace is off by default; the README explains how to use it safely. Linux also gets Paste Last Dictation, start at login, Scratch Pad placement, KDE follow-up spacing, and lower capture and dictation overhead. Windows gets an app icon.
 
 Quit LiveTyper before updating. Keep your settings and models. After an Ubuntu update, sign out and back in to reload the extension. A per-user extension copy takes precedence over the packaged copy and must be updated too. See the README for full installation and update instructions.
 

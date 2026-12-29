@@ -239,7 +239,7 @@ The preview sends basic text through ydotool to the currently focused app after 
 The amd64 Ubuntu package includes LiveTyper and the Scratch Pad extension for GNOME Shell 50. Install the package and download the speech models as your regular user:
 
 ```sh
-sudo apt install ./livetyper_0.1.0_amd64.deb
+sudo apt install ./livetyper_0.1.1_amd64.deb
 livetyper-download-models
 ```
 
