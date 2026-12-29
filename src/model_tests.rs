@@ -533,3 +533,57 @@ fn missing_models_give_an_error_that_names_the_folder() {
 mod live_writing;
 
 mod recast_replay;
+
+/// Issue #9: the first Dictation after the models load must finish within the release deadline.
+/// A GPU backend builds its pipelines on the first decode; without the warm-up in `Models::load`
+/// that took 3.5 s on a cold Mesa shader cache, so the deadline pasted an empty Draft. The test
+/// turns the Mesa cache off, which takes effect when it is the first test to start the GPU, for
+/// example when it runs alone.
+#[test]
+#[ignore = "needs the models"]
+fn first_dictation_after_a_cold_load_finishes_within_the_release_deadline() {
+    let Some(dir) = models_dir_or_skip("first_dictation_after_a_cold_load") else {
+        return;
+    };
+    let _lock = one_at_a_time();
+    // SAFETY: the tests that start the models run one at a time, and nothing else reads this.
+    unsafe { std::env::set_var("MESA_SHADER_CACHE_DISABLE", "true") };
+    let rig = Rig::new(dir);
+    // A short phrase, as in the issue: "The train leaves the station."
+    let (samples, _) = fixture("tts-05s");
+    let samples = &samples[..SAMPLE_RATE * 3 / 2];
+    let audio = Arc::new(AudioBuffer::default());
+    // The Talk Key is up before the models are ready, as in the issue.
+    rig.engine.start(1, audio.clone());
+    audio.push(samples);
+    audio.close();
+    rig.engine.stop(1);
+
+    let mut ready = None;
+    let (final_at, text) = loop {
+        let (at, event) = rig
+            .events
+            .recv_timeout(FINAL_TIMEOUT)
+            .expect("an engine event");
+        match event {
+            EngineEvent::Ready { .. } => ready = Some(at),
+            EngineEvent::Final { text, .. } => break (at, text),
+            EngineEvent::Error { message, .. } => panic!("{message}"),
+            _ => {}
+        }
+    };
+    let ready = ready.expect("a Ready event before the Final event");
+    // The Windows app starts its release deadline, 2000 ms by default, when the models are ready.
+    let deadline = Duration::from_millis(2000);
+    let took = final_at - ready;
+    println!(
+        "first Dictation: Final {} ms after Ready (deadline {} ms)",
+        took.as_millis(),
+        deadline.as_millis()
+    );
+    assert!(
+        took < deadline,
+        "the Final came {took:?} after Ready; the deadline is {deadline:?}"
+    );
+    assert_eq!(text, "The train leaves the station.");
+}

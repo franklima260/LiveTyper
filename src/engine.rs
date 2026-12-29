@@ -31,6 +31,8 @@ const MIN_PREVIEW_SAMPLES: usize = SAMPLE_RATE * 3 / 2;
 /// Each Recast also decodes this much audio before the fixed boundary, so that the first words
 /// after the boundary have left context. The words in the context are not used.
 const RECAST_CONTEXT_MS: i64 = 2000;
+/// The silence that warms up the models after they load.
+const WARM_UP_SAMPLES: usize = SAMPLE_RATE * 2;
 const IDLE_POLL: Duration = Duration::from_millis(15);
 
 #[derive(Debug, Clone)]
@@ -317,14 +319,15 @@ impl Models {
         };
         let live_model = load(&live_path)?;
         let recast_model = load(&recast_path)?;
-        let gpu = |model: &Model| {
-            cfg!(target_os = "linux")
-                && model.device().is_ok_and(|device| {
-                    matches!(device.device_type, DeviceType::Gpu | DeviceType::Igpu)
-                })
+        let on_gpu = |model: &Model| {
+            model.device().is_ok_and(|device| {
+                matches!(device.device_type, DeviceType::Gpu | DeviceType::Igpu)
+            })
         };
-        let live_gpu = gpu(&live_model);
-        let recast_gpu = gpu(&recast_model);
+        let warm_up = on_gpu(&live_model) || on_gpu(&recast_model);
+        // The GPU thread counts are tuned on Linux only.
+        let live_gpu = cfg!(target_os = "linux") && on_gpu(&live_model);
+        let recast_gpu = cfg!(target_os = "linux") && on_gpu(&recast_model);
         let (live_threads, recast_threads) = thread_counts(config, live_gpu, recast_gpu);
         let session = |model: &Model, path: &Path, n_threads: i32| -> Result<Session, String> {
             model
@@ -334,9 +337,16 @@ impl Models {
                 })
                 .map_err(|e| format!("The model {} cannot start: {e}", path.display()))
         };
-        let live = session(&live_model, &live_path, live_threads)?;
-        let recast = session(&recast_model, &recast_path, recast_threads)?;
-        log::info!("models loaded (threads: live {live_threads}, recast {recast_threads})");
+        let mut live = session(&live_model, &live_path, live_threads)?;
+        let mut recast = session(&recast_model, &recast_path, recast_threads)?;
+        let warm_up_ms = warm_up.then(|| {
+            let started = Instant::now();
+            warm_up_models(config, &mut live, &mut recast);
+            started.elapsed().as_millis()
+        });
+        log::info!(
+            "models loaded (threads: live {live_threads}, recast {recast_threads}, GPU warm-up {warm_up_ms:?} ms)"
+        );
 
         let (jobs, job_receiver) = mpsc::channel();
         let (result_sender, results) = mpsc::channel();
@@ -350,6 +360,44 @@ impl Models {
             results,
             worker: Some(worker),
         })
+    }
+}
+
+/// Decodes a short silence with both models before the first Dictation. A GPU backend builds its
+/// compute pipelines on the first decode, which can take seconds without a warm shader cache
+/// (issue #9). Doing it here keeps that time inside "loading models", before the release
+/// deadline starts.
+fn warm_up_models(config: &EngineConfig, live: &mut Session, recast: &mut Session) {
+    let silence = vec![0.0_f32; WARM_UP_SAMPLES];
+    match live.stream(&RunOptions::default(), &live_stream_options(config)) {
+        Ok(mut stream) => {
+            for chunk in silence.chunks(CHUNK) {
+                if let Err(e) = stream.feed(chunk) {
+                    log::warn!("live warm-up: {e}");
+                    break;
+                }
+            }
+            if let Err(e) = stream.finalize() {
+                log::warn!("live warm-up finalize: {e}");
+            }
+        }
+        Err(e) => log::warn!("live warm-up: {e}"),
+    }
+    let options = RunOptions {
+        timestamps: TimestampKind::Word,
+        ..Default::default()
+    };
+    if let Err(e) = recast.run(&silence, &options) {
+        log::warn!("recast warm-up: {e}");
+    }
+}
+
+fn live_stream_options(config: &EngineConfig) -> StreamOptions {
+    StreamOptions {
+        family: Some(StreamExtension::ParakeetStream(ParakeetStreamOptions {
+            att_context_right: Some(right_context(config.lookahead_ms)),
+        })),
+        ..Default::default()
     }
 }
 
@@ -514,19 +562,14 @@ impl Dictation<'_> {
         } = models;
         let jobs = jobs.as_ref().expect("Recast worker is running");
 
-        let stream_options = StreamOptions {
-            family: Some(StreamExtension::ParakeetStream(ParakeetStreamOptions {
-                att_context_right: Some(right_context(self.config.lookahead_ms)),
-            })),
-            ..Default::default()
-        };
-        let mut stream = match live.stream(&RunOptions::default(), &stream_options) {
-            Ok(stream) => Some(stream),
-            Err(e) => {
-                log::error!("live stream: {e}");
-                None
-            }
-        };
+        let mut stream =
+            match live.stream(&RunOptions::default(), &live_stream_options(self.config)) {
+                Ok(stream) => Some(stream),
+                Err(e) => {
+                    log::error!("live stream: {e}");
+                    None
+                }
+            };
 
         let mut fed = 0;
         let mut active: Option<ActiveRecast> = None;
