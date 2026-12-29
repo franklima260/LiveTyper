@@ -928,6 +928,33 @@ mod tests {
                 &mut descriptor,
             );
             assert!(error.is_ok(), "GetNamedSecurityInfoW: {error:?}");
+            let sddl = dacl_text(descriptor);
+            let _ = LocalFree(Some(HLOCAL(descriptor.0)));
+            sddl
+        }
+    }
+
+    /// `sddl` as Windows writes it back. Windows writes some accounts by a short name,
+    /// such as `LA` for the built-in Administrator that CI runs as, not by their SID.
+    fn written_by_windows(sddl: &str) -> String {
+        unsafe {
+            let mut descriptor = PSECURITY_DESCRIPTOR::default();
+            ConvertStringSecurityDescriptorToSecurityDescriptorW(
+                &HSTRING::from(sddl),
+                SDDL_REVISION_1,
+                &mut descriptor,
+                None,
+            )
+            .unwrap();
+            let text = dacl_text(descriptor);
+            let _ = LocalFree(Some(HLOCAL(descriptor.0)));
+            text
+        }
+    }
+
+    /// The access list of `descriptor` in SDDL.
+    unsafe fn dacl_text(descriptor: PSECURITY_DESCRIPTOR) -> String {
+        unsafe {
             let mut text = PWSTR::null();
             ConvertSecurityDescriptorToStringSecurityDescriptorW(
                 descriptor,
@@ -939,7 +966,6 @@ mod tests {
             .unwrap();
             let sddl = text.to_string().unwrap();
             let _ = LocalFree(Some(HLOCAL(text.0 as *mut _)));
-            let _ = LocalFree(Some(HLOCAL(descriptor.0)));
             sddl
         }
     }
@@ -970,12 +996,14 @@ mod tests {
         write_export(&store, &[chosen], ExportOptions::default(), &folder).unwrap();
         // Only this user, and not inherited from the parent: like mode 0700 and 0600 on Linux.
         let sid = current_user_sid().unwrap();
-        let only_me = format!("D:P(A;OICI;FA;;;{sid})");
+        let only_me = written_by_windows(&format!("D:P(A;OICI;FA;;;{sid})"));
         assert_eq!(dacl(&folder), only_me);
+        // The user as Windows writes it: the SID, or a short name such as `LA`.
+        let me = only_me.trim_end_matches(')').rsplit(";;;").next().unwrap();
         let text_file = folder.join("text-trace.txt");
         let file_dacl = dacl(&text_file);
         assert!(
-            file_dacl.contains(&sid)
+            file_dacl.contains(&format!(";;;{me})"))
                 && !file_dacl.contains(";;;BA)")
                 && !file_dacl.contains(";;;BU)"),
             "the file allows others: {file_dacl}"
