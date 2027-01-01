@@ -19,6 +19,8 @@ pub enum Status<'a> {
     Listening,
     Loading,
     Finishing,
+    /// "Fix a word" opens when the text is ready.
+    FixNext,
     Message(&'a str),
 }
 
@@ -28,6 +30,8 @@ pub struct ScratchPad {
     draft: gtk4::Label,
     hint: gtk4::Label,
     show_hints: bool,
+    /// What the keys do during the recording.
+    recording_hint: String,
     meter: gtk4::DrawingArea,
     peak: Rc<RefCell<PeakMeter>>,
     shell: Option<ShellPad>,
@@ -52,6 +56,7 @@ impl ScratchPad {
         width: u32,
         position: Option<(i32, i32)>,
         show_hints: bool,
+        recording_hint: String,
         layer_shell: bool,
         on_key: impl Fn(KeyEvent) + 'static,
     ) -> Self {
@@ -83,21 +88,7 @@ impl ScratchPad {
         let panel = gtk4::Box::new(gtk4::Orientation::Horizontal, METER_GAP as i32);
         panel.add_css_class("livetyper-panel");
         window.add_css_class("livetyper-window");
-        let provider = gtk4::CssProvider::new();
-        provider.load_from_data(&format!(
-            ".livetyper-window {{ background: transparent; }}
-             .livetyper-panel {{ background: #{BACKGROUND:06x}; border: {BORDER}px solid #{OUTLINE:06x};
-                                 border-radius: {CORNER_RADIUS}px; padding: {VERTICAL_PADDING}px {HORIZONTAL_PADDING}px; }}
-             .livetyper-status {{ color: #{STATUS_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
-             .livetyper-draft {{ color: #{CHECKED_TEXT:06x}; font-size: {DRAFT_SIZE}px; }}
-             .livetyper-hint {{ color: #{UNCHECKED_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
-             .livetyper-panel scrollbar slider {{ min-width: 4px; min-height: 4px; margin: 0; }}"
-        ));
-        gtk4::style_context_add_provider_for_display(
-            &gtk4::prelude::WidgetExt::display(&window),
-            &provider,
-            gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
+        style(&window);
 
         let text = gtk4::Box::new(gtk4::Orientation::Vertical, TEXT_GAP as i32);
         text.set_hexpand(true);
@@ -178,6 +169,7 @@ impl ScratchPad {
             draft,
             hint,
             show_hints,
+            recording_hint,
             meter,
             peak,
             shell: if layer_shell {
@@ -269,12 +261,13 @@ impl ScratchPad {
             Status::Listening => "● Listening",
             Status::Loading => "● Recording · loading models…",
             Status::Finishing => "● Finishing…",
+            Status::FixNext => "● Fix a word opens next…",
             Status::Message(message) => message,
         };
         self.status.set_text(text);
         let hint = match status {
-            Status::Listening | Status::Loading => RECORDING_HINT,
-            Status::Finishing => FINISHING_HINT,
+            Status::Listening | Status::Loading => &self.recording_hint,
+            Status::Finishing | Status::FixNext => FINISHING_HINT,
             Status::Message(_) => "",
         };
         let hint = if self.show_hints { hint } else { "" };
@@ -387,6 +380,25 @@ impl ScratchPad {
             shell.last_update.replace(Some(frame));
         }
     }
+}
+
+/// The look of the Scratch Pad, which "Fix a word" shares.
+pub fn style(window: &impl IsA<gtk4::Widget>) {
+    let provider = gtk4::CssProvider::new();
+    provider.load_from_data(&format!(
+            ".livetyper-window {{ background: transparent; }}
+             .livetyper-panel {{ background: #{BACKGROUND:06x}; border: {BORDER}px solid #{OUTLINE:06x};
+                                 border-radius: {CORNER_RADIUS}px; padding: {VERTICAL_PADDING}px {HORIZONTAL_PADDING}px; }}
+             .livetyper-status {{ color: #{STATUS_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
+             .livetyper-draft {{ color: #{CHECKED_TEXT:06x}; font-size: {DRAFT_SIZE}px; }}
+             .livetyper-hint {{ color: #{UNCHECKED_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
+             .livetyper-panel scrollbar slider {{ min-width: 4px; min-height: 4px; margin: 0; }}"
+        ));
+    gtk4::style_context_add_provider_for_display(
+        &gtk4::prelude::WidgetExt::display(window),
+        &provider,
+        gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
+    );
 }
 
 /// Places the layer-shell Scratch Pad so that the center of its bottom edge is at point, on the
@@ -555,7 +567,15 @@ mod tests {
             .flags(gio::ApplicationFlags::NON_UNIQUE)
             .build();
         app.register(gio::Cancellable::NONE).unwrap();
-        let pad = ScratchPad::new(&app, 480, None, true, true, |_| {});
+        let pad = ScratchPad::new(
+            &app,
+            480,
+            None,
+            true,
+            RECORDING_HINT.to_owned(),
+            true,
+            |_| {},
+        );
         pad.show_overlay(Status::Listening);
         let buffer = Arc::new(AudioBuffer::default());
         let capture = Capture::new(String::new(), KeepOpen::Always, |error| panic!("{error}"));

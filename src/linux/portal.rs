@@ -401,6 +401,8 @@ const TERMINAL_CLASSES: &[&str] = &[
     "UXTerm",
     "org.kde.konsole",
     "konsole",
+    "org.kde.yakuake",
+    "yakuake",
     "com.gexperts.Tilix",
     "Terminator",
     "com.raggesilver.BlackBox",

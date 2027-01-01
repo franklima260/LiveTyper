@@ -46,6 +46,24 @@ pub fn file_to_edit(path: PathBuf) -> PathBuf {
     path
 }
 
+/// Adds `word` to the end of the word list, unless it is there.
+#[cfg(target_os = "linux")]
+pub fn add(path: &Path, word: &str) -> std::io::Result<()> {
+    create(path)?;
+    let text = std::fs::read_to_string(path)?;
+    if text.lines().any(|line| line.trim() == word) {
+        return Ok(());
+    }
+    // A file edited by hand may not end with a line break.
+    let gap = if text.is_empty() || text.ends_with('\n') {
+        ""
+    } else {
+        "\n"
+    };
+    let mut file = std::fs::OpenOptions::new().append(true).open(path)?;
+    std::io::Write::write_all(&mut file, format!("{gap}{word}\n").as_bytes())
+}
+
 fn create(path: &Path) -> std::io::Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)?;
@@ -82,6 +100,13 @@ mod tests {
         std::fs::write(&path, "Parakeet\n").unwrap();
         create(&path).unwrap();
         assert_eq!(load(&path), ["Parakeet"]);
+        #[cfg(target_os = "linux")]
+        {
+            std::fs::write(&path, "Parakeet").unwrap();
+            add(&path, "KiCad").unwrap();
+            add(&path, "Parakeet").unwrap();
+            assert_eq!(load(&path), ["Parakeet", "KiCad"]);
+        }
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

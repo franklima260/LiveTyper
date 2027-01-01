@@ -19,6 +19,13 @@ pub struct Settings {
     pub scratch_pad_width: u32,
     /// Show what the keys do in the Scratch Pad.
     pub show_key_hints: bool,
+    /// Keep the Talk Key's modifier down this long after the release to fix a word before the
+    /// paste. 0 turns it off. KDE only for now.
+    #[cfg_attr(windows, allow(dead_code))]
+    pub fix_word_hold_ms: u32,
+    /// Opens "Fix a word" for the last Dictation. Empty turns it off. KDE only for now.
+    #[cfg_attr(windows, allow(dead_code))]
+    pub fix_word_key: String,
     pub microphone: String,
     pub microphone_open: MicrophoneOpen,
     pub microphone_open_after_use_min: u32,
@@ -47,6 +54,8 @@ impl Default for Settings {
             scratch_pad_y: None,
             scratch_pad_width: 640,
             show_key_hints: true,
+            fix_word_hold_ms: 500,
+            fix_word_key: "Meta+Shift+Space".into(),
             microphone: String::new(),
             microphone_open: MicrophoneOpen::Always,
             microphone_open_after_use_min: 5,
@@ -131,6 +140,13 @@ scratch_pad_width = 640
 
 # Show what the keys do in the last line of the Scratch Pad.
 show_key_hints = true
+
+# Fix a word that LiveTyper heard wrong (KDE only for now).
+# Before the paste: let go of the Talk Key's main key, but keep its modifier (Ctrl) down this long,
+# in ms. 0 = off. A Talk Key without a modifier, such as "F9", cannot do this.
+fix_word_hold_ms = 500
+# After the paste: this shortcut. "" = off. "Fix a Word" in the tray menu does the same.
+fix_word_key = "Meta+Shift+Space"
 
 # Microphone name. Empty uses the default input device. The log lists the names at each start.
 microphone = ""

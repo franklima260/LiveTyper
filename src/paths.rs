@@ -39,6 +39,12 @@ pub fn words_file() -> PathBuf {
     dir.join("words.txt")
 }
 
+/// What the user wants typed in place of a misheard word (see `linux/replacements.rs`).
+#[cfg(target_os = "linux")]
+pub fn replacements_file() -> PathBuf {
+    roaming_dir().join("replacements.txt")
+}
+
 #[cfg(target_os = "linux")]
 fn xdg_dir(variable: &str, home_relative: &str) -> PathBuf {
     std::env::var_os(variable)

@@ -111,7 +111,9 @@ pub enum MenuCommand {
     TextTrace,
     TogglePause,
     PasteLast,
+    FixWord,
     EditWords,
+    EditReplacements,
     OpenSettings,
     OpenLog,
     Quit,
@@ -380,6 +382,8 @@ pub struct MenuState {
     pub paused: bool,
     /// Paste Last Dictation can run: there is a last text and nothing else runs.
     pub can_paste_last: bool,
+    /// "Fix a Word" works on this desktop.
+    pub can_fix: bool,
 }
 
 /// One menu item. A separator has no label and no command.
@@ -404,7 +408,7 @@ fn menu_items(state: MenuState) -> Vec<Item> {
         command: None,
         enabled: true,
     };
-    vec![
+    let mut items = vec![
         item(1, "Text Trace…", MenuCommand::TextTrace, true),
         item(
             2,
@@ -429,7 +433,23 @@ fn menu_items(state: MenuState) -> Vec<Item> {
         item(8, "Open log", MenuCommand::OpenLog, true),
         separator(9),
         item(10, "Quit", MenuCommand::Quit, true),
-    ]
+    ];
+    if state.can_fix {
+        items.insert(
+            4,
+            item(11, "Fix a Word", MenuCommand::FixWord, state.can_paste_last),
+        );
+        items.insert(
+            7,
+            item(
+                12,
+                "Edit automatic fixes",
+                MenuCommand::EditReplacements,
+                true,
+            ),
+        );
+    }
+    items
 }
 
 fn item_props(item: &Item) -> HashMap<String, glib::Variant> {

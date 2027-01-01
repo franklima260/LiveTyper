@@ -4,12 +4,22 @@
 mod a11y;
 #[path = "linux/autostart.rs"]
 mod autostart;
+#[path = "linux/clipboard.rs"]
+mod clipboard;
+#[path = "linux/fix.rs"]
+mod fix;
+#[path = "linux/in_place.rs"]
+mod in_place;
 #[path = "linux/kwin.rs"]
 mod kwin;
 #[path = "linux/pad.rs"]
 mod pad;
 #[path = "linux/portal.rs"]
 mod portal;
+#[path = "linux/replacements.rs"]
+mod replacements;
+#[path = "linux/shortcut.rs"]
+mod shortcut;
 #[path = "linux/trace_window.rs"]
 mod trace_window;
 #[path = "linux/tray.rs"]
@@ -34,12 +44,14 @@ use crate::audio::{AudioBuffer, Capture, KeepOpen, SAMPLE_RATE};
 use crate::dictation::{Action, Dictation, Event, Next, State, insertion_text};
 use crate::draft::DraftView;
 use crate::engine::{Engine, EngineConfig, EngineEvent};
-use crate::hotkey::{Hotkeys, KeyEvent};
+use crate::hotkey::{Chord, Hotkeys, KeyEvent};
+use crate::pad_style::RECORDING_HINT;
 use crate::settings::{MicrophoneOpen, Settings};
 use crate::trace::{EngineTrace, PasteTrace, ReadBack, TraceStore};
 
 use trace_window::SharedStore;
 
+use fix::{FixPanel, Fixed};
 use pad::{ScratchPad, Status};
 
 const APP_ID: &str = "io.github.franklima260.LiveTyper";
@@ -52,6 +64,11 @@ const PORTAL_FOCUS_POLL: Duration = Duration::from_millis(20);
 const READ_BACK_DELAY: Duration = Duration::from_millis(300);
 /// Paste Last Dictation waits this long for the tray menu to give the focus back, as on Windows.
 const PASTE_LAST_DELAY: Duration = Duration::from_millis(150);
+/// The focus and the keys come back to the app after "Fix a word" closes.
+const AFTER_FIX_DELAY: Duration = Duration::from_millis(60);
+const MESSAGE_TIME: Duration = Duration::from_secs(6);
+/// The reminder of the "Fix a word" shortcut after a paste.
+const FIX_HINT_TIME: Duration = Duration::from_secs(3);
 const TEXT_TRACE_ACTION: &str = "text-trace";
 
 // Keep short-lived events inline rather than allocating for every Draft update.
@@ -68,6 +85,9 @@ enum Message {
     },
     TogglePause,
     PasteLast,
+    FixLast,
+    /// "Fix a word" closed; `None` if the user left it with Escape.
+    Fixed(Option<Fixed>),
     /// The portal paste sends its keys now: Escape can no longer stop it.
     PortalKeysGoing,
     /// Escape stopped a portal paste before its keys.
@@ -84,6 +104,17 @@ struct PendingOutput {
     not_before: Instant,
     /// A Dictation's text gets the follow-up space rule; Paste Last Dictation does not.
     follow_up: bool,
+    /// KDE: the window that must have the focus again, after "Fix a word" had it.
+    target: Option<u32>,
+    /// The text that this one replaces in the app, when a word is fixed after the paste.
+    replaces: Option<String>,
+}
+
+/// Text as it was typed into an app, and into which window.
+#[derive(Clone)]
+struct Typed {
+    text: String,
+    window: u32,
 }
 
 /// The Text Trace, when `text_trace` is on.
@@ -184,6 +215,20 @@ struct App {
     portal_cancel: Option<Rc<Cell<bool>>>,
     /// KDE: the focused window, from a KWin script, for the follow-up space rule.
     kwin: Option<kwin::FocusWatch>,
+    /// KDE: the "Fix a word" panel, and its shortcut if KDE took it.
+    fix_panel: Option<FixPanel>,
+    fix_shortcut: Option<shortcut::Shortcut>,
+    /// The user has kept a modifier down since the release of the Talk Key.
+    holding: bool,
+    /// The user held it long enough: "Fix a word" opens in place of the paste.
+    fix_first: bool,
+    /// The paste that waits for "Fix a word".
+    to_fix: Option<PendingOutput>,
+    /// The last text that LiveTyper typed, to fix a word in it, and the one being typed now.
+    typed: Option<Typed>,
+    typing: Option<Typed>,
+    /// What a fix added to the user's files, to say when its text is in the app.
+    note: Option<String>,
 }
 
 enum Keyboard {
@@ -339,6 +384,39 @@ pub(crate) fn run_with_id(
         },
     );
 
+    let can_fix = layer_shell && matches!(keyboard, Keyboard::Evdev(_));
+    let keeps = can_fix
+        && settings.fix_word_hold_ms > 0
+        && Chord::parse(&settings.talk_key).is_ok_and(|chord| chord.has_modifier());
+    let recording_hint = match settings.talk_key.rsplit_once('+') {
+        Some((modifiers, _)) if keeps => {
+            format!("{RECORDING_HINT}  ·  Keep {modifiers} down: fix a word first")
+        }
+        _ => RECORDING_HINT.to_owned(),
+    };
+    let fix_panel = can_fix.then(|| {
+        let sender = sender.clone();
+        FixPanel::new(
+            settings.scratch_pad_width.clamp(280, 1920) as i32,
+            move |fixed| {
+                let _ = sender.unbounded_send(Message::Fixed(fixed));
+            },
+        )
+    });
+    let fix_shortcut = session_bus
+        .as_ref()
+        .filter(|_| can_fix && !settings.fix_word_key.trim().is_empty())
+        // A desktop benchmark must not take the shortcut from the installed app.
+        .filter(|_| application_id == APP_ID)
+        .and_then(|bus| {
+            let sender = sender.clone();
+            shortcut::Shortcut::register(bus, &settings.fix_word_key, move || {
+                let _ = sender.unbounded_send(Message::FixLast);
+            })
+            .inspect_err(|error| log::warn!("Fix a word: {error}"))
+            .ok()
+        });
+
     let now = Instant::now();
     let mut app = App {
         pad: ScratchPad::new(
@@ -346,6 +424,7 @@ pub(crate) fn run_with_id(
             settings.scratch_pad_width,
             settings.scratch_pad_x.zip(settings.scratch_pad_y),
             settings.show_key_hints,
+            recording_hint,
             layer_shell,
             on_key,
         ),
@@ -384,6 +463,14 @@ pub(crate) fn run_with_id(
         last_text: None,
         portal_cancel: None,
         kwin: None,
+        fix_panel,
+        fix_shortcut,
+        holding: false,
+        fix_first: false,
+        to_fix: None,
+        typed: None,
+        typing: None,
+        note: None,
     };
     if let (Keyboard::Evdev(_), Some(bus)) = (&app.keyboard, &app.session_bus) {
         match kwin::FocusWatch::start(bus, application_id) {
@@ -443,6 +530,16 @@ pub(crate) fn run_with_id(
             }
             tray::MenuCommand::PasteLast => {
                 let _ = sender.unbounded_send(Message::PasteLast);
+            }
+            tray::MenuCommand::FixWord => {
+                let _ = sender.unbounded_send(Message::FixLast);
+            }
+            tray::MenuCommand::EditReplacements => {
+                let path = crate::paths::replacements_file();
+                if let Err(error) = replacements::create(&path) {
+                    log::error!("cannot make {}: {error}", path.display());
+                }
+                open_file(&path);
             }
             tray::MenuCommand::EditWords => {
                 open_file(&crate::words::file_to_edit(crate::paths::words_file()))
@@ -518,6 +615,9 @@ impl App {
                 self.show_message("Dictation is paused. Resume it from the tray menu.");
             }
             Message::Key(KeyEvent::TalkUp, _) if self.paused => {}
+            // The panel has the keyboard. A Dictation would hide the text that waits in it.
+            Message::Key(KeyEvent::TalkDown, _)
+                if self.fix_panel.as_ref().is_some_and(FixPanel::is_open) => {}
             Message::Key(KeyEvent::TalkDown, at) => {
                 self.key_down_at = at;
                 self.step(Event::TalkKeyDown);
@@ -621,6 +721,8 @@ impl App {
             }
             Message::TogglePause => self.toggle_pause(),
             Message::PasteLast => self.paste_last(),
+            Message::FixLast => self.fix_last(),
+            Message::Fixed(fixed) => self.fixed(fixed),
             Message::PortalKeysGoing => {
                 self.portal_cancel = None;
                 if self.dictation.next() == Next::None {
@@ -633,6 +735,7 @@ impl App {
             }
             Message::OutputFailed(text) => self.copy_output(&text),
             Message::OutputDone => {
+                self.typed = self.typing.take();
                 if let Some(trace) = &self.trace {
                     trace.set_paste_result(self.trace_id, "ok");
                     if let Some(sent) = trace.sent_chars(self.trace_id) {
@@ -640,6 +743,7 @@ impl App {
                     }
                 }
                 self.step(Event::PasteDone);
+                self.show_note_or_fix_hint();
             }
             Message::PortalOutputFailed { text, error } => {
                 self.portal_cancel = None;
@@ -704,7 +808,9 @@ impl App {
         tray.set_state(icon, &tip);
         tray.set_menu(tray::MenuState {
             paused: self.paused,
+            can_fix: self.fix_panel.is_some(),
             can_paste_last: self.last_text.is_some()
+                && self.to_fix.is_none()
                 && state == State::Idle
                 && self.output.is_none()
                 && !self.paused,
@@ -729,6 +835,8 @@ impl App {
             until: now + PASTE_LAST_DELAY + MODIFIER_WAIT,
             not_before: now + PASTE_LAST_DELAY,
             follow_up: false,
+            target: None,
+            replaces: None,
         });
     }
 
@@ -760,6 +868,8 @@ impl App {
                 self.start_engine(false);
             }
             Action::Cancel => {
+                self.holding = false;
+                self.fix_first = false;
                 self.capture.stop();
                 self.engine.cancel(self.generation);
                 self.deadline = None;
@@ -800,7 +910,13 @@ impl App {
                     }
                     trace.store.borrow_mut().push(time, Some(engine))
                 });
+                let text = replacements::apply(
+                    &replacements::load(&crate::paths::replacements_file()),
+                    &text,
+                );
                 if text.is_empty() {
+                    self.holding = false;
+                    self.fix_first = false;
                     if self.dictation.next() == Next::None {
                         self.set_escape(false);
                     }
@@ -813,10 +929,15 @@ impl App {
                         until: now + MODIFIER_WAIT,
                         not_before: now,
                         follow_up: true,
+                        target: None,
+                        replaces: None,
                     });
                 }
             }
             Action::StartNext => {
+                // The user speaks on: the text that finishes goes out as it is.
+                self.holding = false;
+                self.fix_first = false;
                 self.next_recording_started_at = self.key_down_at;
                 self.next_released_at = None;
                 self.start_capture();
@@ -884,6 +1005,11 @@ impl App {
         self.pad.status(Status::Finishing);
         if current {
             self.released_at = Instant::now();
+            self.holding = self.fix_panel.is_some()
+                && self.settings.fix_word_hold_ms > 0
+                && Chord::parse(&self.settings.talk_key).is_ok_and(|chord| chord.has_modifier())
+                && !self.keyboard.modifiers_released();
+            self.fix_first = false;
             self.engine.stop(self.generation);
             if self.models_ready {
                 self.set_deadline(Duration::ZERO);
@@ -917,7 +1043,147 @@ impl App {
 
     fn show_message(&mut self, message: &str) {
         self.pad.show(Status::Message(message));
-        self.message_until = Some(Instant::now() + Duration::from_secs(6));
+        self.message_until = Some(Instant::now() + MESSAGE_TIME);
+    }
+
+    /// After a paste: what a fix added, or how to fix a word.
+    fn show_note_or_fix_hint(&mut self) {
+        let note = self.note.take();
+        if self.dictation.state() != State::Idle {
+            return;
+        }
+        if let Some(note) = note {
+            self.show_message(&note);
+        } else if self.fix_shortcut.is_some() && self.settings.show_key_hints {
+            self.show_message(&format!("Wrong word? {}", self.settings.fix_word_key));
+            self.message_until = Some(Instant::now() + FIX_HINT_TIME);
+        }
+    }
+
+    /// Opens "Fix a word" if the user keeps a modifier of the Talk Key down after the release. A
+    /// paste waits for the modifiers in any case, so a normal release loses no time.
+    fn fix_before_paste(&mut self) {
+        if self.holding {
+            let hold = Duration::from_millis(self.settings.fix_word_hold_ms.into());
+            if self.keyboard.modifiers_released() {
+                self.holding = false;
+            } else if self.released_at.elapsed() >= hold {
+                self.holding = false;
+                self.fix_first = true;
+                if self.dictation.state() == State::Finishing {
+                    self.pad.status(Status::FixNext);
+                }
+            }
+        }
+        if self.fix_first
+            && let Some(panel) = &self.fix_panel
+            && let Some(mut pending) = self.output.take()
+        {
+            self.fix_first = false;
+            pending.target = self.kwin.as_ref().and_then(kwin::FocusWatch::active);
+            // The panel handles Escape itself.
+            self.set_escape(false);
+            panel.open(&pending.text, false);
+            self.to_fix = Some(pending);
+        }
+    }
+
+    /// Opens "Fix a word" for the last Dictation, which is already pasted.
+    fn fix_last(&mut self) {
+        let Some(panel) = self.fix_panel.as_ref().filter(|panel| !panel.is_open()) else {
+            return;
+        };
+        if self.dictation.state() != State::Idle || self.output.is_some() {
+            return;
+        }
+        let Some(text) = &self.last_text else {
+            self.show_message(&format!(
+                "Nothing to fix yet. Hold {} to dictate.",
+                self.settings.talk_key
+            ));
+            return;
+        };
+        self.message_until = None;
+        self.pad.hide();
+        panel.open(text, true);
+    }
+
+    fn fixed(&mut self, fixed: Option<Fixed>) {
+        let before_paste = self.to_fix.take();
+        let Some(fixed) = fixed else {
+            if before_paste.is_some() {
+                self.step(Event::PasteDone);
+            }
+            return;
+        };
+        self.note = save_fix(&fixed);
+        let unchanged = self.last_text.as_ref() == Some(&fixed.text);
+        self.last_text = Some(fixed.text.clone());
+        let now = Instant::now();
+        if let Some(pending) = before_paste {
+            self.set_escape(true);
+            self.output = Some(PendingOutput {
+                text: fixed.text,
+                until: now + MODIFIER_WAIT,
+                not_before: now + AFTER_FIX_DELAY,
+                ..pending
+            });
+        } else if unchanged {
+            if let Some(note) = self.note.take() {
+                self.show_message(&note);
+            }
+        } else {
+            self.trace_id = None;
+            let typed = self.typed.clone();
+            // The space of a follow-up Dictation is part of the typed text.
+            let space = typed
+                .as_ref()
+                .is_some_and(|typed| typed.text.starts_with(' '))
+                && !fixed.text.starts_with(' ');
+            self.output = Some(PendingOutput {
+                text: if space {
+                    format!(" {}", fixed.text)
+                } else {
+                    fixed.text
+                },
+                until: now + MODIFIER_WAIT,
+                not_before: now + AFTER_FIX_DELAY,
+                follow_up: false,
+                target: typed.as_ref().map(|typed| typed.window),
+                replaces: Some(typed.map(|typed| typed.text).unwrap_or_default()),
+            });
+        }
+    }
+
+    /// Changes the last Dictation in the app, if it is still before the text cursor there.
+    fn replace_in_app(&mut self, pending: PendingOutput, old: String) {
+        let kwin = self.kwin.as_ref();
+        let typeable = |text: &str| text.bytes().all(|c| c.is_ascii_graphic() || c == b' ');
+        let Some(window) = kwin
+            .filter(|kwin| !kwin.is_terminal())
+            .and_then(kwin::FocusWatch::active)
+            .filter(|_| !old.is_empty() && typeable(&pending.text))
+        else {
+            self.copy_output(&pending.text);
+            return;
+        };
+        self.typing = Some(Typed {
+            text: pending.text.clone(),
+            window,
+        });
+        let sender = self.sender.clone();
+        let bus = self.session_bus.clone();
+        thread::spawn(move || {
+            let replaced =
+                in_place::replace(&old, &pending.text, |text| type_text(text, bus.as_ref()));
+            let _ = sender.unbounded_send(match replaced {
+                Ok(()) => Message::OutputDone,
+                Err(error) => {
+                    log::info!("Fix a word: {error}; the corrected text is copied instead");
+                    Message::OutputFailed(pending.text)
+                }
+            });
+        });
     }
 
     fn copy_output(&mut self, text: &str) {
@@ -945,10 +1211,12 @@ impl App {
                 );
             }
         }
+        self.typing = None;
         self.step(Event::PasteDone);
+        let note = self.note.take().map_or(String::new(), |note| note + " ");
         if self.dictation.state() == State::Idle {
             if copied {
-                self.show_message("Dictation copied. Paste it in the target app.");
+                self.show_message(&format!("{note}Text copied. Press Ctrl+V to paste it."));
             } else {
                 self.show_message("Could not insert or copy the dictation.");
                 self.pad.draft(&DraftView {
@@ -1121,6 +1389,12 @@ impl App {
         true
     }
 
+    /// Whether the window that this text is for has the focus again.
+    fn has_focus(&self, output: &PendingOutput) -> bool {
+        let active = self.kwin.as_ref().and_then(kwin::FocusWatch::active);
+        output.target.is_none() || output.target == active
+    }
+
     fn tick(&mut self, animate: bool) {
         self.expire_deadline();
         self.update_tray();
@@ -1129,6 +1403,7 @@ impl App {
             self.message_until = None;
             self.pad.hide();
         }
+        self.fix_before_paste();
         if animate && let Some(audio) = &self.audio {
             if audio.is_closed() {
                 self.pad.clear_meter();
@@ -1139,7 +1414,7 @@ impl App {
         if self
             .output
             .as_ref()
-            .is_some_and(|output| now >= output.not_before)
+            .is_some_and(|output| now >= output.not_before && self.has_focus(output))
             && self.keyboard.modifiers_released()
         {
             let pending = self.output.take().unwrap();
@@ -1152,6 +1427,8 @@ impl App {
                 let cancel = Rc::new(Cell::new(false));
                 self.portal_cancel = Some(cancel.clone());
                 self.paste_with_portal(pending.text, pending.follow_up, cancel);
+            } else if let Some(old) = pending.replaces.clone() {
+                self.replace_in_app(pending, old);
             } else if pending
                 .text
                 .bytes()
@@ -1173,6 +1450,10 @@ impl App {
                     (pending.text.clone(), None)
                 };
                 let pending = PendingOutput { text, ..pending };
+                self.typing = target.map(|window| Typed {
+                    text: pending.text.clone(),
+                    window,
+                });
                 if let Some(trace) = &self.trace {
                     trace.record_paste(
                         self.trace_id,
@@ -1220,6 +1501,32 @@ impl App {
             self.models_ready = false;
         }
     }
+}
+
+/// Writes what the user chose to keep, and says so.
+fn save_fix(fixed: &Fixed) -> Option<String> {
+    let mut notes = Vec::new();
+    if let Some(word) = &fixed.add {
+        notes.push(match crate::words::add(&crate::paths::words_file(), word) {
+            Ok(()) => format!("Added “{word}” to your words."),
+            Err(error) => {
+                log::error!("cannot add to the word list: {error}");
+                "Could not add to your words. See the log.".to_owned()
+            }
+        });
+    }
+    for (heard, wanted) in &fixed.every_time {
+        notes.push(
+            match replacements::add(&crate::paths::replacements_file(), heard, wanted) {
+                Ok(()) => format!("From now on, “{heard}” becomes “{wanted}”."),
+                Err(error) => {
+                    log::error!("cannot add to the automatic fixes: {error}");
+                    "Could not save the automatic fix. See the log.".to_owned()
+                }
+            },
+        );
+    }
+    (!notes.is_empty()).then(|| notes.join(" "))
 }
 
 // ydotool sends physical US key positions. Use the clipboard if KWin cannot confirm the layout.
