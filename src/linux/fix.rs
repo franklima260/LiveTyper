@@ -281,7 +281,11 @@ impl FixPanel {
             ),
             (
                 "Esc",
-                if p.pasted.get() { "close" } else { "discard" },
+                match (p.pasted.get(), p.fixed.borrow().text.is_empty()) {
+                    (false, _) => "discard",
+                    (true, true) => "close",
+                    (true, false) => "drop the fix",
+                },
                 Do::Close,
             ),
         ]);
