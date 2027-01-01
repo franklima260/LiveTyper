@@ -38,6 +38,8 @@ const IDLE_POLL: Duration = Duration::from_millis(15);
 #[derive(Debug, Clone)]
 pub struct EngineConfig {
     pub models_dir: PathBuf,
+    /// The user's own words (see `words`), read again at the start of each Dictation.
+    pub words_file: PathBuf,
     pub lookahead_ms: u32,
     pub recast_interval: Duration,
     pub recast_window_ms: i64,
@@ -241,6 +243,8 @@ struct RecastJob {
     /// The last Recast of the Dictation: it has all of the audio.
     last: bool,
     pcm: Vec<f32>,
+    /// The user's own words, which this decode listens for.
+    vocabulary: Vec<String>,
 }
 
 struct RecastResult {
@@ -403,10 +407,6 @@ fn live_stream_options(config: &EngineConfig) -> StreamOptions {
 
 /// Runs Recasts one at a time. It ends, and frees the model, when the job sender drops.
 fn recast_worker(mut session: Session, jobs: &Receiver<RecastJob>, results: &Sender<RecastResult>) {
-    let options = RunOptions {
-        timestamps: TimestampKind::Word,
-        ..Default::default()
-    };
     while let Ok(job) = jobs.recv() {
         let started = Instant::now();
         if job.cancel.is_cancelled() {
@@ -418,6 +418,11 @@ fn recast_worker(mut session: Session, jobs: &Receiver<RecastJob>, results: &Sen
         if let Some(wait_ms) = preview_cancel_ms {
             log::info!("final recast worker started {wait_ms} ms after preview cancellation");
         }
+        let options = RunOptions {
+            timestamps: TimestampKind::Word,
+            vocabulary: job.vocabulary,
+            ..Default::default()
+        };
         session.set_cancel_token(&job.cancel);
         let decoded = session.run(&job.pcm, &options);
         session.clear_cancel_token();
@@ -504,6 +509,7 @@ fn run(config: &EngineConfig, commands: &Receiver<Command>, emit: &dyn Fn(Engine
                 let models = models.as_mut().expect("models are loaded");
                 let mut session = Dictation {
                     config,
+                    vocabulary: crate::words::load(&config.words_file),
                     generation,
                     audio: &audio,
                     commands,
@@ -538,6 +544,7 @@ enum Poll {
 
 struct Dictation<'a> {
     config: &'a EngineConfig,
+    vocabulary: Vec<String>,
     generation: u64,
     audio: &'a AudioBuffer,
     commands: &'a Receiver<Command>,
@@ -882,6 +889,7 @@ impl Dictation<'_> {
             end_ms,
             last,
             pcm,
+            vocabulary: self.vocabulary.clone(),
         })
         .ok()?;
         Some(ActiveRecast { id, cancel })
@@ -1069,6 +1077,7 @@ mod tests {
     fn fixed_audio_release_preserves_recast_context_and_unfed_live_input() {
         let config = EngineConfig {
             models_dir: PathBuf::new(),
+            words_file: PathBuf::new(),
             lookahead_ms: 480,
             recast_interval: Duration::from_millis(500),
             recast_window_ms: 15_000,
@@ -1120,6 +1129,7 @@ mod tests {
         let emit = |_| {};
         let mut session = Dictation {
             config: &config,
+            vocabulary: Vec::new(),
             generation: 1,
             audio: &audio,
             commands: &commands,
@@ -1212,6 +1222,7 @@ mod tests {
     fn explicit_thread_counts_win() {
         let config = EngineConfig {
             models_dir: PathBuf::new(),
+            words_file: PathBuf::new(),
             lookahead_ms: 480,
             recast_interval: Duration::from_millis(500),
             recast_window_ms: 15_000,

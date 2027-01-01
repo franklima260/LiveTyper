@@ -247,6 +247,7 @@ pub struct ScratchPad {
     failed_draws: u32,
     anchor: Option<(i32, i32)>,
     width_dip: f32,
+    show_hints: bool,
     status: Status,
     view: DraftView,
     meter: PeakMeter,
@@ -257,7 +258,7 @@ pub struct ScratchPad {
 
 impl ScratchPad {
     /// `anchor` is the center of the bottom edge in screen pixels; `None` = bottom center of the main screen.
-    pub fn new(anchor: Option<(i32, i32)>, width_dip: u32) -> Result<ScratchPad> {
+    pub fn new(anchor: Option<(i32, i32)>, width_dip: u32, show_hints: bool) -> Result<ScratchPad> {
         unsafe {
             let instance = GetModuleHandleW(None)?;
             let class_name = w!("LiveTyperScratchPad");
@@ -294,6 +295,7 @@ impl ScratchPad {
                 failed_draws: 0,
                 anchor,
                 width_dip: width_dip.max(240) as f32,
+                show_hints,
                 status: Status::Listening,
                 view: DraftView::default(),
                 meter: PeakMeter::for_microphone(),
@@ -364,6 +366,15 @@ impl ScratchPad {
         if dpi == 0 { 96.0 } else { dpi as f32 }
     }
 
+    /// What the keys do now, or nothing.
+    fn hint(&self) -> &'static str {
+        if self.show_hints {
+            self.status.hint()
+        } else {
+            ""
+        }
+    }
+
     fn scale(&self) -> f32 {
         self.dpi() / 96.0
     }
@@ -379,7 +390,7 @@ impl ScratchPad {
         }
         let scale = self.scale();
         let height_dip = match self.graphics() {
-            Ok(g) => pad_height(g, &self.status, &self.view, self.width_dip),
+            Ok(g) => pad_height(g, &self.status, self.hint(), &self.view, self.width_dip),
             Err(_) => return,
         };
         let width = (self.width_dip * scale).round() as i32;
@@ -491,6 +502,7 @@ impl ScratchPad {
                 &r.brushes,
                 g,
                 &self.status,
+                self.hint(),
                 &self.view,
                 &self.meter,
                 width,
@@ -532,6 +544,14 @@ impl Status {
         }
     }
 
+    fn hint(&self) -> &'static str {
+        match self {
+            Self::Listening | Self::Loading => RECORDING_HINT,
+            Self::Finishing => FINISHING_HINT,
+            Self::Message(_) => "",
+        }
+    }
+
     fn shows_meter(&self) -> bool {
         matches!(self, Self::Listening | Self::Loading)
     }
@@ -562,7 +582,18 @@ fn text_height(layout: &IDWriteTextLayout) -> Result<f32> {
     Ok(metrics.height)
 }
 
-fn pad_height(g: &Graphics, status: &Status, view: &DraftView, width: f32) -> f32 {
+/// The height of the hint line with the gap above it, or 0 without a hint.
+fn hint_height(g: &Graphics, hint: &str, width: f32) -> f32 {
+    if hint.is_empty() {
+        return 0.0;
+    }
+    let height = text_layout(g, hint, &g.status_format, width)
+        .and_then(|layout| text_height(&layout))
+        .unwrap_or(STATUS_SIZE as f32);
+    TEXT_GAP as f32 + height
+}
+
+fn pad_height(g: &Graphics, status: &Status, hint: &str, view: &DraftView, width: f32) -> f32 {
     let width = text_width(status, width);
     let status_height = text_layout(g, status.label(), &g.status_format, width)
         .and_then(|layout| text_height(&layout))
@@ -581,7 +612,7 @@ fn pad_height(g: &Graphics, status: &Status, view: &DraftView, width: f32) -> f3
     } else {
         0.0
     };
-    2.0 * INSET_Y + text_height.max(meter_height)
+    2.0 * INSET_Y + (text_height + hint_height(g, hint, width)).max(meter_height)
 }
 
 /// Draws the Scratch Pad at (0, 0) with the size `width` × `height` in DIPs, between the
@@ -592,6 +623,7 @@ fn draw_pad(
     r: &Brushes,
     g: &Graphics,
     status: &Status,
+    hint: &str,
     view: &DraftView,
     meter: &PeakMeter,
     width: f32,
@@ -647,6 +679,19 @@ fn draw_pad(
             }
         }
 
+        let hint_height = hint_height(g, hint, width);
+        if !hint.is_empty() {
+            target.DrawTextLayout(
+                windows_numerics::Vector2 {
+                    X: INSET_X,
+                    Y: height - INSET_Y - hint_height + TEXT_GAP as f32,
+                },
+                &text_layout(g, hint, &g.status_format, width)?,
+                &r.unchecked,
+                D2D1_DRAW_TEXT_OPTIONS_NONE,
+            );
+        }
+
         let draft = view.full();
         if draft.is_empty() {
             return Ok(());
@@ -664,7 +709,7 @@ fn draw_pad(
             )?;
         }
         let top = INSET_Y + text_height(&status_layout)? + TEXT_GAP as f32;
-        let visible_height = (height - top - INSET_Y).clamp(0.0, DRAFT_HEIGHT as f32);
+        let visible_height = (height - top - INSET_Y - hint_height).clamp(0.0, DRAFT_HEIGHT as f32);
         let offset = (text_height(&layout)? - visible_height).max(0.0);
         target.PushAxisAlignedClip(
             &rect(INSET_X, top, INSET_X + width, top + visible_height),
@@ -794,7 +839,13 @@ pub mod offscreen {
                 let canvas = (
                     width_dip + 2.0 * MARGIN,
                     CAPTION_HEIGHT
-                        + pad_height(&graphics, &Status::Listening, &longest, width_dip)
+                        + pad_height(
+                            &graphics,
+                            &Status::Listening,
+                            RECORDING_HINT,
+                            &longest,
+                            width_dip,
+                        )
                         + 2.0 * MARGIN,
                 );
                 let pixels = (even(canvas.0 * scale), even(canvas.1 * scale));
@@ -851,7 +902,7 @@ pub mod offscreen {
             meter: &PeakMeter,
         ) -> Result<Vec<u8>> {
             let g = &self.graphics;
-            let height = pad_height(g, status, view, self.width_dip);
+            let height = pad_height(g, status, status.hint(), view, self.width_dip);
             unsafe {
                 let t = &self.target;
                 t.BeginDraw();
@@ -875,6 +926,7 @@ pub mod offscreen {
                     &self.brushes,
                     g,
                     status,
+                    status.hint(),
                     view,
                     meter,
                     self.width_dip,
@@ -904,7 +956,7 @@ mod tests {
 
     #[test]
     fn native_surface_has_transparent_corners_and_an_antialiased_border() {
-        let mut pad = ScratchPad::new(None, 320).expect("create Scratch Pad");
+        let mut pad = ScratchPad::new(None, 320, true).expect("create Scratch Pad");
         pad.show(Status::Listening);
         for view in [
             DraftView::default(),

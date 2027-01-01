@@ -46,6 +46,9 @@ export default class LiveTyperScratchPad extends Extension {
         this._draft.clutter_text.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
         this._draft.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
+        this._hint = new St.Label({style_class: 'livetyper-hint', visible: false});
+        this._hint.clutter_text.line_wrap = true;
+
         this._scroll = new St.ScrollView({
             style_class: 'livetyper-scroll',
             reactive: false,
@@ -61,6 +64,7 @@ export default class LiveTyperScratchPad extends Extension {
         adjustment.connect('notify::page-size', () => this._scrollToEnd());
         text.add_child(this._status);
         text.add_child(this._scroll);
+        text.add_child(this._hint);
         this._panel.add_child(text);
 
         this._meter = new St.DrawingArea({width: 16, height: 40, y_align: Clutter.ActorAlign.START});
@@ -117,6 +121,7 @@ export default class LiveTyperScratchPad extends Extension {
         this._panel = null;
         this._status = null;
         this._draft = null;
+        this._hint = null;
         this._scroll = null;
         this._meter = null;
         this._segments = [];
@@ -202,7 +207,7 @@ export default class LiveTyperScratchPad extends Extension {
     }
 
     _update(visible, status, draft, meterVisible, width, segments, cancelEnabled = false,
-        hasPosition = false, x = 0, y = 0) {
+        hasPosition = false, x = 0, y = 0, hint = '') {
         this._setEscape(cancelEnabled && !Main.sessionMode.isLocked);
         if (!visible || Main.sessionMode.isLocked) {
             this._panel.hide();
@@ -215,6 +220,8 @@ export default class LiveTyperScratchPad extends Extension {
         this._status.text = status;
         this._draft.clutter_text.set_markup(draft);
         this._scroll.visible = draft.length > 0;
+        this._hint.text = hint;
+        this._hint.visible = hint.length > 0;
         this._meter.visible = meterVisible;
         this._segments = segments;
         if (meterVisible)

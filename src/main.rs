@@ -40,6 +40,7 @@ mod trace;
 mod trace_window;
 #[cfg(windows)]
 mod tray;
+mod words;
 
 #[cfg(windows)]
 use windows::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HANDLE};

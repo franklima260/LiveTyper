@@ -30,6 +30,15 @@ pub fn log_file() -> PathBuf {
     local_dir().join("livetyper.log")
 }
 
+/// The user's own words, one per line (see `words`). On Linux, the Spellcheck app's list.
+pub fn words_file() -> PathBuf {
+    #[cfg(target_os = "linux")]
+    let dir = roaming_dir().with_file_name("spellcheck");
+    #[cfg(windows)]
+    let dir = roaming_dir();
+    dir.join("words.txt")
+}
+
 #[cfg(target_os = "linux")]
 fn xdg_dir(variable: &str, home_relative: &str) -> PathBuf {
     std::env::var_os(variable)

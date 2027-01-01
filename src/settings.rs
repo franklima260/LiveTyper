@@ -17,6 +17,8 @@ pub struct Settings {
     pub scratch_pad_x: Option<i32>,
     pub scratch_pad_y: Option<i32>,
     pub scratch_pad_width: u32,
+    /// Show what the keys do in the Scratch Pad.
+    pub show_key_hints: bool,
     pub microphone: String,
     pub microphone_open: MicrophoneOpen,
     pub microphone_open_after_use_min: u32,
@@ -44,6 +46,7 @@ impl Default for Settings {
             scratch_pad_x: None,
             scratch_pad_y: None,
             scratch_pad_width: 640,
+            show_key_hints: true,
             microphone: String::new(),
             microphone_open: MicrophoneOpen::Always,
             microphone_open_after_use_min: 5,
@@ -125,6 +128,9 @@ talk_key = "Ctrl+Space"
 # scratch_pad_x = 960
 # scratch_pad_y = 1000
 scratch_pad_width = 640
+
+# Show what the keys do in the last line of the Scratch Pad.
+show_key_hints = true
 
 # Microphone name. Empty uses the default input device. The log lists the names at each start.
 microphone = ""

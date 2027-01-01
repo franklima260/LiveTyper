@@ -18,3 +18,8 @@ pub const OUTLINE: u32 = 0x34343d;
 pub const STATUS_TEXT: u32 = 0xd9d9df;
 pub const CHECKED_TEXT: u32 = 0xf5f5f6;
 pub const UNCHECKED_TEXT: u32 = 0xa4a4ae;
+
+/// The last line of the Scratch Pad says what the keys do now. It names no Talk Key, because on
+/// GNOME the user can change that key outside LiveTyper.
+pub const RECORDING_HINT: &str = "Let go: paste  ·  Esc: discard";
+pub const FINISHING_HINT: &str = "Esc: discard";

@@ -24,15 +24,17 @@ pub enum MenuCommand {
     TextTrace,
     TogglePause,
     PasteLast,
+    EditWords,
     OpenSettings,
     OpenLog,
     Quit,
 }
 
-const COMMANDS: [MenuCommand; 6] = [
+const COMMANDS: [MenuCommand; 7] = [
     MenuCommand::TextTrace,
     MenuCommand::TogglePause,
     MenuCommand::PasteLast,
+    MenuCommand::EditWords,
     MenuCommand::OpenSettings,
     MenuCommand::OpenLog,
     MenuCommand::Quit,
@@ -125,6 +127,12 @@ pub fn show_menu(hwnd: HWND, state: MenuState) -> Option<MenuCommand> {
             w!("Paste Last Dictation"),
         );
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        let _ = AppendMenuW(
+            menu,
+            MF_STRING,
+            id(MenuCommand::EditWords),
+            w!("Edit my words"),
+        );
         let _ = AppendMenuW(
             menu,
             MF_STRING,
