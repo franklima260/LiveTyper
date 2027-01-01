@@ -8,7 +8,7 @@ It runs on Windows and Linux, with desktop integration for KDE Wayland and Ubunt
 
 LiveTyper grew out of a desire for private, local dictation with immediate feedback. You should be able to see what the app hears while you speak, let it correct the draft with more context, and insert the finished words where you’re working. Speech recognition runs on your own computer, so dictation works offline once the models are downloaded.
 
-The Scratch Pad lets you follow the draft without moving focus away from your work. New words appear in grey and checked words turn white. Press Escape to discard a take.
+The Scratch Pad lets you follow the draft without moving focus away from your work. New words appear in grey and checked words turn white. Press Escape to discard a take. The last line of the Scratch Pad says what the keys do.
 
 ## See it in action
 
@@ -70,6 +70,7 @@ Other behavior:
 - **Short tap:** a Talk Key push shorter than 300 ms does nothing.
 - **"Not pasted. Push Ctrl+V.":** some windows do not accept the paste (for example, a window that runs as administrator). The Draft then stays on the clipboard. Push Ctrl+V to paste it.
 - **Paste Last Dictation:** this tray menu item pastes the last Draft again. LiveTyper keeps this text in memory only.
+- **Your own words:** choose **Edit my words** in the tray menu to open your Word List, and put one name or jargon word on each line. Each Dictation reads the list again, so you do not need to restart. The live words ignore the list; the Recast uses it, so a listed word can show wrong in grey and then change. The list helps only when the Recast already hears the start of the word, so it does not fix every word ([ADR 0011](docs/adr/0011-word-list-shared-with-spellcheck.md)).
 - **Terminals:** LiveTyper pastes with Ctrl+Shift+V in terminal windows.
 - **First Dictation:** the models load on the first Dictation. The Scratch Pad shows "loading models…". LiveTyper keeps the audio, so you lose no words.
 - **Idle:** LiveTyper removes the models from memory after 10 minutes without a Dictation.
@@ -82,7 +83,7 @@ The tray icon shows what LiveTyper is doing, on Windows and Linux. Its tooltip s
   - the microphone is closed, which is normal with `microphone_open = "after_use"` or `"dictation"` between Dictations;
   - the microphone cannot open, the models are missing, or the Talk Key could not start.
 
-The menu has Text Trace…, Pause dictation (Resume dictation while paused), Paste Last Dictation, Open settings, Open log and Quit. Pausing stops a Dictation that records, closes the microphone, and makes the Talk Key do nothing until you resume. A Dictation that is already finishing still pastes. Paste Last Dictation is available when no Dictation runs.
+The menu has Text Trace…, Pause dictation (Resume dictation while paused), Paste Last Dictation, Edit my words, Open settings, Open log and Quit. Pausing stops a Dictation that records, closes the microphone, and makes the Talk Key do nothing until you resume. A Dictation that is already finishing still pastes. Paste Last Dictation is available when no Dictation runs.
 
 KDE Plasma shows the icon directly. GNOME shows it only with the AppIndicator extension, which Ubuntu turns on by default.
 
@@ -305,6 +306,7 @@ A key that is not in the file takes its default value. An unknown key or an inco
 | `scratch_pad_x` | not set | Scratch Pad position: the x value of the center of its bottom edge, in screen pixels (logical pixels on Linux). |
 | `scratch_pad_y` | not set | Scratch Pad position: the y value of the center of its bottom edge, in screen pixels. Without `scratch_pad_x` and `scratch_pad_y`, the Scratch Pad shows at the bottom center of the main screen. |
 | `scratch_pad_width` | `640` | Scratch Pad width, in pixels. |
+| `show_key_hints` | `true` | Show what the keys do now in the last line of the Scratch Pad. |
 | `microphone` | `""` | The microphone name, as Windows shows it. Empty = the Windows default microphone. |
 | `microphone_open` | `"always"` | When the microphone is open. `"always"`: all the time while LiveTyper runs. `"after_use"`: from a Dictation until `microphone_open_after_use_min` minutes after the last one; use this with a Bluetooth headset, which sounds worse while its microphone is open. `"dictation"`: only while you hold the Talk Key; then a Dictation does not get the start of a word before the push or the end of a word after the release. |
 | `microphone_open_after_use_min` | `5` | For `"after_use"`: the minutes without a Dictation after which the microphone closes. Minimum `1`. |
@@ -327,6 +329,7 @@ A key that is not in the file takes its default value. An unknown key or an inco
 | Path | Contents |
 |---|---|
 | `%APPDATA%\LiveTyper\settings.toml` | The settings. |
+| `%APPDATA%\LiveTyper\words.txt`; on Linux `${XDG_CONFIG_HOME:-~/.config}/spellcheck/words.txt` | Your Word List. Linux uses the list of the Spellcheck app, so a word added in one works in both. |
 | `%LOCALAPPDATA%\LiveTyper\livetyper.log` | Errors, events and timings. The log never contains dictated text. At start-up, a log larger than 1 MB moves to `livetyper.old.log`. |
 | `%LOCALAPPDATA%\LiveTyper\models\` | The model files (default folder). |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | The `LiveTyper` value, if `startup_method = "registry"`. |

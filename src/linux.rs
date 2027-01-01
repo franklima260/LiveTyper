@@ -326,6 +326,7 @@ pub(crate) fn run_with_id(
     let engine = Engine::new(
         EngineConfig {
             models_dir: settings.models_dir(),
+            words_file: crate::paths::words_file(),
             lookahead_ms: settings.lookahead_ms,
             recast_interval: Duration::from_millis(settings.recast_interval_ms.into()),
             recast_window_ms: i64::from(settings.recast_window_s) * 1000,
@@ -344,6 +345,7 @@ pub(crate) fn run_with_id(
             &application,
             settings.scratch_pad_width,
             settings.scratch_pad_x.zip(settings.scratch_pad_y),
+            settings.show_key_hints,
             layer_shell,
             on_key,
         ),
@@ -441,6 +443,9 @@ pub(crate) fn run_with_id(
             }
             tray::MenuCommand::PasteLast => {
                 let _ = sender.unbounded_send(Message::PasteLast);
+            }
+            tray::MenuCommand::EditWords => {
+                open_file(&crate::words::file_to_edit(crate::paths::words_file()))
             }
             tray::MenuCommand::OpenSettings => open_file(&crate::paths::settings_file()),
             tray::MenuCommand::OpenLog => open_file(&crate::paths::log_file()),

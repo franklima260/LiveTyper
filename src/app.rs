@@ -257,6 +257,7 @@ pub fn run(settings: Settings, startup_warning: Option<String>, open_trace: bool
     let engine = Engine::new(
         EngineConfig {
             models_dir: settings.models_dir(),
+            words_file: paths::words_file(),
             lookahead_ms: settings.lookahead_ms,
             recast_interval: Duration::from_millis(settings.recast_interval_ms.into()),
             recast_window_ms: i64::from(settings.recast_window_s) * 1000,
@@ -276,7 +277,7 @@ pub fn run(settings: Settings, startup_warning: Option<String>, open_trace: bool
         log::info!("Text Trace is on: the last Dictations are kept in memory only");
     }
     let anchor = settings.scratch_pad_x.zip(settings.scratch_pad_y);
-    let pad = ScratchPad::new(anchor, settings.scratch_pad_width)?;
+    let pad = ScratchPad::new(anchor, settings.scratch_pad_width, settings.show_key_hints)?;
 
     unsafe {
         SetTimer(Some(hwnd), TIMER_IDLE, IDLE_CHECK_MS, None);
@@ -419,6 +420,9 @@ fn on_tray_click(hwnd: HWND) {
                 }
             }
             with_app(App::paste_last);
+        }
+        Some(MenuCommand::EditWords) => {
+            tray::open_file(&crate::words::file_to_edit(paths::words_file()))
         }
         Some(MenuCommand::OpenSettings) => tray::open_file(&paths::settings_file()),
         Some(MenuCommand::OpenLog) => tray::open_file(&paths::log_file()),

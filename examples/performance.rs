@@ -16,6 +16,8 @@ mod meter;
 mod resample;
 #[path = "../src/trace.rs"]
 mod trace;
+#[path = "../src/words.rs"]
+mod words;
 
 use audio::{AudioBuffer, SAMPLE_RATE};
 use engine::{Engine, EngineConfig, EngineEvent};
@@ -117,6 +119,7 @@ fn main() {
             let engine = Engine::new(
                 EngineConfig {
                     models_dir,
+                    words_file: Default::default(),
                     lookahead_ms: 480,
                     recast_interval: Duration::from_millis(500),
                     recast_window_ms: 15000,

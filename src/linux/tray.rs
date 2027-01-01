@@ -111,6 +111,7 @@ pub enum MenuCommand {
     TextTrace,
     TogglePause,
     PasteLast,
+    EditWords,
     OpenSettings,
     OpenLog,
     Quit,
@@ -423,10 +424,11 @@ fn menu_items(state: MenuState) -> Vec<Item> {
             state.can_paste_last,
         ),
         separator(5),
-        item(6, "Open settings", MenuCommand::OpenSettings, true),
-        item(7, "Open log", MenuCommand::OpenLog, true),
-        separator(8),
-        item(9, "Quit", MenuCommand::Quit, true),
+        item(6, "Edit my words", MenuCommand::EditWords, true),
+        item(7, "Open settings", MenuCommand::OpenSettings, true),
+        item(8, "Open log", MenuCommand::OpenLog, true),
+        separator(9),
+        item(10, "Quit", MenuCommand::Quit, true),
     ]
 }
 

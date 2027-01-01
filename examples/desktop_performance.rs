@@ -45,6 +45,8 @@ mod settings;
 #[cfg(target_os = "linux")]
 #[path = "../src/trace.rs"]
 mod trace;
+#[path = "../src/words.rs"]
+mod words;
 
 #[cfg(target_os = "linux")]
 fn main() {

@@ -46,6 +46,7 @@ fn config(models_dir: PathBuf) -> EngineConfig {
     };
     EngineConfig {
         models_dir,
+        words_file: PathBuf::new(),
         lookahead_ms: settings.lookahead_ms,
         recast_interval: Duration::from_millis(settings.recast_interval_ms.into()),
         recast_window_ms: i64::from(settings.recast_window_s) * 1000,
@@ -118,6 +119,11 @@ fn fixture(name: &str) -> (Vec<f32>, String) {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("tests")
         .join("fixtures");
+    recording(&dir, name)
+}
+
+/// As `fixture`, for `name`.wav and `name`.txt in `dir`.
+fn recording(dir: &Path, name: &str) -> (Vec<f32>, String) {
     let wav = dir.join(format!("{name}.wav"));
     let mut reader = hound::WavReader::open(&wav).expect("open the WAV fixture");
     let spec = reader.spec();
@@ -474,6 +480,57 @@ fn a_dictation_that_starts_while_the_last_one_finishes_is_not_lost() {
     let wer = word_error_rate(&expected, &heard.text);
     report("tts-05s right after tts-30s", &heard, wer);
     assert!(wer <= MAX_WER, "WER {:.1}%", wer * 100.0);
+}
+
+/// Decodes each `NAME.wav` in `LIVETYPER_TEST_WORDS` with an empty Word List and with the
+/// `words.txt` there. `NAME.txt` has the spoken text. Prints both texts and counts the listed words
+/// that came out right, so that a Word List can be judged on real recordings.
+#[test]
+#[ignore = "needs the models, and recordings with a words.txt in LIVETYPER_TEST_WORDS"]
+fn a_word_list_does_not_lose_words() {
+    let Some(folder) = std::env::var_os("LIVETYPER_TEST_WORDS").map(PathBuf::from) else {
+        println!("SKIP a_word_list_does_not_lose_words: LIVETYPER_TEST_WORDS is not set");
+        return;
+    };
+    let Some(dir) = models_dir_or_skip("a_word_list_does_not_lose_words") else {
+        return;
+    };
+    let _lock = one_at_a_time();
+    let words = crate::words::load(&folder.join("words.txt"));
+    let mut names: Vec<String> = std::fs::read_dir(&folder)
+        .expect("read the folder")
+        .filter_map(|entry| {
+            let name = entry.ok()?.file_name().into_string().ok()?;
+            Some(name.strip_suffix(".wav")?.to_owned())
+        })
+        .collect();
+    names.sort();
+    assert!(!words.is_empty() && !names.is_empty());
+    let right = |label: &str, words_file: PathBuf| {
+        let rig = Rig::with_config(EngineConfig {
+            words_file,
+            ..config(dir.clone())
+        });
+        let (mut right, mut spoken) = (0, 0);
+        for (generation, name) in (1..).zip(&names) {
+            let (samples, expected) = recording(&folder, name);
+            let heard =
+                dictate(&rig, generation, &samples, Feed::AllAtOnce).expect("a Final event");
+            report(
+                &format!("{label} {name}"),
+                &heard,
+                word_error_rate(&expected, &heard.text),
+            );
+            for word in words.iter().filter(|word| expected.contains(*word)) {
+                spoken += 1;
+                right += usize::from(heard.text.contains(word));
+            }
+        }
+        println!("{label} the Word List: {right} of {spoken} listed words right");
+        right
+    };
+    let without = right("without", PathBuf::new());
+    assert!(right("with", folder.join("words.txt")) >= without);
 }
 
 #[test]

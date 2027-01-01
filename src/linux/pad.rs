@@ -26,6 +26,8 @@ pub struct ScratchPad {
     window: gtk4::ApplicationWindow,
     status: gtk4::Label,
     draft: gtk4::Label,
+    hint: gtk4::Label,
+    show_hints: bool,
     meter: gtk4::DrawingArea,
     peak: Rc<RefCell<PeakMeter>>,
     shell: Option<ShellPad>,
@@ -49,6 +51,7 @@ impl ScratchPad {
         application: &gtk4::Application,
         width: u32,
         position: Option<(i32, i32)>,
+        show_hints: bool,
         layer_shell: bool,
         on_key: impl Fn(KeyEvent) + 'static,
     ) -> Self {
@@ -87,6 +90,7 @@ impl ScratchPad {
                                  border-radius: {CORNER_RADIUS}px; padding: {VERTICAL_PADDING}px {HORIZONTAL_PADDING}px; }}
              .livetyper-status {{ color: #{STATUS_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
              .livetyper-draft {{ color: #{CHECKED_TEXT:06x}; font-size: {DRAFT_SIZE}px; }}
+             .livetyper-hint {{ color: #{UNCHECKED_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
              .livetyper-panel scrollbar slider {{ min-width: 4px; min-height: 4px; margin: 0; }}"
         ));
         gtk4::style_context_add_provider_for_display(
@@ -123,6 +127,12 @@ impl ScratchPad {
             position.set_value(position.upper() - position.page_size());
         });
         text.append(&scroll);
+        let hint = gtk4::Label::new(None);
+        hint.add_css_class("livetyper-hint");
+        hint.set_xalign(0.0);
+        hint.set_wrap(true);
+        hint.set_visible(false);
+        text.append(&hint);
         panel.append(&text);
 
         let peak = Rc::new(RefCell::new(PeakMeter::for_microphone()));
@@ -166,6 +176,8 @@ impl ScratchPad {
             window,
             status,
             draft,
+            hint,
+            show_hints,
             meter,
             peak,
             shell: if layer_shell {
@@ -260,6 +272,14 @@ impl ScratchPad {
             Status::Message(message) => message,
         };
         self.status.set_text(text);
+        let hint = match status {
+            Status::Listening | Status::Loading => RECORDING_HINT,
+            Status::Finishing => FINISHING_HINT,
+            Status::Message(_) => "",
+        };
+        let hint = if self.show_hints { hint } else { "" };
+        self.hint.set_text(hint);
+        self.hint.set_visible(!hint.is_empty());
         self.meter
             .set_visible(matches!(status, Status::Listening | Status::Loading));
     }
@@ -335,6 +355,7 @@ impl ScratchPad {
                 shell.position.is_some(),
                 shell.position.map_or(0, |(x, _)| x),
                 shell.position.map_or(0, |(_, y)| y),
+                self.hint.text().as_str(),
             )
                 .to_variant()
         } else {
@@ -349,6 +370,7 @@ impl ScratchPad {
                 shell.position.is_some(),
                 shell.position.map_or(0, |(x, _)| x),
                 shell.position.map_or(0, |(_, y)| y),
+                "",
             )
                 .to_variant()
         };
@@ -533,7 +555,7 @@ mod tests {
             .flags(gio::ApplicationFlags::NON_UNIQUE)
             .build();
         app.register(gio::Cancellable::NONE).unwrap();
-        let pad = ScratchPad::new(&app, 480, None, true, |_| {});
+        let pad = ScratchPad::new(&app, 480, None, true, true, |_| {});
         pad.show_overlay(Status::Listening);
         let buffer = Arc::new(AudioBuffer::default());
         let capture = Capture::new(String::new(), KeepOpen::Always, |error| panic!("{error}"));
