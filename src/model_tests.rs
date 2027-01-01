@@ -482,6 +482,21 @@ fn a_dictation_that_starts_while_the_last_one_finishes_is_not_lost() {
     assert!(wer <= MAX_WER, "WER {:.1}%", wer * 100.0);
 }
 
+/// True if `word` is in `text` as a whole word or phrase, not as a part of a longer word.
+fn has_word(text: &str, word: &str) -> bool {
+    text.match_indices(word).any(|(at, _)| {
+        !text[..at].ends_with(char::is_alphanumeric)
+            && !text[at + word.len()..].starts_with(char::is_alphanumeric)
+    })
+}
+
+#[test]
+fn a_listed_word_counts_only_as_a_whole_word() {
+    assert!(has_word("Send it to OSH Cut.", "OSH Cut"));
+    assert!(has_word("degusset the gusset", "gusset"));
+    assert!(!has_word("Well degusset in the corner", "gusset"));
+}
+
 /// Decodes each `NAME.wav` in `LIVETYPER_TEST_WORDS` with an empty Word List and with the
 /// `words.txt` there. `NAME.txt` has the spoken text. Prints both texts and counts the listed words
 /// that came out right, so that a Word List can be judged on real recordings.
@@ -521,9 +536,9 @@ fn a_word_list_does_not_lose_words() {
                 &heard,
                 word_error_rate(&expected, &heard.text),
             );
-            for word in words.iter().filter(|word| expected.contains(*word)) {
+            for word in words.iter().filter(|word| has_word(&expected, word)) {
                 spoken += 1;
-                right += usize::from(heard.text.contains(word));
+                right += usize::from(has_word(&heard.text, word));
             }
         }
         println!("{label} the Word List: {right} of {spoken} listed words right");

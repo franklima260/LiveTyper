@@ -3,3 +3,4 @@
 /tests/fixtures/tts-*
 /.claude/worktrees/
 /dist
+__pycache__/
