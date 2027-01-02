@@ -67,8 +67,10 @@ const PASTE_LAST_DELAY: Duration = Duration::from_millis(150);
 /// The focus and the keys come back to the app after "Fix a word" closes.
 const AFTER_FIX_DELAY: Duration = Duration::from_millis(60);
 const MESSAGE_TIME: Duration = Duration::from_secs(6);
-/// The reminder of the "Fix a word" shortcut after a paste.
-const FIX_HINT_TIME: Duration = Duration::from_secs(3);
+/// The line after a paste: the "Fix a word" shortcut, or what a fix added. Short, because it can
+/// cover the text box.
+const FIX_HINT_TIME: Duration = Duration::from_millis(1500);
+const NOTE_TIME: Duration = Duration::from_millis(2500);
 const TEXT_TRACE_ACTION: &str = "text-trace";
 
 // Keep short-lived events inline rather than allocating for every Draft update.
@@ -1053,9 +1055,11 @@ impl App {
             return;
         }
         if let Some(note) = note {
-            self.show_message(&note);
+            self.pad.show_small(&note);
+            self.message_until = Some(Instant::now() + NOTE_TIME);
         } else if self.fix_shortcut.is_some() && self.settings.show_key_hints {
-            self.show_message(&format!("Wrong word? {}", self.settings.fix_word_key));
+            self.pad
+                .show_small(&format!("Wrong word? {}", self.settings.fix_word_key));
             self.message_until = Some(Instant::now() + FIX_HINT_TIME);
         }
     }

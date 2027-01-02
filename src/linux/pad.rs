@@ -15,6 +15,9 @@ const SHELL: &str = "org.gnome.Shell";
 const PAD_PATH: &str = "/io/github/franklima260/LiveTyper/ScratchPad";
 const PAD_INTERFACE: &str = "io.github.franklima260.LiveTyper.ScratchPad";
 
+/// From the edge of the screen, in pixels.
+const SMALL_MARGIN: i32 = 4;
+
 pub enum Status<'a> {
     Listening,
     Loading,
@@ -26,6 +29,8 @@ pub enum Status<'a> {
 
 pub struct ScratchPad {
     window: gtk4::ApplicationWindow,
+    /// The width and bottom margin of the pad in its normal size.
+    size: (i32, i32),
     status: gtk4::Label,
     draft: gtk4::Label,
     hint: gtk4::Label,
@@ -164,6 +169,7 @@ impl ScratchPad {
         window.set_child(Some(&panel));
 
         Self {
+            size: (window.default_width(), window.margin(Edge::Bottom)),
             window,
             status,
             draft,
@@ -242,7 +248,38 @@ impl ScratchPad {
         self.window.set_visible(true);
     }
 
+    /// Shows one short line in a small pad at the edge of the screen, so that it covers little of
+    /// the app that just got the text.
+    pub fn show_small(&self, text: &str) {
+        self.show(Status::Message(text));
+        self.set_small(true);
+    }
+
+    fn set_small(&self, small: bool) {
+        if self.shell.is_some() {
+            return;
+        }
+        let (width, margin) = self.size;
+        if small {
+            self.window.add_css_class("livetyper-small");
+        } else {
+            self.window.remove_css_class("livetyper-small");
+        }
+        self.status.set_wrap(!small);
+        self.window
+            .set_default_size(if small { -1 } else { width }, -1);
+        self.window.set_margin(
+            Edge::Bottom,
+            if small {
+                margin.min(SMALL_MARGIN)
+            } else {
+                margin
+            },
+        );
+    }
+
     fn reset(&self, status: Status<'_>) {
+        self.set_small(false);
         *self.peak.borrow_mut() = PeakMeter::for_microphone();
         self.meter.queue_draw();
         self.draft.set_visible(false);
@@ -389,6 +426,7 @@ pub fn style(window: &impl IsA<gtk4::Widget>) {
             ".livetyper-window {{ background: transparent; }}
              .livetyper-panel {{ background: #{BACKGROUND:06x}; border: {BORDER}px solid #{OUTLINE:06x};
                                  border-radius: {CORNER_RADIUS}px; padding: {VERTICAL_PADDING}px {HORIZONTAL_PADDING}px; }}
+             .livetyper-small .livetyper-panel {{ border-radius: 9px; padding: 2px 10px; }}
              .livetyper-status {{ color: #{STATUS_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
              .livetyper-draft {{ color: #{CHECKED_TEXT:06x}; font-size: {DRAFT_SIZE}px; }}
              .livetyper-hint {{ color: #{UNCHECKED_TEXT:06x}; font-size: {STATUS_SIZE}px; }}
@@ -661,5 +699,47 @@ mod tests {
             );
             println!("{label}: all {} updates clear", frames.len());
         }
+    }
+
+    #[test]
+    #[ignore = "requires a wlroots compositor; run tests/linux/fix_word.sh"]
+    fn a_hint_after_the_paste_is_small() {
+        gtk4::init().unwrap();
+        let app = gtk4::Application::builder()
+            .flags(gio::ApplicationFlags::NON_UNIQUE)
+            .build();
+        app.register(gio::Cancellable::NONE).unwrap();
+        let pad = ScratchPad::new(
+            &app,
+            640,
+            None,
+            true,
+            RECORDING_HINT.to_owned(),
+            true,
+            |_| {},
+        );
+        let size = |name: &str| {
+            let until = Instant::now() + Duration::from_millis(400);
+            while Instant::now() < until {
+                glib::MainContext::default().iteration(false);
+                std::thread::sleep(Duration::from_millis(2));
+            }
+            if let Some(dir) = std::env::var_os("LIVETYPER_TEST_SHOTS") {
+                let path = std::path::Path::new(&dir).join(name);
+                let grim = std::process::Command::new("grim").arg(path).status();
+                assert!(grim.unwrap().success());
+            }
+            (pad.window.width(), pad.window.height())
+        };
+        pad.show_overlay(Status::Listening);
+        let normal = size("pad.png");
+        pad.hide();
+        pad.show_small("Wrong word? Ctrl+Meta+Space");
+        let small = size("hint.png");
+        println!("normal {normal:?}, small {small:?}");
+        assert!(small.0 < 300 && small.1 < 40, "{small:?}");
+        pad.hide();
+        pad.show_overlay(Status::Listening);
+        assert_eq!(size("pad-again.png"), normal);
     }
 }

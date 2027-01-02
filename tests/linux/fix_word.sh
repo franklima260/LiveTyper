@@ -20,5 +20,6 @@ for _ in $(seq 50); do
 done
 export WAYLAND_DISPLAY=wayland-1
 run() { cargo test --locked --no-default-features --bin livetyper "$1" -- --ignored --nocapture; }
+run a_hint_after_the_paste_is_small
 run the_panel_answers_to_real_keys
 run only_the_dictated_text_changes
