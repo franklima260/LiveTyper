@@ -56,6 +56,11 @@ impl Chord {
         }
         Ok(Self { key, modifiers })
     }
+    /// Whether the chord has a modifier, which the user can keep down after the release.
+    pub fn has_modifier(&self) -> bool {
+        self.modifiers != 0
+    }
+
     pub fn portal_trigger(&self) -> String {
         let mut parts = Vec::new();
         for (bit, name) in [

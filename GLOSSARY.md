@@ -32,6 +32,14 @@ _Avoid_: Tentative word, partial, grey text
 The user's own names and jargon, one per line in a text file, that the Recast listens for. On Linux it is the Spellcheck app's list. The tray menu calls it "my words".
 _Avoid_: Custom dictionary, vocabulary, glossary
 
+**Fix a Word**:
+The panel where the user corrects a word of a Dictation with the keyboard, before or after it goes into the Target Text Box.
+_Avoid_: Editor, correction window, review
+
+**Automatic Fix**:
+A rule that the user made in Fix a Word: each time LiveTyper hears one text, it types another. It compares the text only, never the sound.
+_Avoid_: Replacement rule, autocorrect, snippet
+
 **Follow-up Dictation**:
 A Dictation that the user starts while the last Dictation still finishes, or soon after it, into the same Target Text Box. Its text continues the text of the last Dictation.
 _Avoid_: Restrike, second Dictation

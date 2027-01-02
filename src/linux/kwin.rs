@@ -1,29 +1,38 @@
-//! The focused window on KDE Plasma, for the follow-up space rule. Windows gets it from the
+//! The focused window on KDE Plasma, for the follow-up space rule and for "Fix a word". Windows gets it from the
 //! foreground window and GNOME from the LiveTyper Shell extension; on KDE a small KWin script
 //! reports each window activation to LiveTyper over D-Bus.
 //!
-//! The script sends only KWin's internal id of the window: no title, class or text. LiveTyper
+//! The script sends KWin's internal id of the window and its class: no title or text. LiveTyper
+//! uses the class only to tell whether the window is a terminal, and does not keep or log it. It
 //! takes reports only from KWin, and unloads the script when it quits.
 
-use std::cell::RefCell;
+use std::cell::Cell;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
 use gtk4::{gio, glib, prelude::*};
+
+use super::portal::is_terminal_class;
 
 const PLUGIN: &str = "livetyper-focus";
 const PATH: &str = "/io/github/franklima260/LiveTyper/KWin";
 const INTERFACE: &str = "io.github.franklima260.LiveTyper.KWin";
 const XML: &str = r#"<node>
   <interface name="io.github.franklima260.LiveTyper.KWin">
-    <method name="ActiveWindow"><arg name="id" type="s" direction="in"/></method>
+    <method name="ActiveWindow"><arg name="id" type="s" direction="in"/><arg name="class" type="s" direction="in"/></method>
   </interface>
 </node>"#;
 const TIMEOUT_MS: i32 = 2000;
 
+#[derive(Clone, Copy)]
+struct Window {
+    key: u32,
+    terminal: bool,
+}
+
 pub struct FocusWatch {
     bus: gio::DBusConnection,
-    active: Rc<RefCell<Option<u32>>>,
+    active: Rc<Cell<Option<Window>>>,
     _registration: gio::RegistrationId,
 }
 
@@ -35,15 +44,18 @@ impl FocusWatch {
             .map_err(|e| e.to_string())?
             .lookup_interface(INTERFACE)
             .ok_or("no KWin interface")?;
-        let active: Rc<RefCell<Option<u32>>> = Rc::default();
+        let active: Rc<Cell<Option<Window>>> = Rc::default();
         let store = active.clone();
         let registration = bus
             .register_object(PATH, &info)
             .method_call(move |_, sender, _, _, method, params, invocation| {
                 // Only KWin may say which window has the focus.
                 if method == "ActiveWindow" && sender == Some(kwin.as_str()) {
-                    let id = params.child_get::<String>(0);
-                    store.replace(window_key(&id));
+                    let (id, class) = params.get::<(String, String)>().unwrap_or_default();
+                    store.set(window_key(&id).map(|key| Window {
+                        key,
+                        terminal: is_terminal_class(&class),
+                    }));
                 }
                 invocation.return_value(None);
             })
@@ -69,7 +81,12 @@ impl FocusWatch {
 
     /// The window that has the focus now, as a number that is the same for the same window.
     pub fn active(&self) -> Option<u32> {
-        *self.active.borrow()
+        self.active.get().map(|window| window.key)
+    }
+
+    /// Whether the focused window is a terminal, where Shift+Left does not select text.
+    pub fn is_terminal(&self) -> bool {
+        self.active.get().is_some_and(|window| window.terminal)
     }
 }
 
@@ -159,11 +176,12 @@ fn name_owner(bus: &gio::DBusConnection, name: &str) -> Option<String> {
 /// and `activeClient`.
 fn script_text(app_id: &str) -> String {
     format!(
-        "// LiveTyper: tells LiveTyper which window has the focus (its id only), so that a\n\
-         // Dictation that follows the last one in the same window starts with a space.\n\
+        "// LiveTyper: tells LiveTyper which window has the focus (its id and class), so that\n\
+         // a Dictation that follows the last one in the same window starts with a space.\n\
          function report(window) {{\n\
          \x20   callDBus(\"{app_id}\", \"{PATH}\", \"{INTERFACE}\", \"ActiveWindow\",\n\
-         \x20       window ? String(window.internalId) : \"\");\n\
+         \x20       window ? String(window.internalId) : \"\",\n\
+         \x20       window ? String(window.resourceClass) : \"\");\n\
          }}\n\
          (workspace.windowActivated || workspace.clientActivated).connect(report);\n\
          report(workspace.activeWindow || workspace.activeClient);\n"
@@ -185,11 +203,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_script_reports_only_the_window_id_to_livetyper() {
+    fn the_script_reports_no_title_to_livetyper() {
         let text = script_text("io.github.franklima260.LiveTyper");
         assert!(text.contains("callDBus(\"io.github.franklima260.LiveTyper\", \"/io/github/franklima260/LiveTyper/KWin\""));
         assert!(text.contains("String(window.internalId)"));
-        assert!(!text.contains("caption") && !text.contains("resourceClass"));
+        assert!(!text.contains("caption"));
     }
 
     #[test]

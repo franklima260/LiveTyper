@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Stands in for ydotool in a headless compositor: presses `key CODE:STATE ...` with wtype."""
+
+import subprocess
+import sys
+
+MODS = {29: "ctrl", 42: "shift"}
+KEYS = {105: "Left", 106: "Right", 110: "Insert"}
+args = ["-s", "150"]
+for code, state in (arg.split(":") for arg in sys.argv[1:] if ":" in arg):
+    if int(code) in MODS:
+        args += ["-M" if state == "1" else "-m", MODS[int(code)]]
+    elif state == "1":
+        args += ["-k", KEYS[int(code)]]
+subprocess.run(["wtype", *args], check=True)

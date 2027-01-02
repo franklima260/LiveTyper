@@ -71,6 +71,8 @@ Other behavior:
 - **"Not pasted. Push Ctrl+V.":** some windows do not accept the paste (for example, a window that runs as administrator). The Draft then stays on the clipboard. Push Ctrl+V to paste it.
 - **Paste Last Dictation:** this tray menu item pastes the last Draft again. LiveTyper keeps this text in memory only.
 - **Your own words:** choose **Edit my words** in the tray menu to open your Word List, and put one name or jargon word on each line. Each Dictation reads the list again, so you do not need to restart. The live words ignore the list; the Recast uses it, so a listed word can show wrong in grey and then change. The list helps only when the Recast already hears the start of the word, so it does not fix every word ([ADR 0011](docs/adr/0011-word-list-shared-with-spellcheck.md)).
+- **Fix a word (KDE only for now):** when you see a wrong word while you speak, let go of Space but keep Ctrl down for half a second. LiveTyper then holds the paste and opens the text in a panel. Choose the word with ← →, type the right one, and press Enter to paste, or Ctrl+Enter to also add it to your Word List. After the paste, press Ctrl+Meta+Space, or choose **Fix a Word** in the tray menu, for the same panel with your last Dictation. LiveTyper then changes the text in the app, but only if it is still right before the text cursor. In every other case, and always in a terminal, it leaves the app alone and copies the corrected text for you to paste.
+- **Every time (KDE only for now):** the box in that panel, off by default, makes LiveTyper always type the right word where it hears the wrong one. Use it for a word that the Word List does not fix. It also changes the heard word where it was right, so do not use it for common words. **Edit automatic fixes** in the tray menu opens the list of these fixes.
 - **Terminals:** LiveTyper pastes with Ctrl+Shift+V in terminal windows.
 - **First Dictation:** the models load on the first Dictation. The Scratch Pad shows "loading models…". LiveTyper keeps the audio, so you lose no words.
 - **Idle:** LiveTyper removes the models from memory after 10 minutes without a Dictation.
@@ -83,7 +85,7 @@ The tray icon shows what LiveTyper is doing, on Windows and Linux. Its tooltip s
   - the microphone is closed, which is normal with `microphone_open = "after_use"` or `"dictation"` between Dictations;
   - the microphone cannot open, the models are missing, or the Talk Key could not start.
 
-The menu has Text Trace…, Pause dictation (Resume dictation while paused), Paste Last Dictation, Edit my words, Open settings, Open log and Quit. Pausing stops a Dictation that records, closes the microphone, and makes the Talk Key do nothing until you resume. A Dictation that is already finishing still pastes. Paste Last Dictation is available when no Dictation runs.
+The menu has Text Trace…, Pause dictation (Resume dictation while paused), Paste Last Dictation, Edit my words, Open settings, Open log and Quit. On KDE it also has Fix a Word and Edit automatic fixes. Pausing stops a Dictation that records, closes the microphone, and makes the Talk Key do nothing until you resume. A Dictation that is already finishing still pastes. Paste Last Dictation is available when no Dictation runs.
 
 KDE Plasma shows the icon directly. GNOME shows it only with the AppIndicator extension, which Ubuntu turns on by default.
 
@@ -307,6 +309,8 @@ A key that is not in the file takes its default value. An unknown key or an inco
 | `scratch_pad_y` | not set | Scratch Pad position: the y value of the center of its bottom edge, in screen pixels. Without `scratch_pad_x` and `scratch_pad_y`, the Scratch Pad shows at the bottom center of the main screen. |
 | `scratch_pad_width` | `640` | Scratch Pad width, in pixels. |
 | `show_key_hints` | `true` | Show what the keys do now in the last line of the Scratch Pad. |
+| `fix_word_hold_ms` | `500` | KDE only for now. Keep the modifier of the Talk Key down this long after you let go of its main key, to fix a word before the paste. 0 turns it off. A Talk Key without a modifier cannot do this. |
+| `fix_word_key` | `"Ctrl+Meta+Space"` | KDE only for now. Opens "Fix a word" for the last Dictation. An empty value turns it off. |
 | `microphone` | `""` | The microphone name, as Windows shows it. Empty = the Windows default microphone. |
 | `microphone_open` | `"always"` | When the microphone is open. `"always"`: all the time while LiveTyper runs. `"after_use"`: from a Dictation until `microphone_open_after_use_min` minutes after the last one; use this with a Bluetooth headset, which sounds worse while its microphone is open. `"dictation"`: only while you hold the Talk Key; then a Dictation does not get the start of a word before the push or the end of a word after the release. |
 | `microphone_open_after_use_min` | `5` | For `"after_use"`: the minutes without a Dictation after which the microphone closes. Minimum `1`. |
@@ -330,6 +334,7 @@ A key that is not in the file takes its default value. An unknown key or an inco
 |---|---|
 | `%APPDATA%\LiveTyper\settings.toml` | The settings. |
 | `%APPDATA%\LiveTyper\words.txt`; on Linux `${XDG_CONFIG_HOME:-~/.config}/spellcheck/words.txt` | Your Word List. Linux uses the list of the Spellcheck app, so a word added in one works in both. |
+| On Linux `${XDG_CONFIG_HOME:-~/.config}/livetyper/replacements.txt` | The "every time" fixes, one `heard => wanted` per line. |
 | `%LOCALAPPDATA%\LiveTyper\livetyper.log` | Errors, events and timings. The log never contains dictated text. At start-up, a log larger than 1 MB moves to `livetyper.old.log`. |
 | `%LOCALAPPDATA%\LiveTyper\models\` | The model files (default folder). |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | The `LiveTyper` value, if `startup_method = "registry"`. |
@@ -360,6 +365,8 @@ Run the tests that need the models (download the models first) or the real micro
 ```
 cargo test -- --ignored --nocapture
 ```
+
+`tests/linux/fix_word.sh` tests the "Fix a word" panel and a fix in an app with real key presses, in a headless compositor. It does not touch your desktop.
 
 Some of these tests in detail:
 
