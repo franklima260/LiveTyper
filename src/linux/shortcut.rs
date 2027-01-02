@@ -72,7 +72,7 @@ impl Drop for Shortcut {
 
 /// "Meta+Space" as a Qt key code.
 fn parse(text: &str) -> Result<i32, String> {
-    let bad = || format!("fix_word_key: \"{text}\" is not a shortcut, such as Meta+Shift+Space");
+    let bad = || format!("fix_word_key: \"{text}\" is not a shortcut, such as Ctrl+Meta+Space");
     let (mods, key) = text.trim().rsplit_once('+').unwrap_or(("", text.trim()));
     let mut code = 0;
     for part in mods.split('+').map(str::trim).filter(|m| !m.is_empty()) {
@@ -109,7 +109,7 @@ mod tests {
 
     #[test]
     fn shortcuts_become_qt_codes() {
-        assert_eq!(parse("Meta+Shift+Space"), Ok(0x1200_0020));
+        assert_eq!(parse("Ctrl+Meta+Space"), Ok(0x1400_0020));
         assert_eq!(parse("ctrl + alt + s"), Ok(0x0c00_0053));
         assert_eq!(parse("F9"), Ok(0x0100_0038));
         for bad in ["", ";", "Shift+a", "Meta+", "Hyper+a", "Meta+Banana"] {

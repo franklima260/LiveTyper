@@ -55,7 +55,7 @@ impl Default for Settings {
             scratch_pad_width: 640,
             show_key_hints: true,
             fix_word_hold_ms: 500,
-            fix_word_key: "Meta+Shift+Space".into(),
+            fix_word_key: "Ctrl+Meta+Space".into(),
             microphone: String::new(),
             microphone_open: MicrophoneOpen::Always,
             microphone_open_after_use_min: 5,
@@ -146,7 +146,7 @@ show_key_hints = true
 # in ms. 0 = off. A Talk Key without a modifier, such as "F9", cannot do this.
 fix_word_hold_ms = 500
 # After the paste: this shortcut. "" = off. "Fix a Word" in the tray menu does the same.
-fix_word_key = "Meta+Shift+Space"
+fix_word_key = "Ctrl+Meta+Space"
 
 # Microphone name. Empty uses the default input device. The log lists the names at each start.
 microphone = ""
